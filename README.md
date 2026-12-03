@@ -1,1 +1,0 @@
-# aykutmayali.github.io
