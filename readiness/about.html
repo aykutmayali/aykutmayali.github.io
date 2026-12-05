@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://readiness.aykutmayali.com; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>About the AykutReadinessCheck checker</title>
+<meta name="description" content="What the AI Shopping Readiness Score checker fetches, its limits, and how to block it.">
+<link rel="canonical" href="https://aykutmayali.com/readiness/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aykut Mayali">
+<meta property="og:title" content="About the AykutReadinessCheck checker">
+<meta property="og:description" content="What the AI Shopping Readiness Score checker fetches, its limits, and how to block it.">
+<meta property="og:url" content="https://aykutmayali.com/readiness/about.html">
+<meta property="og:image" content="https://aykutmayali.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="readiness.css">
+</head>
+<body>
+<header class="nav"><div class="wrap navin">
+  <a href="../" class="brand">Aykut Mayali<span class="acc">.</span></a>
+  <nav class="links">
+    <a href="../#products">Products</a>
+    <a href="./">Readiness Score</a>
+    <a href="method.html">How scoring works</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+  <span></span>
+</div></header>
+<main>
+<section class="wrap sec rt-doc">
+  <p class="kicker">About the checker</p>
+  <h1>What AykutReadinessCheck fetches, and how to block it</h1>
+  <p class="lead">The AI Shopping Readiness Score sends a few read-only requests to a store only when a visitor asks for a check on <a href="./">this page</a>.</p>
+  <h2>User agent</h2>
+  <pre class="rt-pre">AykutReadinessCheck/1.0 (+https://aykutmayali.com/readiness/about.html; read-only; runs only when a visitor asks)</pre>
+  <h2>What it requests (at most 12 URLs per check, no crawling)</h2>
+  <ul><li>/robots.txt</li><li>/ (homepage)</li><li>sitemap: the first same-site Sitemap: line in robots.txt, else /sitemap.xml</li><li>/llms.txt</li><li>/.well-known/ucp (Shopify only)</li><li>the 1-3 product URLs the visitor entered (same site as the store URL)</li><li>Shopify: &lt;product path&gt;.js for those products; WooCommerce: /wp-json/wc/store/v1/products?slug=&lt;slug&gt; for those products</li><li>the first same-site return, refund or shipping page linked from the homepage (P-03 only)</li></ul>
+  <h2>Limits</h2>
+  <ul>
+    <li>8 second timeout per request, 20 seconds per check, at most 3 redirects, every redirect re-checked.</li>
+    <li>HTML capped at 1 MB, robots.txt at 500 KB, sitemap at 256 KB. No JavaScript is run. No images are downloaded.</li>
+    <li>Only public https addresses. Private, local and cloud-metadata addresses are refused.</li>
+    <li>Rate limited per visitor and per target site.</li>
+  </ul>
+  <h2>How to block it</h2>
+  <p>It honours robots.txt for its own token, falling back to the <code>*</code> group. To block it everywhere:</p>
+  <pre class="rt-pre">User-agent: AykutReadinessCheck
+Disallow: /</pre>
+  <h2>What it keeps</h2>
+  <p>Nothing. URLs and results are not stored or logged by the checker. See <a href="terms.html">terms &amp; privacy</a>.</p>
+  <h2>Open source</h2>
+  <p>The engine and <code>checks.json</code> (every check and weight) are MIT licensed. Wrong result? Open an issue on GitHub.</p>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  © 2026 Aykut Mayali · <a href="./">AI Shopping Readiness Score</a> · <a href="method.html">Method</a> · <a href="about.html">About the checker</a> · <a href="terms.html">Terms &amp; privacy</a> · Independent tool, not affiliated with any AI or e-commerce company.
+</div></footer>
+
+</body>
+</html>
