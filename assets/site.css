@@ -54,6 +54,8 @@ h2{font-size:1.5rem;margin:0 0 1rem;font-weight:700}h3{font-size:1.125rem;margin
 .note{border:1px solid #1e293b;border-left:3px solid #34d399;border-radius:.5rem;padding:1rem 1.25rem;color:#cbd5e1;font-size:.92rem;background:#0b1222}
 .shot img{width:100%;height:auto;border-radius:1rem;border:1px solid #1e293b;display:block;box-shadow:0 25px 50px -12px rgba(0,0,0,.5)}
 .pill-tech{display:inline-block;font-size:.68rem;font-weight:600;padding:.1rem .45rem;border-radius:.25rem;background:rgba(100,116,139,.15);border:1px solid rgba(100,116,139,.3);color:#94a3b8;margin-right:.35rem}
+.pill-private{display:inline-block;font-size:.68rem;font-weight:600;padding:.1rem .45rem;border-radius:.25rem;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:#fcd34d}
+.pill-progress{display:inline-block;font-size:.68rem;font-weight:600;padding:.1rem .45rem;border-radius:.25rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);color:#7dd3fc}
 .elsewhere-groups{display:grid;gap:2rem;grid-template-columns:1fr}
 @media(min-width:720px){.elsewhere-groups{grid-template-columns:repeat(2,1fr);gap:2.5rem}}
 @media(min-width:1024px){.elsewhere-groups{grid-template-columns:repeat(3,1fr)}}
