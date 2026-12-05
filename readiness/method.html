@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://readiness.aykutmayali.com; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How the AI Shopping Readiness Score works</title>
+<meta name="description" content="Every check, weight and rule behind the AI Shopping Readiness Score, and what it does not measure.">
+<link rel="canonical" href="https://aykutmayali.com/readiness/method.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aykut Mayali">
+<meta property="og:title" content="How the AI Shopping Readiness Score works">
+<meta property="og:description" content="Every check, weight and rule behind the AI Shopping Readiness Score, and what it does not measure.">
+<meta property="og:url" content="https://aykutmayali.com/readiness/method.html">
+<meta property="og:image" content="https://aykutmayali.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="readiness.css">
+</head>
+<body>
+<header class="nav"><div class="wrap navin">
+  <a href="../" class="brand">Aykut Mayali<span class="acc">.</span></a>
+  <nav class="links">
+    <a href="../#products">Products</a>
+    <a href="./">Readiness Score</a>
+    <a href="method.html" class="on">How scoring works</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+  <span></span>
+</div></header>
+<main>
+<section class="wrap sec rt-doc">
+  <p class="kicker">Method · spec 1.0.0 · MIT</p>
+  <h1>How scoring works</h1>
+  <p class="lead">21 checks in 6 layers, 100 points. Every check reads something visible on your live public pages. Nothing is inferred, and nothing is predicted.</p>
+  <h2>Rules</h2>
+  <ul>
+    <li><strong>Observable only.</strong> We read robots.txt, your homepage, the product pages you enter, your sitemap, /llms.txt and, where the platform offers one, its public product data endpoint. No JavaScript is run.</li>
+    <li><strong>No predictions.</strong> The score does not say whether ChatGPT, Gemini, Perplexity or any other assistant will show or recommend your store.</li>
+    <li><strong>Not verified is not zero.</strong> If a check cannot run (bot check, timeout, JavaScript-only page, or your robots.txt disallows our checker), it is left out of both the points you earned and the points available. Score = earned ÷ available × 100. Below 60% coverage no score is shown.</li>
+    <li><strong>Training bots are your choice.</strong> Blocking GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot or meta-externalagent is reported but never scored.</li>
+    <li><strong>Presence and shape, not truth.</strong> We check that return and shipping markup exists and is well-formed. We cannot check that it matches your real policy. Never fill it with invented values.</li>
+    <li><strong>Sample, not catalog.</strong> Catalog depth covers only the 1 to 3 products you enter.</li>
+  </ul>
+  <h2>Bands</h2>
+  <p>Strong: 85+ · Solid, with gaps: 70+ · Several gaps: 50+ · Major gaps: 0+</p>
+  <h2>Checks and weights</h2>
+  <table class="rt-table rt-method"><tr><th>ID</th><th>Check</th><th>Rule</th><th>Pts</th></tr><tr><th colspan="4">A · AI crawler access (20 points)</th></tr><tr><td>A-01</td><td>AI search and user agents allowed on the homepage<br><span class="muted small">Reads: robots.txt (RFC 9309: named group, else *, longest match, Allow wins ties, * and $)</span></td><td>Weighted share of search bots (75%) and user-initiated fetchers (25%) allowed on /. Training bots are reported, never scored. 4xx robots.txt = all allowed; 5xx or unreadable = unverified.</td><td>12</td></tr><tr><td>A-02</td><td>Same agents allowed on your product pages<br><span class="muted small">Reads: robots.txt, matched against each product URL path</span></td><td>Same weighting as A-01, averaged over the product paths.</td><td>5</td></tr><tr><td>A-03</td><td>robots.txt is readable and lists a sitemap<br><span class="muted small">Reads: robots.txt</span></td><td>Half for a 200 text robots.txt under 500 KB (not an HTML page), half for a Sitemap: line.</td><td>3</td></tr><tr><th colspan="4">S · Product structured data (25 points)</th></tr><tr><td>S-01</td><td>Product markup with name, image and description<br><span class="muted small">Reads: JSON-LD on each product page</span></td><td>A Product or ProductGroup node; one third each for name, image, description. Averaged over pages.</td><td>6</td></tr><tr><td>S-02</td><td>Offer with price, currency and availability<br><span class="muted small">Reads: JSON-LD offers (Offer, AggregateOffer or variant offers)</span></td><td>One third each for price, priceCurrency, availability.</td><td>7</td></tr><tr><td>S-03</td><td>Brand and a product identifier (GTIN or MPN)<br><span class="muted small">Reads: JSON-LD brand, gtin, gtin8/12/13/14, mpn</span></td><td>Half for brand. Half for a GTIN that passes the GS1 check digit or an MPN. A GTIN with a wrong check digit earns nothing.</td><td>6</td></tr><tr><td>S-04</td><td>Structured data parses cleanly<br><span class="muted small">Reads: every application/ld+json block on the product pages</span></td><td>Share of JSON-LD blocks that are valid JSON. No blocks at all = fail.</td><td>6</td></tr><tr><th colspan="4">P · Return &amp; shipping markup (15 points)</th></tr><tr><td>P-01</td><td>Return policy markup (MerchantReturnPolicy)<br><span class="muted small">Reads: JSON-LD on product pages plus Organization-level markup on the homepage</span></td><td>Half for a MerchantReturnPolicy node; 20% for applicableCountry; 30% for a valid returnPolicyCategory (with merchantReturnDays when it is a finite window). Placeholder values like [CONFIRM] earn nothing.</td><td>7</td></tr><tr><td>P-02</td><td>Shipping markup (OfferShippingDetails)<br><span class="muted small">Reads: JSON-LD shippingDetails on offers, or Organization-level shipping markup</span></td><td>Half for OfferShippingDetails; a quarter for shippingDestination; a quarter for shippingRate or deliveryTime. Placeholders earn nothing.</td><td>6</td></tr><tr><td>P-03</td><td>A return or shipping page is linked and loads<br><span class="muted small">Reads: links on the homepage; the first same-site match is fetched</span></td><td>Pass if a link mentioning returns, refunds or shipping exists and answers 200.</td><td>2</td></tr><tr><th colspan="4">D · Catalog data depth (20 points)</th></tr><tr><td>D-01</td><td>Descriptions with real detail<br><span class="muted small">Reads: Shopify product .js / WooCommerce Store API description, else JSON-LD description</span></td><td>140+ characters of text = full; 60-139 = half; less = none. Averaged.</td><td>4</td></tr><tr><td>D-02</td><td>Enough images, with useful alt text<br><span class="muted small">Reads: platform product data images (with alt), else JSON-LD image plus matching &lt;img&gt; alt</span></td><td>Half for 3+ images (pro rata); half for the share of images whose alt text is present and not a file name.</td><td>5</td></tr><tr><td>D-03</td><td>Variants carry a barcode (GTIN)<br><span class="muted small">Reads: Shopify product .js variants, else JSON-LD offers / hasVariant gtin</span></td><td>Share of variants with a GS1-valid barcode. A single-variant product counts as one.</td><td>5</td></tr><tr><td>D-04</td><td>Key attributes are structured<br><span class="muted small">Reads: JSON-LD (material, size, weight, color, category, additionalProperty), Shopify options/type, WooCommerce attributes/categories</span></td><td>3 or more of: material, size or dimensions, weight, colour, category or type, care or use. Pro rata below 3.</td><td>4</td></tr><tr><td>D-05</td><td>Clean product titles<br><span class="muted small">Reads: product name</span></td><td>Quarter each: not empty, not ALL CAPS, under 150 characters, no price or promo words.</td><td>2</td></tr><tr><th colspan="4">F · Discovery files (10 points)</th></tr><tr><td>F-01</td><td>Sitemap is valid and lists your products<br><span class="muted small">Reads: sitemap from robots.txt or /sitemap.xml (first 256 KB, child sitemaps not fetched)</span></td><td>Half for valid XML (urlset or sitemapindex). Half if it lists the product URLs or is a sitemap index.</td><td>4</td></tr><tr><td>F-02</td><td>llms.txt present<br><span class="muted small">Reads: /llms.txt</span></td><td>Plain text over 10 characters, not an HTML page. Low weight on purpose: there is no evidence yet that major shopping assistants rely on it.</td><td>2</td></tr><tr><td>F-03</td><td>Canonical link and meta description on the homepage<br><span class="muted small">Reads: homepage &lt;head&gt;</span></td><td>Half each.</td><td>2</td></tr><tr><td>F-04</td><td>Platform machine-readable endpoint<br><span class="muted small">Reads: Shopify /.well-known/ucp, or the WooCommerce Store API</span></td><td>Pass if it answers with valid JSON. Not applicable to other platforms.</td><td>2</td></tr><tr><th colspan="4">T · Consistency (10 points)</th></tr><tr><td>T-01</td><td>Markup price and stock match the store's own data<br><span class="muted small">Reads: JSON-LD Offer vs Shopify product .js / WooCommerce Store API</span></td><td>Half for matching price, half for matching availability. Averaged. Not applicable without platform data.</td><td>5</td></tr><tr><td>T-02</td><td>Name and price are in the HTML without JavaScript<br><span class="muted small">Reads: server-sent HTML of each product page, scripts removed</span></td><td>Half if the product name appears in visible text, half if the price does.</td><td>5</td></tr></table>
+  <h2>AI agents we look up in robots.txt</h2>
+  <table class="rt-table"><tr><th>Token</th><th>Operator</th><th>Role</th><th>Scoring</th></tr><tr><td>OAI-SearchBot</td><td>OpenAI</td><td>search</td><td>75% of A-01/A-02 (shared)</td></tr><tr><td>PerplexityBot</td><td>Perplexity</td><td>search</td><td>75% of A-01/A-02 (shared)</td></tr><tr><td>Googlebot</td><td>Google</td><td>search</td><td>75% of A-01/A-02 (shared)</td></tr><tr><td>Bingbot</td><td>Microsoft</td><td>search</td><td>75% of A-01/A-02 (shared)</td></tr><tr><td>Claude-SearchBot</td><td>Anthropic</td><td>search</td><td>75% of A-01/A-02 (shared)</td></tr><tr><td>Applebot</td><td>Apple</td><td>search</td><td>75% of A-01/A-02 (shared)</td></tr><tr><td>ChatGPT-User</td><td>OpenAI</td><td>user-initiated</td><td>25% of A-01/A-02 (shared)</td></tr><tr><td>Perplexity-User</td><td>Perplexity</td><td>user-initiated</td><td>25% of A-01/A-02 (shared)</td></tr><tr><td>Claude-User</td><td>Anthropic</td><td>user-initiated</td><td>25% of A-01/A-02 (shared)</td></tr><tr><td>GPTBot</td><td>OpenAI</td><td>training</td><td>reported, not scored</td></tr><tr><td>ClaudeBot</td><td>Anthropic</td><td>training</td><td>reported, not scored</td></tr><tr><td>Google-Extended</td><td>Google</td><td>training</td><td>reported, not scored</td></tr><tr><td>Applebot-Extended</td><td>Apple</td><td>training</td><td>reported, not scored</td></tr><tr><td>CCBot</td><td>Common Crawl</td><td>training</td><td>reported, not scored</td></tr><tr><td>meta-externalagent</td><td>Meta</td><td>training</td><td>reported, not scored</td></tr></table>
+  <p class="small muted">Matching follows RFC 9309: the group that names the agent (merged), else the * group; longest rule wins, Allow wins ties. Applebot falls back to Googlebot's group, as Apple documents.</p>
+  <h2>Not measured</h2>
+  <ul>
+    <li>Whether any assistant indexes, ranks, shows or recommends your products.</li>
+    <li>Firewall or CDN rules that treat real AI crawlers differently from this checker.</li>
+    <li>Anything behind a login or password, or built only by JavaScript.</li>
+    <li>Your whole catalog, feed status, Merchant Center, or admin settings.</li>
+    <li>Whether your return or shipping terms are correct or legal. Content quality, pricing, page speed.</li>
+  </ul>
+  <h2>Open source</h2>
+  <p>The engine and <code>checks.json</code> are MIT licensed. The same check IDs are used by the Live Storefront AI Access Check skill, so a result from the skill and from this page mean the same thing.</p>
+  <p class="small muted">Changelog: 1.0.0 (December 2026), first version.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  © 2026 Aykut Mayali · <a href="./">AI Shopping Readiness Score</a> · <a href="method.html">Method</a> · <a href="about.html">About the checker</a> · <a href="terms.html">Terms &amp; privacy</a> · Independent tool, not affiliated with any AI or e-commerce company.
+</div></footer>
+
+</body>
+</html>

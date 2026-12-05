@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://readiness.aykutmayali.com; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AI Shopping Readiness Score: free check for your store</title>
+<meta name="description" content="Free, no-account check of what AI shopping assistants can read on your live store: robots.txt, product markup, return and shipping markup, catalog data. Nothing stored. Before/after built in.">
+<link rel="canonical" href="https://aykutmayali.com/readiness/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aykut Mayali">
+<meta property="og:title" content="AI Shopping Readiness Score: free check for your store">
+<meta property="og:description" content="Free, no-account check of what AI shopping assistants can read on your live store: robots.txt, product markup, return and shipping markup, catalog data. Nothing stored. Before/after built in.">
+<meta property="og:url" content="https://aykutmayali.com/readiness/">
+<meta property="og:image" content="https://aykutmayali.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="readiness.css">
+</head>
+<body>
+<header class="nav"><div class="wrap navin">
+  <a href="../" class="brand">Aykut Mayali<span class="acc">.</span></a>
+  <nav class="links">
+    <a href="../#products">Products</a>
+    <a href="./" class="on">Readiness Score</a>
+    <a href="method.html">How scoring works</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+  <span></span>
+</div></header>
+<main>
+<section class="wrap hero rt-hero">
+  <div>
+    <p class="kicker">Free tool · no account · nothing stored</p>
+    <h1>Is your store readable by AI shopping assistants?</h1>
+    <p class="lead">Paste your store and up to three product pages. In about 20 seconds you get a 0–100 score, what we saw, and a fix list. Run it again after you fix things to see the before and after.</p>
+    <p class="fine">It scores only what is publicly visible on your live pages. It does not predict whether ChatGPT, Gemini, Perplexity or any other assistant will show or recommend your products. <a href="method.html">How scoring works</a>.</p>
+  </div>
+  <form id="rt-form" class="card rt-form" novalidate>
+    <label for="rt-store">Store URL</label>
+    <input id="rt-store" name="store" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" required>
+    <label for="rt-p1">Product page URLs <span class="muted small">(1 to 3, same site)</span></label>
+    <input id="rt-p1" name="p1" type="text" inputmode="url" placeholder="yourstore.com/products/your-best-seller">
+    <input id="rt-p2" name="p2" type="text" inputmode="url" placeholder="optional">
+    <input id="rt-p3" name="p3" type="text" inputmode="url" placeholder="optional">
+    <label class="rt-check"><input id="rt-own" type="checkbox" required> I own this store or have permission to check it.</label>
+    <div id="rt-turnstile" class="rt-ts"></div>
+    <button id="rt-go" class="btn btn-p" type="submit">Check my store</button>
+    <p id="rt-status" class="small muted" role="status" aria-live="polite"></p>
+    <p class="fine">Shopify, WooCommerce and most other stores. Etsy listings are not checked (Etsy controls those pages). <a href="terms.html">Terms &amp; privacy</a></p>
+  </form>
+</section>
+
+<section id="rt-result" class="wrap rt-result" hidden></section>
+
+<section class="wrap sec rt-tools">
+  <div class="card">
+    <h2>Keep your before and after</h2>
+    <p class="muted small">Nothing is saved on our side. After a check you can save it in this browser, copy a link that carries the result, or download a small JSON file. Load a saved file here to compare:</p>
+    <label class="btn btn-s rt-file"><input id="rt-load" type="file" accept="application/json,.json" hidden>Load a saved result</label>
+    <button id="rt-clear" class="btn btn-s" type="button">Clear saved baselines</button>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  © 2026 Aykut Mayali · <a href="./">AI Shopping Readiness Score</a> · <a href="method.html">Method</a> · <a href="about.html">About the checker</a> · <a href="terms.html">Terms &amp; privacy</a> · Independent tool, not affiliated with any AI or e-commerce company.
+</div></footer>
+<script src="ts-loader.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=onTurnstileLoad" async defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

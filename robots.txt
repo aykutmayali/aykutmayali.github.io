@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aykutmayali.github.io/sitemap.xml
+Sitemap: https://aykutmayali.com/sitemap.xml
