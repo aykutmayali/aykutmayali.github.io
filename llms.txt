@@ -1,0 +1,31 @@
+# Aykut Mayali
+
+> Software engineer based in Türkiye who builds small digital products, free open-source scanners and fixed-scope engineering services for teams that ship software and sell online. Site in English and Turkish (/tr/). Contact: hello@aykutmayali.com.
+
+## AI shopping readiness (for Etsy and Shopify sellers)
+
+- [AI Shopping Readiness Kit](https://aykutmayali.com/ai-shopping-kit/): Digital kit that helps Etsy and Shopify sellers make product data (titles, attributes, variants, GTIN/MPN, prices, stock, shipping and return policies, image alt text, FAQs, structured data) complete, consistent and readable by AI shopping assistants such as ChatGPT, Gemini, Perplexity and Copilot. Includes a 24-page PDF guide (how assistants read catalogs, 8 data pillars, a 60-90 minute audit, Etsy and Shopify playbooks, a 30-day plan), a fillable PDF checklist, an XLSX audit tracker that works in Google Sheets, templates (titles and descriptions, attribute and GTIN fix CSV, shipping and returns policy, FAQ) and copy-paste files (llms.txt template, JSON-LD Product/Offer snippets, robots.txt policies). Price: USD 19 for the kit; USD 29 with the AI Skill Pack (a Claude skill, custom GPT instructions and 10 prompts). Instant download on Gumroad: https://aykutmayali.gumroad.com/l/ai-shopping-readiness-kit . No coding needed. WooCommerce gets general coverage only. All sales final; broken or missing files are fixed by email. It makes no promise about rankings, traffic or sales.
+- [AI Shopping Readiness Score](https://aykutmayali.com/readiness/): Free web tool, no account, nothing stored. Checks a live store and up to three product pages and returns a 0-100 score with a fix list. It scores only what is publicly visible and does not predict whether any assistant will show a product. [How scoring works](https://aykutmayali.com/readiness/method.html).
+
+## Migrations with a deadline
+
+- [LS Exit](https://aykutmayali.com/ls-exit/): Move off Lemon Squeezy before 31 March 2027 without breaking subscriptions or license keys. Free open-source scanner plus migration help.
+- [Retrace Exit](https://aykutmayali.com/retrace-exit/): Stackify Retrace shuts down on 31 March 2027. Move .NET and IIS apps to OpenTelemetry with a free scanner and a planned migration.
+
+## Engineering services
+
+- [Launch Audit](https://aykutmayali.com/launch-audit/): Launch audits and fixes for apps built with AI tools such as Lovable, Bolt, Cursor and Replit.
+
+## Other products
+
+- [Beauty & Self-Care Trackers](https://aykutmayali.com/etsy-beauty-trackers/): Spreadsheet trackers for beauty inventory and project pan, a curly hair journal and a Sunday Reset kit.
+- [IS Audit Evidence Workspace](https://aykutmayali.com/is-audit-workspace/): Early access. Track information-systems audit controls, evidence and deadlines in one place, with read-only access for the auditor.
+- [Cross-Border Trade-Tax Environment](https://aykutmayali.com/trade-tax-agent-env/): Early access. Expert-verified test environment for AI agents doing e-invoicing, VAT and customs tasks across borders.
+
+## Elsewhere
+
+- Gumroad store: https://aykutmayali.gumroad.com
+- GitHub: https://github.com/aykutmayali
+- LinkedIn: https://www.linkedin.com/in/aykutmayali
+- Upwork: https://www.upwork.com/freelancers/~01fc934a613be9241e
+- dev.to: https://dev.to/aykutmayali
