@@ -1,5 +1,10 @@
 /* AI Shopping Readiness Score: extends the hub's assets/site.css */
 .rt-hero{padding-top:3rem;padding-bottom:1.5rem}
+.rt-hero>div:first-child{display:flex;flex-direction:column}
+@media(min-width:860px){.rt-hero>div:first-child{min-height:100%}}
+.rt-scroll-hint{margin-top:1rem;font-size:.85rem}
+.rt-scroll-hint a{color:#6ee7b7;text-decoration:none}
+.rt-scroll-hint a:hover{text-decoration:underline}
 .rt-form label{display:block;font-size:.85rem;font-weight:600;color:#cbd5e1;margin:.8rem 0 .35rem}
 .rt-form input[type=text]{width:100%;padding:.65rem .8rem;margin-bottom:.45rem;border-radius:.5rem;border:1px solid #334155;background:#020617;color:#f1f5f9;font:inherit;font-size:.95rem}
 .rt-form input[type=text]:focus{outline:2px solid #10b981;outline-offset:1px;border-color:#10b981}
@@ -74,7 +79,7 @@ details.rt-det summary{cursor:pointer;color:#cbd5e1}
 .rt-method td{vertical-align:top}
 .rt-method td:first-child{white-space:nowrap;font-weight:600;color:#f1f5f9}
 .navin .links a.on{color:#6ee7b7}
-.rt-kit-hint{margin-top:1rem;text-align:center;font-size:.9rem;color:#94a3b8}
+.rt-kit-hint{margin-top:auto;padding-top:1.25rem;font-size:.9rem;color:#94a3b8}
 .rt-kit-hint a{color:#6ee7b7;font-weight:600}
 .rt-kit-cta{border:2px solid #10b981;background:rgba(16,185,129,.08);border-radius:.85rem;padding:1.1rem 1.25rem;margin:1.25rem 0;text-align:center}
 .rt-kit-cta p{margin:0 0 .75rem;font-size:.95rem;color:#e2e8f0}
