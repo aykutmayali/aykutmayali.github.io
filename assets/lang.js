@@ -1,23 +1,35 @@
 (function(){
-  function setLang(l){
-    document.documentElement.lang=l;
+  // Each language has its own static URL (/... and /tr/...), linked by <link rel="alternate" hreflang>.
+  var cur=document.documentElement.lang==='tr'?'tr':'en';
+  function alt(l){var e=document.querySelector('link[rel="alternate"][hreflang="'+l+'"]');return e?e.getAttribute('href'):null;}
+  function save(l){try{localStorage.setItem('lang',l)}catch(e){}}
+  function swap(l){ // fallback for pages without a translated twin (e.g. 404)
+    document.documentElement.lang=l;cur=l;
     document.body.classList.toggle('lang-tr',l==='tr');document.body.classList.toggle('lang-en',l==='en');
-    document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l);});
-    document.getElementById('btn-en').classList.toggle('on',l==='en');
-    document.getElementById('btn-tr').classList.toggle('on',l==='tr');
-    try{localStorage.setItem('lang',l)}catch(e){}
-    var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);
-    document.querySelectorAll('a[href]').forEach(function(a){
-      var h=a.getAttribute('href');
-      if(!h||h.charAt(0)==='#'||/^(mailto:|https?:)/.test(h))return;
-      var parts=h.split('#');var p=parts[0].replace(/[?&]lang=(en|tr)/,'');
-      a.setAttribute('href',p+(p.indexOf('?')>-1?'&':'?')+'lang='+l+(parts[1]?'#'+parts[1]:''));
-    });
+    document.querySelectorAll('[data-en]').forEach(function(el){var v=el.getAttribute('data-'+l);if(v!==null)el.innerHTML=v;});
+    mark();
   }
-  document.getElementById('btn-en').onclick=function(){setLang('en')};
-  document.getElementById('btn-tr').onclick=function(){setLang('tr')};
+  function mark(){
+    var en=document.getElementById('btn-en'),tr=document.getElementById('btn-tr');
+    if(en)en.classList.toggle('on',cur==='en');if(tr)tr.classList.toggle('on',cur==='tr');
+  }
+  function go(l,replace){
+    save(l);if(l===cur)return;
+    var u=alt(l);
+    if(u){u=new URL(new URL(u,location.href).pathname,location.href);u.hash=location.hash;replace?location.replace(u):location.assign(u);}
+    else swap(l);
+  }
+  var en=document.getElementById('btn-en'),tr=document.getElementById('btn-tr');
+  if(en)en.onclick=function(){go('en')};
+  if(tr)tr.onclick=function(){go('tr')};
   document.querySelectorAll('a[data-placeholder]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+  mark();
+  // Old links used ?lang=tr / ?lang=en: send them to the right URL.
   var q=new URLSearchParams(location.search).get('lang');
+  if(q==='en'||q==='tr'){
+    if(q!==cur){go(q,true);return;}
+    save(q);var u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);return;
+  }
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-  setLang(q==='tr'||q==='en'?q:(saved||((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en')));
+  if((saved==='en'||saved==='tr')&&saved!==cur){if(alt(saved))go(saved,true);else swap(saved);}
 })();

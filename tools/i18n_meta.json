@@ -1,0 +1,16 @@
+{
+  "": {"title": "Aykut Mayali | Ürünler ve hizmetler",
+       "description": "Aykut Mayali'den araçlar, dijital ürünler ve mühendislik hizmetleri: son tarihi olan geçişler, AI alışveriş hazırlığı ve AI ile yapılmış uygulamalar için canlıya çıkış incelemesi."},
+  "ai-shopping-kit/": {"title": "AI Shopping Readiness Kit: Etsy ve Shopify satıcıları için | Aykut Mayali",
+       "description": "Etsy veya Shopify ürün verini ChatGPT, Gemini ve Perplexity gibi AI alışveriş asistanlarına hazırla: 24 sayfalık rehber, kontrol listesi, denetim tablosu ve hazır şablonlar. 19 $'dan başlayan fiyatlarla."},
+  "ls-exit/": {"title": "LS Exit: Lemon Squeezy'den geçiş | Aykut Mayali",
+       "description": "Abonelikleri ve lisans anahtarlarını bozmadan 31 Mart 2027'den önce Lemon Squeezy'den çık. Ücretsiz açık kaynak tarayıcı ve geçiş desteği."},
+  "retrace-exit/": {"title": "Retrace Exit: Stackify Retrace'ten OpenTelemetry'ye | Aykut Mayali",
+       "description": "Retrace 31 Mart 2027'de kapanıyor. .NET ve IIS uygulamalarını ücretsiz tarayıcı ve planlı bir geçişle OpenTelemetry'ye taşı."},
+  "is-audit-workspace/": {"title": "BS Denetim Kanıt Çalışma Alanı | Aykut Mayali",
+       "description": "Bilgi sistemleri denetim kontrollerini, kanıtları ve son tarihleri tek yerde takip et; denetçine salt okunur erişim ver."},
+  "trade-tax-agent-env/": {"title": "Sınır Ötesi Ticaret-Vergi Ortamı | Aykut Mayali",
+       "description": "Sınır ötesi e-fatura, KDV ve gümrük görevleri yapan AI ajanları için uzman doğrulamalı test ortamı."},
+  "etsy-beauty-trackers/": {"title": "Güzellik ve Öz Bakım Takip Tabloları | Aykut Mayali",
+       "description": "Güzellik envanteri ve project pan takibi, kıvırcık saç günlüğü ve Pazar Sıfırlama kiti için tablo şablonları."}
+}

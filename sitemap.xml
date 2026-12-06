@@ -1,34 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://aykutmayali.com/</loc><lastmod>2026-12-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/?lang=tr"/>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://aykutmayali.com/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/"/>
   </url>
-  <url><loc>https://aykutmayali.com/ai-shopping-kit/</loc><lastmod>2026-12-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/ai-shopping-kit/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/ai-shopping-kit/?lang=tr"/>
+  <url><loc>https://aykutmayali.com/tr/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/"/>
   </url>
-  <url><loc>https://aykutmayali.com/ls-exit/</loc><lastmod>2026-12-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/ls-exit/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/ls-exit/?lang=tr"/>
+  <url><loc>https://aykutmayali.com/ai-shopping-kit/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/ai-shopping-kit/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/ai-shopping-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/ai-shopping-kit/"/>
+    <image:image><image:loc>https://aykutmayali.com/assets/img/ai-shopping-kit.png</image:loc></image:image>
   </url>
-  <url><loc>https://aykutmayali.com/retrace-exit/</loc><lastmod>2026-12-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/retrace-exit/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/retrace-exit/?lang=tr"/>
+  <url><loc>https://aykutmayali.com/tr/ai-shopping-kit/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/ai-shopping-kit/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/ai-shopping-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/ai-shopping-kit/"/>
+    <image:image><image:loc>https://aykutmayali.com/assets/img/ai-shopping-kit.png</image:loc></image:image>
   </url>
-  <url><loc>https://aykutmayali.com/is-audit-workspace/</loc><lastmod>2026-12-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/is-audit-workspace/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/is-audit-workspace/?lang=tr"/>
+  <url><loc>https://aykutmayali.com/ls-exit/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/ls-exit/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/ls-exit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/ls-exit/"/>
   </url>
-  <url><loc>https://aykutmayali.com/trade-tax-agent-env/</loc><lastmod>2026-12-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/trade-tax-agent-env/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/trade-tax-agent-env/?lang=tr"/>
+  <url><loc>https://aykutmayali.com/tr/ls-exit/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/ls-exit/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/ls-exit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/ls-exit/"/>
   </url>
-  <url><loc>https://aykutmayali.com/etsy-beauty-trackers/</loc><lastmod>2026-12-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/etsy-beauty-trackers/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/etsy-beauty-trackers/?lang=tr"/>
+  <url><loc>https://aykutmayali.com/retrace-exit/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/retrace-exit/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/retrace-exit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/retrace-exit/"/>
   </url>
-  <url><loc>https://aykutmayali.com/launch-audit/</loc></url>
-  <url><loc>https://aykutmayali.com/readiness/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://aykutmayali.com/readiness/method.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://aykutmayali.com/tr/retrace-exit/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/retrace-exit/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/retrace-exit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/retrace-exit/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/is-audit-workspace/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/is-audit-workspace/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/is-audit-workspace/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/is-audit-workspace/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/tr/is-audit-workspace/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/is-audit-workspace/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/is-audit-workspace/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/is-audit-workspace/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/trade-tax-agent-env/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/trade-tax-agent-env/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/trade-tax-agent-env/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/trade-tax-agent-env/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/tr/trade-tax-agent-env/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/trade-tax-agent-env/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/trade-tax-agent-env/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/trade-tax-agent-env/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/etsy-beauty-trackers/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/etsy-beauty-trackers/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/etsy-beauty-trackers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/etsy-beauty-trackers/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/tr/etsy-beauty-trackers/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/etsy-beauty-trackers/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/etsy-beauty-trackers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/etsy-beauty-trackers/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/readiness/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://aykutmayali.com/readiness/method.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://aykutmayali.com/readiness/about.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://aykutmayali.com/readiness/terms.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
