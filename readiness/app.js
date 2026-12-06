@@ -189,6 +189,11 @@ function render() {
   }
   if (r.notes && r.notes.length) main.append(h('details', { class: 'rt-det', open: true }, h('summary', {}, 'Notes'), h('ul', {}, r.notes.map((n) => h('li', {}, n)))));
   main.append(h('p', { class: 'rt-disc' }, 'Scores only what is publicly visible on the pages you entered, right now. It does not predict whether any AI assistant will show, rank or recommend your store. Fixes made in a spreadsheet or CSV only count once your live store shows them, so re-run after you publish. ', h('a', { href: 'method.html' }, 'Method and weights'), ' · ', h('a', { href: 'terms.html' }, 'Terms & privacy')));
+  if (r.score !== 100 && r.fixes.length > 0) {
+    main.append(h('div', { class: 'rt-kit-cta' },
+      h('p', {}, 'Fix these gaps with the AI Shopping Readiness Kit'),
+      h('a', { href: '../ai-shopping-kit/' }, 'See the kit — from $19')));
+  }
   box.append(h('div', { class: 'rt-grid' }, side, main));
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
