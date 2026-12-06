@@ -74,3 +74,9 @@ details.rt-det summary{cursor:pointer;color:#cbd5e1}
 .rt-method td{vertical-align:top}
 .rt-method td:first-child{white-space:nowrap;font-weight:600;color:#f1f5f9}
 .navin .links a.on{color:#6ee7b7}
+.rt-kit-hint{margin-top:1rem;text-align:center;font-size:.9rem;color:#94a3b8}
+.rt-kit-hint a{color:#6ee7b7;font-weight:600}
+.rt-kit-cta{border:2px solid #10b981;background:rgba(16,185,129,.08);border-radius:.85rem;padding:1.1rem 1.25rem;margin:1.25rem 0;text-align:center}
+.rt-kit-cta p{margin:0 0 .75rem;font-size:.95rem;color:#e2e8f0}
+.rt-kit-cta a{display:inline-block;padding:.6rem 1.25rem;border-radius:.5rem;background:#10b981;color:#020617;font-weight:600;text-decoration:none}
+.rt-kit-cta a:hover{background:#059669}
