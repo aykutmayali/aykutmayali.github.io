@@ -82,7 +82,16 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/leftoff/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/leftoff/"/>
   </url>
-  <url><loc>https://aykutmayali.com/products/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://aykutmayali.com/products/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/products/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/products/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/tr/products/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/products/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/products/"/>
+  </url>
   <url><loc>https://aykutmayali.com/leftoff/privacy/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aykutmayali.com/readiness/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aykutmayali.com/readiness/method.html</loc><lastmod>2026-12-12</lastmod></url>

@@ -30,5 +30,9 @@
   "leftoff/": {
     "title": "LeftOff – kanıtlı yapay zekâ devir paketleri",
     "description": "ChatGPT, Claude veya Gemini işinin kaldığı yeri kaydet: hedef, izinler, doğrulanmış adımlar, sıradaki iş. Tek tıkla yeni sohbette devam et. Yerel çalışır, MCP desteği var."
+  },
+  "products/": {
+    "title": "Ürünler | Aykut Mayali",
+    "description": "Aykut Mayali'den dijital araçlar, skill setleri, rehberler ve hizmetler: yapay zekâ alışveriş hazırlığı, platform geçişleri, canlıya çıkış incelemeleri ve daha fazlası."
   }
 }
