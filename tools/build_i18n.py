@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://aykutmayali.com/"
 # English pages with a Turkish twin (path relative to site root; "" = home)
 PAGES = ["", "ai-shopping-kit/", "ls-exit/", "retrace-exit/", "is-audit-workspace/",
-         "trade-tax-agent-env/", "etsy-beauty-trackers/"]
+         "trade-tax-agent-env/", "etsy-beauty-trackers/", "leftoff/"]
 # English-only pages that still belong in the sitemap
-EXTRA = ["products/", "leftoff/", "leftoff/privacy/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
+EXTRA = ["products/", "leftoff/privacy/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
 META = json.loads((ROOT / "tools/i18n_meta.json").read_text(encoding="utf-8"))
 ALT_RE = re.compile(r'(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?)+')
 
