@@ -18,7 +18,7 @@ BASE = "https://aykutmayali.com/"
 PAGES = ["", "ai-shopping-kit/", "ls-exit/", "retrace-exit/", "is-audit-workspace/",
          "trade-tax-agent-env/", "etsy-beauty-trackers/"]
 # English-only pages that still belong in the sitemap
-EXTRA = ["readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
+EXTRA = ["products/", "leftoff/", "leftoff/privacy/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
 META = json.loads((ROOT / "tools/i18n_meta.json").read_text(encoding="utf-8"))
 ALT_RE = re.compile(r'(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?)+')
 
