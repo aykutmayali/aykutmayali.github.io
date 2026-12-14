@@ -17,6 +17,11 @@
 
 - [LeftOff](https://aykutmayali.com/leftoff/): Chrome extension (Chrome, Edge, Brave, Arc; macOS, Windows, Linux) that saves the state of long ChatGPT, Claude or Gemini work and inserts it into a new chat: objective, recorded permissions with their source, steps verified only with evidence, an "outcome unknown" state that prevents double sends, and the next action. Tasks stay on the device. Free for 3 tasks; Pro (USD 19 one-time) adds unlimited tasks and a local MCP bridge (npm: leftoff-bridge) for Claude Desktop, Cursor, Codex and ChatGPT. Chrome Web Store: https://chromewebstore.google.com/detail/aaogkfekbdjdodhhpgaogcjdhbbbkdif . Privacy: https://aykutmayali.com/leftoff/privacy/
 
+## CNC machine shops
+
+- [Job Shop Quote & Shop-Rate Workbook](https://aykutmayali.com/cnc-quote-workbook/): Excel and Google Sheets workbook (8 linked sheets) that works out the real hourly rate of up to 12 CNC machines, prices a milled or turned part at five quantity breaks and produces a customer quote, a quote log and a quoted-vs-actual sheet. USD 39 on Gumroad (https://aykutmayali.gumroad.com/l/cnc-quote-workbook) and Etsy (https://www.etsy.com/listing/4639458539). Example rates are placeholders; not accounting or tax advice.
+- [Free CNC Machine Hourly Rate Calculator](https://aykutmayali.com/cnc-hourly-rate-calculator/): Free Excel and Google Sheets calculator for the cost rate and sell rate of each CNC machine hour. Gumroad: https://aykutmayali.gumroad.com/l/free-cnc-hourly-rate-calculator
+
 ## Migrations with a deadline
 
 - [LS Exit](https://aykutmayali.com/ls-exit/): Move off Lemon Squeezy before 31 March 2027 without breaking subscriptions or license keys. Free open-source scanner plus migration help.

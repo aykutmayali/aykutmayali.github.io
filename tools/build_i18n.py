@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://aykutmayali.com/"
 # English pages with a Turkish twin (path relative to site root; "" = home)
 PAGES = ["", "ai-shopping-kit/", "ls-exit/", "retrace-exit/", "is-audit-workspace/",
-         "trade-tax-agent-env/", "etsy-beauty-trackers/", "leftoff/", "products/"]
+         "trade-tax-agent-env/", "etsy-beauty-trackers/", "cnc-quote-workbook/", "cnc-hourly-rate-calculator/", "leftoff/", "products/"]
 # English-only pages that still belong in the sitemap
 EXTRA = ["leftoff/privacy/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
 # External pages served on this domain from other repos (no local source file)

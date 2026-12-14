@@ -34,5 +34,13 @@
   "products/": {
     "title": "AI Alışveriş Hazırlık Araçları, Agent Skill Setleri ve Dijital Ürünler | Aykut Mayali",
     "description": "Ücretsiz AI Alışveriş Hazırlık Skoru, Etsy ve Shopify satıcıları için Gumroad skill setleri, geçiş tarayıcıları ve canlıya çıkış incelemeleri. Mağazanı ChatGPT ve AI asistanların okuyabileceği hale getir."
+  },
+  "cnc-quote-workbook/": {
+    "title": "CNC İş Atölyesi Teklif ve Makine Saat Ücreti Çalışma Kitabı (Excel + Google Sheets) | Aykut Mayali",
+    "description": "Gerçek makine saat ücretini hesapla, bir parçayı beş adet kademesinde fiyatla ve temiz bir teklif gönder. CNC iş atölyeleri için Excel ve Google Sheets çalışma kitabı."
+  },
+  "cnc-hourly-rate-calculator/": {
+    "title": "Ücretsiz CNC Makine Saat Ücreti Hesaplayıcı (Excel + Google Sheets) | Aykut Mayali",
+    "description": "Ücretsiz Excel ve Google Sheets hesaplayıcı: her CNC makinenin bir çalışma saatinin gerçek maliyeti ve hedef marja ulaşmak için satış ücreti."
   }
 }
