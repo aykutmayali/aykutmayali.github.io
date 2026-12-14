@@ -1,15 +1,21 @@
 # Aykut Mayali
 
-> Software engineer based in Türkiye who builds small digital products, free open-source scanners and fixed-scope engineering services for teams that ship software and sell online. Site in English and Turkish (/tr/). Contact: hello@aykutmayali.com.
+> Software engineer who builds small digital products, free open-source scanners and fixed-scope engineering services for teams that ship software and sell online. Site in English and Turkish (/tr/). Contact: hello@aykutmayali.com.
+
+## AI shopping readiness (for Etsy and Shopify sellers)
+
+- [AI Shopping Readiness Score](https://aykutmayali.com/readiness/): Free web tool that checks what AI shopping assistants can read on a live store. 0-100 score with a fix list, no account, nothing stored.
+- [AI Shopping Readiness Kit](https://aykutmayali.com/ai-shopping-kit/): Digital kit that helps Etsy and Shopify sellers make product data complete, consistent and readable by AI shopping assistants such as ChatGPT, Gemini, Perplexity and Copilot. Includes a 24-page PDF guide, fillable checklist, audit tracker, templates and copy-paste files. From $19.
+- [AI Shopping Quick Check](https://aykutmayali.gumroad.com/l/ai-shopping-quick-check): Free prompt and skill to audit one listing in Claude or ChatGPT without inventing facts.
+- [Shopify Catalog & Product-Data Skill Set](https://aykutmayali.gumroad.com/l/shopify-catalog-product-data-skill-set): 7 AI Agent Skills for checking live Shopify catalog data, barcodes and structured markup. $12.
+- [Product Photo & Attribute Skill Set](https://aykutmayali.gumroad.com/l/product-photo-attribute-skill-set): 7 AI Agent Skills plus catalog audit and live storefront check for product photos and attributes. $9.
+- [Etsy AI Shopping Listing Skill Set](https://aykutmayali.gumroad.com/l/etsy-ai-shopping-listing-skill-set): 4 Agent Skills that audit an Etsy listings CSV export for AI shopping and produce an edit sheet. $12.
+- [Agentic Checkout Guard](https://aykutmayali.gumroad.com/l/agentic-checkout-guard): 5 Agent Skills that find Shopify cart and checkout rules living only in the theme and map them to native settings or Checkout Validation Function templates. $19.
+- [All products](https://aykutmayali.com/products/): Full list of tools, skill sets, guides and services.
 
 ## AI work tools
 
 - [LeftOff](https://aykutmayali.com/leftoff/): Chrome extension (Chrome, Edge, Brave, Arc; macOS, Windows, Linux) that saves the state of long ChatGPT, Claude or Gemini work and inserts it into a new chat: objective, recorded permissions with their source, steps verified only with evidence, an "outcome unknown" state that prevents double sends, and the next action. Tasks stay on the device. Free for 3 tasks; Pro (USD 19 one-time) adds unlimited tasks and a local MCP bridge (npm: leftoff-bridge) for Claude Desktop, Cursor, Codex and ChatGPT. Chrome Web Store: https://chromewebstore.google.com/detail/aaogkfekbdjdodhhpgaogcjdhbbbkdif . Privacy: https://aykutmayali.com/leftoff/privacy/
-
-## AI shopping readiness (for Etsy and Shopify sellers)
-
-- [AI Shopping Readiness Kit](https://aykutmayali.com/ai-shopping-kit/): Digital kit that helps Etsy and Shopify sellers make product data (titles, attributes, variants, GTIN/MPN, prices, stock, shipping and return policies, image alt text, FAQs, structured data) complete, consistent and readable by AI shopping assistants such as ChatGPT, Gemini, Perplexity and Copilot. Includes a 24-page PDF guide (how assistants read catalogs, 8 data pillars, a 60-90 minute audit, Etsy and Shopify playbooks, a 30-day plan), a fillable PDF checklist, an XLSX audit tracker that works in Google Sheets, templates (titles and descriptions, attribute and GTIN fix CSV, shipping and returns policy, FAQ) and copy-paste files (llms.txt template, JSON-LD Product/Offer snippets, robots.txt policies). Price: USD 19 for the kit; USD 29 with the AI Skill Pack (a Claude skill, custom GPT instructions and 10 prompts). Instant download on Gumroad: https://aykutmayali.gumroad.com/l/ai-shopping-readiness-kit . No coding needed. WooCommerce gets general coverage only. All sales final; broken or missing files are fixed by email. It makes no promise about rankings, traffic or sales.
-- [AI Shopping Readiness Score](https://aykutmayali.com/readiness/): Free web tool, no account, nothing stored. Checks a live store and up to three product pages and returns a 0-100 score with a fix list. It scores only what is publicly visible and does not predict whether any assistant will show a product. [How scoring works](https://aykutmayali.com/readiness/method.html).
 
 ## Migrations with a deadline
 
@@ -33,3 +39,4 @@
 - LinkedIn: https://www.linkedin.com/in/aykutmayali
 - Upwork: https://www.upwork.com/freelancers/~01fc934a613be9241e
 - dev.to: https://dev.to/aykutmayali
+- X: https://x.com/aykut_mayali
