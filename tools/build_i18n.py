@@ -19,6 +19,8 @@ PAGES = ["", "ai-shopping-kit/", "ls-exit/", "retrace-exit/", "is-audit-workspac
          "trade-tax-agent-env/", "etsy-beauty-trackers/", "leftoff/", "products/"]
 # English-only pages that still belong in the sitemap
 EXTRA = ["leftoff/privacy/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
+# External pages served on this domain from other repos (no local source file)
+EXTRA_STATIC = ["launch-audit/"]
 META = json.loads((ROOT / "tools/i18n_meta.json").read_text(encoding="utf-8"))
 ALT_RE = re.compile(r'(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?)+')
 
@@ -139,6 +141,8 @@ def sitemap():
             lines.append(f"  <url><loc>{loc}</loc><lastmod>{lm}</lastmod>\n{alts}{img}\n  </url>")
     for path in EXTRA:
         lines.append(f"  <url><loc>{BASE}{path}</loc><lastmod>{lastmod(src_file(path))}</lastmod></url>")
+    for path in EXTRA_STATIC:
+        lines.append(f"  <url><loc>{BASE}{path}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>")
     lines.append("</urlset>\n")
     (ROOT / "sitemap.xml").write_text("\n".join(lines), encoding="utf-8")
 
