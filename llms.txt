@@ -6,8 +6,8 @@
 
 - [AI Shopping Readiness Score](https://aykutmayali.com/readiness/): Free web tool that checks what AI shopping assistants can read on a live store. 0-100 score with a fix list, no account, nothing stored.
 - [AI Shopping Readiness Kit](https://aykutmayali.com/ai-shopping-kit/): Digital kit that helps Etsy and Shopify sellers make product data complete, consistent and readable by AI shopping assistants such as ChatGPT, Gemini, Perplexity and Copilot. Includes a 24-page PDF guide, fillable checklist, audit tracker, templates and copy-paste files. From $19.
-- [AI Shopping Quick Check](https://aykutmayali.gumroad.com/l/ai-shopping-quick-check): Free prompt and skill to audit one listing in Claude or ChatGPT without inventing facts.
-- [Shopify Catalog & Product-Data Skill Set](https://aykutmayali.gumroad.com/l/shopify-catalog-product-data-skill-set): 7 AI Agent Skills for checking live Shopify catalog data, barcodes and structured markup. $12.
+- [AI Shopping Quick Check](https://aykutmayali.gumroad.com/l/ai-shopping-quick-check): Free 12-point, 20-minute self-check (2-page PDF) that shows whether AI shopping assistants can read your shop.
+- [Shopify Catalog & Product-Data Skill Set](https://aykutmayali.gumroad.com/l/shopify-catalog-product-data-skill-set): 7 AI Agent Skills: a Shopify product CSV audit plus a live storefront check for barcodes and structured markup. $12.
 - [Product Photo & Attribute Skill Set](https://aykutmayali.gumroad.com/l/product-photo-attribute-skill-set): 7 AI Agent Skills plus catalog audit and live storefront check for product photos and attributes. $9.
 - [Etsy AI Shopping Listing Skill Set](https://aykutmayali.gumroad.com/l/etsy-ai-shopping-listing-skill-set): 4 Agent Skills that audit an Etsy listings CSV export for AI shopping and produce an edit sheet. $12.
 - [Agentic Checkout Guard](https://aykutmayali.gumroad.com/l/agentic-checkout-guard): 5 Agent Skills that find Shopify cart and checkout rules living only in the theme and map them to native settings or Checkout Validation Function templates. $19.
@@ -15,7 +15,7 @@
 
 ## AI work tools
 
-- [LeftOff](https://aykutmayali.com/leftoff/): Chrome extension (Chrome, Edge, Brave, Arc; macOS, Windows, Linux) that saves the state of long ChatGPT, Claude or Gemini work and inserts it into a new chat: objective, recorded permissions with their source, steps verified only with evidence, an "outcome unknown" state that prevents double sends, and the next action. Tasks stay on the device. Free for 3 tasks; Pro (USD 19 one-time) adds unlimited tasks and a local MCP bridge (npm: leftoff-bridge) for Claude Desktop, Cursor, Codex and ChatGPT. Chrome Web Store: https://chromewebstore.google.com/detail/aaogkfekbdjdodhhpgaogcjdhbbbkdif . Privacy: https://aykutmayali.com/leftoff/privacy/
+- [LeftOff](https://aykutmayali.com/leftoff/): Chrome extension (Chrome, Edge, Brave, Arc; macOS, Windows, Linux) that saves the state of long ChatGPT, Claude or Gemini work and inserts it into a new chat: objective, recorded permissions with their source, steps verified only with evidence, an "outcome unknown" state that prevents double sends, and the next action. Tasks stay on the device. Free for 3 tasks; Pro (USD 29 one-time; USD 19 launch price until 13 January 2027) adds unlimited tasks and a local MCP bridge (npm: leftoff-bridge) for Claude Desktop, Cursor, Codex and ChatGPT. Chrome Web Store: https://chromewebstore.google.com/detail/aaogkfekbdjdodhhpgaogcjdhbbbkdif . Privacy: https://aykutmayali.com/leftoff/privacy/
 
 ## CNC machine shops
 
