@@ -28,8 +28,8 @@
     "description": "Güzellik envanteri ve project pan takibi, kıvırcık saç günlüğü ve Pazar Sıfırlama kiti için tablo şablonları."
   },
   "leftoff/": {
-    "title": "LeftOff – kanıtlı yapay zekâ devir paketleri",
-    "description": "ChatGPT, Claude veya Gemini işinin kaldığı yeri kaydet: hedef, izinler, doğrulanmış adımlar, sıradaki iş. Tek tıkla yeni sohbette devam et. Yerel çalışır, MCP desteği var."
+    "title": "LeftOff: ChatGPT ve Claude sohbetini yeni sohbette kanıtıyla sürdür",
+    "description": "ChatGPT ya da Claude sohbet sınırına mı takıldın? LeftOff hedefi, izinleri, doğrulanmış adımları ve sıradaki işi kaydeder, tek tıkla yeni sohbette devam ettirir."
   },
   "products/": {
     "title": "AI Alışveriş Hazırlık Araçları, Agent Skill Setleri ve Dijital Ürünler | Aykut Mayali",
@@ -40,7 +40,11 @@
     "description": "Gerçek makine saat ücretini hesapla, bir parçayı beş adet kademesinde fiyatla ve temiz bir teklif gönder. CNC iş atölyeleri için Excel ve Google Sheets çalışma kitabı."
   },
   "cnc-hourly-rate-calculator/": {
-    "title": "Ücretsiz CNC Makine Saat Ücreti Hesaplayıcı (Excel + Google Sheets) | Aykut Mayali",
-    "description": "Ücretsiz Excel ve Google Sheets hesaplayıcı: her CNC makinenin bir çalışma saatinin gerçek maliyeti ve hedef marja ulaşmak için satış ücreti."
+    "title": "Makine Atölyesi Saat Ücreti Hesaplayıcı (Ücretsiz, Çevrimiçi + Excel) | Aykut Mayali",
+    "description": "Ücretsiz çevrimiçi CNC makine saat ücreti hesaplayıcı: hedef marjına göre makine başına gerçek maliyet ve satış ücreti. Ücretsiz Excel ve Google Sheets sürümü de var."
+  },
+  "leftoff/handoff/": {
+    "title": "Ücretsiz ChatGPT Aktarma Promptu: Yeni Sohbette Devam Et",
+    "description": "ChatGPT sohbet uzunluğu sınırına mı takıldın? Kararları, kanıtları ve belirsiz adımları koruyan bir aktarma promptu oluştur. Ücretsiz, tarayıcında çalışır."
   }
 }

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate a Machine Shop Hourly Rate (With Formulas)</title>
+<meta name="description" content="Build a machine shop hourly rate from your own costs: depreciation, energy, maintenance, operator, overhead and margin, with a worked example.">
+<link rel="canonical" href="https://aykutmayali.com/guides/machine-shop-hourly-rate/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aykut Mayali">
+<meta property="og:title" content="How to Calculate a Machine Shop Hourly Rate (With Formulas)">
+<meta property="og:description" content="Build a machine shop hourly rate from your own costs: depreciation, energy, maintenance, operator, overhead and margin, with a worked example.">
+<meta property="og:url" content="https://aykutmayali.com/guides/machine-shop-hourly-rate/">
+<meta property="og:image" content="https://aykutmayali.com/cnc-hourly-rate-calculator/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate a Machine Shop Hourly Rate (With Formulas)">
+<meta name="twitter:description" content="Build a machine shop hourly rate from your own costs: depreciation, energy, maintenance, operator, overhead and margin, with a worked example.">
+<meta name="twitter:image" content="https://aykutmayali.com/cnc-hourly-rate-calculator/cover.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.article{max-width:720px;margin:0 auto;padding:3rem 1.25rem 4rem}
+.article h1{font-size:2.1rem}.article h2{margin-top:2.75rem}.article h3{margin-top:1.5rem}
+.article p,.article li{color:#cbd5e1}.article p{margin:0 0 1rem}
+.article .meta{color:#94a3b8;font-size:.875rem;margin-top:.75rem}
+.tablewrap{overflow-x:auto;margin:1.25rem 0}
+.article table{width:100%;border-collapse:collapse;font-size:.92rem}
+.article th,.article td{border:1px solid #1e293b;padding:.55rem .65rem;text-align:left;vertical-align:top;color:#cbd5e1}
+.article th{background:#0f172a;color:#f1f5f9}.article td.n,.article th.n{text-align:right;white-space:nowrap}
+.article pre.code{white-space:pre-wrap}
+.article details{margin:.75rem 0}.article summary{cursor:pointer;font-weight:600}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to calculate a machine shop hourly rate","description":"Formulas and a worked example for building a machine shop cost rate and sell rate from your own costs.","author":{"@type":"Person","name":"Aykut Mayali","url":"https://aykutmayali.com/"},"publisher":{"@type":"Person","name":"Aykut Mayali","url":"https://aykutmayali.com/"},"datePublished":"2026-12-16","dateModified":"2026-12-16","image":"https://aykutmayali.com/cnc-hourly-rate-calculator/cover.png","mainEntityOfPage":"https://aykutmayali.com/guides/machine-shop-hourly-rate/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between a cost rate and a sell rate?","acceptedAnswer":{"@type":"Answer","text":"The cost rate is what one billable hour of a machine costs you. The sell rate is what you charge: the cost rate divided by (1 minus your target margin)."}},{"@type":"Question","name":"Should every machine have its own hourly rate?","acceptedAnswer":{"@type":"Answer","text":"Yes. Machines differ in price, power use, maintenance and how many hours they sell, so one shop-wide rate overcharges some work and undercharges other work."}},{"@type":"Question","name":"How many hours per year should I use?","acceptedAnswer":{"@type":"Answer","text":"Use the hours you realistically bill on that machine, not the hours the shop is open. Look at past job records if you have them."}},{"@type":"Question","name":"Can I just use a competitor's hourly rate?","acceptedAnswer":{"@type":"Answer","text":"You can compare against it, but don't build on it. Their machines, rent, wages and utilization are different from yours, so their rate tells you little about your costs."}}]}</script>
+</head>
+<body class="lang-en">
+<header class="nav"><div class="wrap navin">
+  <a href="../../" class="brand">Aykut Mayali<span class="acc">.</span></a>
+  <nav class="links">
+    <a href="../../products/">Products</a>
+    <a href="../../readiness/">Readiness Score</a>
+    <a href="../../ai-shopping-kit/">AI Shopping Kit</a>
+    <a href="../../leftoff/">LeftOff</a>
+    <a href="../">Guides</a>
+    <a href="../../#contact">Contact</a>
+  </nav>
+</div></header>
+<main>
+<article class="article">
+  <p class="kicker">Guide · CNC machine shops</p>
+  <h1>How to calculate a machine shop hourly rate</h1>
+  <p class="meta">By Aykut Mayali · Updated December 2026</p>
+
+  <p class="lead">Your hourly rate is the number behind almost every quote you send. If it's built on a guess, every quote inherits the guess. This guide shows the formulas for building a rate from your own costs, one machine at a time, with a worked example you can check line by line.</p>
+
+  <h2>Cost rate and sell rate</h2>
+  <p>Keep two numbers for each machine:</p>
+  <ul class="list">
+    <li><strong>Cost rate:</strong> what one billable hour of that machine costs you, including its share of the shop.</li>
+    <li><strong>Sell rate:</strong> what you charge for that hour, so the job leaves the margin you want.</li>
+  </ul>
+  <p>Quoting at the cost rate means working for nothing. Knowing the cost rate tells you how low you can go when you need a job, and where to stop.</p>
+
+  <h2>The parts of the rate</h2>
+
+  <h3>1. Depreciation per hour</h3>
+<pre class="code">depreciation/h = (purchase price − residual value) ÷ (life in years × hours per year)</pre>
+  <p>Purchase price includes delivery, rigging and installation. Residual value is what you expect to sell the machine for at the end of its life. Hours per year is the number of hours you expect to <em>bill</em> on that machine. If the machine is financed, you can add the yearly interest to the top of the formula or keep it in overhead; just don't count it twice.</p>
+
+  <h3>2. Energy per hour</h3>
+<pre class="code">energy/h = rated power (kW) × average load factor × price per kWh</pre>
+  <p>A machine rarely draws its full rated power. The load factor is the average share it actually uses over a typical job. If you can, measure it with a meter for a week. If you can't, pick a cautious estimate and write down that it's an estimate.</p>
+
+  <h3>3. Maintenance and consumables per hour</h3>
+<pre class="code">maintenance/h = (yearly maintenance + yearly consumables) ÷ hours per year</pre>
+  <p>Maintenance covers service contracts, spare parts and repairs. Consumables cover coolant, way oil, filters and general tool wear. Special tooling for a particular job is better quoted on that job.</p>
+
+  <h3>4. Operator per hour</h3>
+<pre class="code">operator/h = fully loaded operator cost per hour ÷ machines per operator</pre>
+  <p>“Fully loaded” means wages plus payroll taxes, insurance, paid leave and other benefits, divided by paid hours. If one operator runs two machines at once, each machine carries half.</p>
+
+  <h3>5. Overhead per billable hour</h3>
+<pre class="code">overhead/h = yearly shop overhead ÷ total billable hours of all machines</pre>
+  <p>Overhead is everything that isn't tied to one machine: rent, building energy, insurance, CAM and ERP software, office staff, your own salary if you don't run a machine, accounting, vehicles. Dividing by <em>total</em> billable hours spreads it across every machine.</p>
+
+  <h3>6. Cost rate and sell rate</h3>
+<pre class="code">cost rate = depreciation/h + energy/h + maintenance/h + operator/h + overhead/h
+sell rate = cost rate ÷ (1 − target margin)</pre>
+  <p>Margin here means profit as a share of the price. A 30% margin is not the same as a 30% markup: dividing by 0.70 adds about 42.9% to the cost, while multiplying by 1.30 adds 30% and leaves you a margin of about 23%.</p>
+
+  <h2>Worked example</h2>
+  <p class="note">These are <strong>example numbers</strong> to show the arithmetic. They are not typical or recommended values. Use your own figures.</p>
+  <p>A small shop with three similar 3-axis machining centres. We price one of them. Each machine bills 2,000 hours a year.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Input</th><th class="n">Example value</th></tr></thead>
+    <tbody>
+      <tr><td>Purchase price (installed)</td><td class="n">$150,000</td></tr>
+      <tr><td>Residual value</td><td class="n">$30,000</td></tr>
+      <tr><td>Life</td><td class="n">10 years</td></tr>
+      <tr><td>Billable hours per year</td><td class="n">2,000</td></tr>
+      <tr><td>Rated power / load factor</td><td class="n">15 kW / 0.5</td></tr>
+      <tr><td>Electricity price</td><td class="n">$0.20 per kWh</td></tr>
+      <tr><td>Yearly maintenance + consumables</td><td class="n">$4,000 + $2,000</td></tr>
+      <tr><td>Operator, fully loaded</td><td class="n">$30.00/h, runs 2 machines</td></tr>
+      <tr><td>Yearly shop overhead</td><td class="n">$90,000</td></tr>
+      <tr><td>Total billable hours (3 machines)</td><td class="n">6,000</td></tr>
+      <tr><td>Target margin</td><td class="n">30%</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="list">
+    <li>Depreciation: (150,000 − 30,000) ÷ (10 × 2,000) = 120,000 ÷ 20,000 = <strong>$6.00/h</strong></li>
+    <li>Energy: 15 × 0.5 × 0.20 = <strong>$1.50/h</strong></li>
+    <li>Maintenance and consumables: (4,000 + 2,000) ÷ 2,000 = <strong>$3.00/h</strong></li>
+    <li>Operator: 30.00 ÷ 2 = <strong>$15.00/h</strong></li>
+    <li>Overhead: 90,000 ÷ 6,000 = <strong>$15.00/h</strong></li>
+    <li>Cost rate: 6.00 + 1.50 + 3.00 + 15.00 + 15.00 = <strong>$40.50/h</strong></li>
+    <li>Sell rate: 40.50 ÷ (1 − 0.30) = 40.50 ÷ 0.70 = <strong>$57.86/h</strong></li>
+  </ul>
+  <p>Notice that the machine itself (depreciation, energy, maintenance) is only $10.50 of the $40.50. The operator and the shop are the larger part. That's why shops that only think about the machine's price tend to underprice.</p>
+
+  <h2>Utilization changes everything</h2>
+  <p>“Hours per year” is the input people get wrong most often. A shop that's open one shift of 8 hours for 250 days has 2,000 open hours. But machines rarely bill every open hour: there are gaps between jobs, waiting for material, maintenance, quoting, rework. Many costs stay the same whether the machine is busy or idle, so fewer billable hours means each one has to carry more.</p>
+  <p>Take the same shop, but each machine bills 1,500 hours instead of 2,000. The operator is still paid for 2,000 hours ($30 × 2,000 = $60,000 a year, shared by two machines, so $30,000 per machine), and the overhead is still $90,000.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Per billable hour</th><th class="n">2,000 h/year</th><th class="n">1,500 h/year</th></tr></thead>
+    <tbody>
+      <tr><td>Depreciation</td><td class="n">$6.00</td><td class="n">120,000 ÷ 15,000 = $8.00</td></tr>
+      <tr><td>Energy</td><td class="n">$1.50</td><td class="n">$1.50</td></tr>
+      <tr><td>Maintenance + consumables</td><td class="n">$3.00</td><td class="n">6,000 ÷ 1,500 = $4.00</td></tr>
+      <tr><td>Operator</td><td class="n">$15.00</td><td class="n">30,000 ÷ 1,500 = $20.00</td></tr>
+      <tr><td>Overhead</td><td class="n">$15.00</td><td class="n">90,000 ÷ 4,500 = $20.00</td></tr>
+      <tr><td><strong>Cost rate</strong></td><td class="n"><strong>$40.50</strong></td><td class="n"><strong>$53.50</strong></td></tr>
+      <tr><td><strong>Sell rate at 30% margin</strong></td><td class="n"><strong>$57.86</strong></td><td class="n"><strong>$76.43</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p>A quarter fewer billable hours raises the cost rate by about 32%, with no change in what anything costs. If you price at $57.86 while really billing 1,500 hours, each hour you sell leaves a margin of about 7.5% instead of 30% (57.86 − 53.50 = 4.36, and 4.36 ÷ 57.86 ≈ 7.5%).</p>
+  <p>Be honest with this number. Base it on past job records if you have them. If you're new, start cautious and update it every few months.</p>
+
+  <h2>Why copying a competitor's rate fails</h2>
+  <p>It's tempting to ask around and use whatever rate other shops charge. The trouble is that their rate comes from their costs: a machine they may have paid off years ago, different rent, different wages, a different number of billable hours, and a different idea of what margin they need. Their rate can be right for them and wrong for you in either direction.</p>
+  <p>Use competitors' prices as a market check, after you know your own cost rate. If the market price is below your cost rate, you need to change something: utilization, overhead, the type of work you take, or the machine you put it on. Lowering your quote doesn't fix it.</p>
+
+  <h2>Practical tips</h2>
+  <ul class="list">
+    <li>Give each machine its own rate. A 5-axis machine and a manual lathe shouldn't share one.</li>
+    <li>Recalculate when something big changes: a new machine, a new lease, a wage rise, a new shift.</li>
+    <li>Use the sell rate for setup and programming time too, unless you deliberately price those differently.</li>
+    <li>Keep all inputs in one place so you can see what each rate is built from.</li>
+  </ul>
+
+  <h2>Calculate yours</h2>
+  <p>The free <a href="../../cnc-hourly-rate-calculator/" data-track="guide-hourly-rate-calculator">CNC hourly rate calculator</a> (Excel and Google Sheets) uses exactly these formulas for up to 12 machines, in any currency.</p>
+  <p>When you're ready to price whole jobs, the <a href="../../cnc-quote-workbook/" data-track="guide-hourly-rate-workbook">Job Shop Quote &amp; Shop-Rate Workbook</a> ($39) adds a quote builder with 5 quantity breaks, a printable customer quote, a quote log with win rate, and job actuals so you can compare quoted and real times. Code <strong>CNCLAUNCH</strong> takes 25% off for the first 20 buyers. For the full quoting method, see <a href="../how-to-quote-cnc-machining/" data-track="guide-hourly-rate-quote-guide">how to quote CNC machining jobs</a>.</p>
+  <div class="ctas"><a href="../../cnc-hourly-rate-calculator/" class="btn btn-p" data-track="guide-hourly-rate-calculator-cta">Get the free calculator</a><a href="https://aykutmayali.gumroad.com/l/cnc-quote-workbook/CNCLAUNCH" class="btn btn-s" target="_blank" rel="noopener" data-track="guide-hourly-rate-buy">Workbook, 25% off</a></div>
+
+  <h2>Questions</h2>
+  <details class="card"><summary>What is the difference between a cost rate and a sell rate?</summary><p class="muted">The cost rate is what one billable hour of a machine costs you. The sell rate is what you charge: the cost rate divided by (1 minus your target margin).</p></details>
+  <details class="card"><summary>Should every machine have its own hourly rate?</summary><p class="muted">Yes. Machines differ in price, power use, maintenance and how many hours they sell, so one shop-wide rate overcharges some work and undercharges other work.</p></details>
+  <details class="card"><summary>How many hours per year should I use?</summary><p class="muted">Use the hours you realistically bill on that machine, not the hours the shop is open. Look at past job records if you have them.</p></details>
+  <details class="card"><summary>Can I just use a competitor's hourly rate?</summary><p class="muted">You can compare against it, but don't build on it. Their machines, rent, wages and utilization are different from yours, so their rate tells you little about your costs.</p></details>
+
+  <p class="fine" style="margin-top:2.5rem">This guide is general information, not accounting or tax advice. How you treat depreciation for tax purposes may differ from how you price.</p>
+  <p class="small"><a href="../">← All guides</a></p>
+</article>
+</main>
+<footer class="foot"><div class="wrap">
+  © 2026 Aykut Mayali · <a href="mailto:hello@aykutmayali.com">hello@aykutmayali.com</a> · <a href="https://github.com/aykutmayali">GitHub</a> · <a href="https://linkedin.com/in/aykutmayali">LinkedIn</a> · <a href="https://www.upwork.com/freelancers/~01fc934a613be9241e">Upwork</a> · <a href="https://dev.to/aykutmayali">dev.to</a>
+</div></footer>
+<script src="../../assets/track.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ChatGPT Handoff Prompt Generator: Continue in a New Chat</title>
+<meta name="description" content="Hit ChatGPT's maximum conversation length? Build a handoff prompt that keeps decisions, evidence and unconfirmed steps. Free, runs in your browser.">
+<link rel="canonical" href="https://aykutmayali.com/leftoff/handoff/">
+<link rel="alternate" hreflang="en" href="https://aykutmayali.com/leftoff/handoff/">
+<link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/leftoff/handoff/">
+<link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/leftoff/handoff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aykut Mayali">
+<meta property="og:title" content="Free ChatGPT Handoff Prompt Generator: Continue in a New Chat">
+<meta property="og:description" content="Hit ChatGPT's maximum conversation length? Build a handoff prompt that keeps decisions, evidence and unconfirmed steps. Free, runs in your browser.">
+<meta property="og:url" content="https://aykutmayali.com/leftoff/handoff/">
+<meta property="og:image" content="https://aykutmayali.com/leftoff/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free ChatGPT Handoff Prompt Generator: Continue in a New Chat">
+<meta name="twitter:description" content="Hit ChatGPT's maximum conversation length? Build a handoff prompt that keeps decisions, evidence and unconfirmed steps. Free, runs in your browser.">
+<meta name="twitter:image" content="https://aykutmayali.com/leftoff/og.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://aykutmayali.com/leftoff/handoff/#app", "name": "ChatGPT Handoff Prompt Generator", "url": "https://aykutmayali.com/leftoff/handoff/", "description": "Free in-browser tool that writes a checkpoint prompt for a long ChatGPT, Claude or Gemini chat and turns the checkpoint into a handoff prompt for a new chat: goal, decisions, rejected approaches, done steps with evidence, steps with unknown outcome, open questions, permissions and next action.", "applicationCategory": "BrowserApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": ["en", "tr"], "image": "https://aykutmayali.com/leftoff/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Aykut Mayali", "url": "https://aykutmayali.com/"}, "isPartOf": {"@type": "WebSite", "name": "Aykut Mayali", "url": "https://aykutmayali.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aykut Mayali", "item": "https://aykutmayali.com/"}, {"@type": "ListItem", "position": 2, "name": "LeftOff", "item": "https://aykutmayali.com/leftoff/"}, {"@type": "ListItem", "position": 3, "name": "ChatGPT Handoff Prompt Generator", "item": "https://aykutmayali.com/leftoff/handoff/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this send my text anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The generator runs in your browser and your text never leaves it. Your draft is kept only in this browser's local storage, and Clear deletes it."}}, {"@type": "Question", "name": "Why not just ask the chat to “summarize”?", "acceptedAnswer": {"@type": "Answer", "text": "A summary shortens the conversation and loses what the next chat needs most: the decisions and why they were made, the evidence for finished steps, and the steps whose outcome is unknown. Without those, the new chat redoes work or repeats an action, such as sending the same email twice."}}, {"@type": "Question", "name": "Does it work with Claude and Gemini?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ask ChatGPT, Claude or Gemini for the checkpoint, and paste the handoff into any of them. Choose the AI you are moving to: for Claude the checkpoint is wrapped in XML-style checkpoint tags, which Claude follows well."}}, {"@type": "Question", "name": "ChatGPT says I reached the maximum length. Can I still get a checkpoint?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes: edit one of your recent messages, replace it with the Step 1 prompt and send it. The reply is based on the chat up to that message, so anything after it is missing from the checkpoint. If that does not work, fill in the fields yourself."}}]}]}</script>
+<style>
+.tool{display:grid;gap:1.25rem;grid-template-columns:1fr;margin-top:1.5rem}
+@media(min-width:960px){.tool{grid-template-columns:1fr 1fr}.sticky{position:sticky;top:5rem}}
+.fld{margin:0 0 1.1rem}
+.fld label,.legend{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem;color:#f1f5f9}
+.hint{margin:.1rem 0 .4rem;font-size:.8rem;color:#94a3b8}
+.tool textarea,.tool select,.tool input[type=text]{width:100%;background:#020617;color:#f1f5f9;border:1px solid #334155;border-radius:.5rem;padding:.6rem .75rem;font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tool textarea{resize:vertical;min-height:4.5rem}
+.tool textarea:focus,.tool select:focus,.tool input:focus,button:focus-visible{outline:2px solid #34d399;outline-offset:1px}
+button.btn{border:0;cursor:pointer;font-family:inherit;line-height:inherit}
+button.btn-s{background:transparent;border:1px solid #334155}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.out{white-space:pre-wrap;word-break:break-word;max-height:32rem;margin-top:.75rem;color:#e2e8f0}
+.status{min-height:1.3em;margin:.6rem 0 0;font-size:.85rem;color:#6ee7b7}
+.seg{border:1px solid #1e293b;border-radius:.75rem;padding:.75rem 1rem;margin:1.5rem 0 0;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.seg legend{padding:0 .35rem;font-size:.85rem;font-weight:600;color:#94a3b8}
+.seg label{display:inline-flex;gap:.4rem;align-items:center;cursor:pointer;font-size:.92rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{position:relative;padding-left:2.1rem;margin:.7rem 0;color:#cbd5e1}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:.05rem;width:1.5rem;height:1.5rem;border-radius:50%;background:rgba(16,185,129,.15);color:#6ee7b7;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cta{border-color:rgba(16,185,129,.45)}
+#faq .card{margin-bottom:1rem}
+</style>
+</head>
+<body class="lang-en">
+<header class="nav"><div class="wrap navin">
+  <a href="../../" class="brand">Aykut Mayali<span class="acc">.</span></a>
+  <nav class="links">
+    <a href="../../products/" data-en="Products" data-tr="Ürünler">Products</a>
+    <a href="../../readiness/">Readiness Score</a>
+    <a href="../../ai-shopping-kit/">AI Shopping Kit</a>
+    <a href="../">LeftOff</a>
+    <a href="https://aykutmayali.com/launch-audit/" data-en="Launch Audit" data-tr="Launch Audit">Launch Audit</a>
+    <a href="../../#contact" data-en="Contact" data-tr="İletişim">Contact</a>
+  </nav>
+  <div class="langs"><button id="btn-en" class="lb on" type="button">EN</button><button id="btn-tr" class="lb" type="button">TR</button></div>
+</div></header>
+<main>
+<section class="wrap hero">
+  <div>
+    <p class="kicker"><span data-en="Free tool from LeftOff" data-tr="LeftOff’tan ücretsiz araç">Free tool from LeftOff</span></p>
+    <div class="row"><span class="pill pill-free" data-en="Free" data-tr="Ücretsiz">Free</span><span class="pill" data-en="No sign-up" data-tr="Kayıt yok">No sign-up</span></div>
+    <h1 data-en="Free ChatGPT handoff prompt generator" data-tr="Ücretsiz ChatGPT aktarma (handoff) promptu oluşturucu">Free ChatGPT handoff prompt generator</h1>
+    <p class="lead" data-en="Did ChatGPT say “You’ve reached the maximum length for this conversation”? Move the work to a new chat, or to Claude or Gemini, without losing the decisions, the evidence for finished steps, or the steps nobody confirmed." data-tr="ChatGPT “Bu sohbetin azami uzunluğuna ulaştınız” mı dedi? İşi yeni bir sohbete ya da Claude veya Gemini’ye taşı; kararları, biten adımların kanıtlarını ve kimsenin doğrulamadığı adımları kaybetme.">Did ChatGPT say “You’ve reached the maximum length for this conversation”? Move the work to a new chat, or to Claude or Gemini, without losing the decisions, the evidence for finished steps, or the steps nobody confirmed.</p>
+    <div class="ctas"><a href="#step1" class="btn btn-p"><span data-en="Start with step 1" data-tr="1. adımla başla">Start with step 1</span></a><a href="../" class="btn btn-s"><span data-en="What is LeftOff?" data-tr="LeftOff nedir?">What is LeftOff?</span></a></div>
+  </div>
+  <div class="card side glance"><p class="muted small"><span data-en="How it works" data-tr="Nasıl çalışır">How it works</span></p>
+    <ol class="steps">
+      <li data-en="Copy the checkpoint prompt into your old chat." data-tr="Kontrol noktası promptunu eski sohbetine yapıştır.">Copy the checkpoint prompt into your old chat.</li>
+      <li data-en="Paste its reply here, or fill the fields yourself." data-tr="Gelen yanıtı buraya yapıştır ya da alanları kendin doldur.">Paste its reply here, or fill the fields yourself.</li>
+      <li data-en="Copy the handoff prompt into the new chat." data-tr="Aktarma promptunu yeni sohbete yapıştır.">Copy the handoff prompt into the new chat.</li>
+    </ol>
+    <p class="muted small" data-en="Runs in your browser. Nothing you type is sent anywhere." data-tr="Tarayıcında çalışır. Yazdığın hiçbir şey bir yere gönderilmez.">Runs in your browser. Nothing you type is sent anywhere.</p>
+  </div>
+</section>
+
+<form id="handoff-form" autocomplete="off" novalidate>
+<section class="wrap sec" id="step1">
+  <h2 id="step1-h" data-en="Step 1: ask your current chat for a checkpoint" data-tr="1. adım: mevcut sohbetinden bir kontrol noktası iste">Step 1: ask your current chat for a checkpoint</h2>
+  <p class="muted" data-en="Send this as a message in the chat you are leaving. It asks for the state of the work, not a summary of the conversation." data-tr="Bunu ayrıldığın sohbete mesaj olarak gönder. Sohbetin özetini değil, işin durumunu ister.">Send this as a message in the chat you are leaving. It asks for the state of the work, not a summary of the conversation.</p>
+  <fieldset class="seg">
+    <legend data-en="Prompt language" data-tr="Prompt dili">Prompt language</legend>
+    <label><input type="radio" name="plang" value="en" checked> <span data-en="English" data-tr="İngilizce">English</span></label>
+    <label><input type="radio" name="plang" value="tr"> Türkçe</label>
+    <span class="muted small" data-en="Applies to both prompts. The AI usually answers in the prompt’s language." data-tr="İki prompt için de geçerli. Yapay zekâ genellikle promptun dilinde yanıt verir.">Applies to both prompts. The AI usually answers in the prompt’s language.</span>
+  </fieldset>
+  <pre class="code out" id="checkpoint-prompt" aria-labelledby="step1-h">I'm going to continue this work in a new chat. Before I do, write a checkpoint of where we are. Don't summarize the conversation; record the state of the work.
+
+Reply with one code block (```) and nothing else. Use these headings, in this order:
+
+GOAL: what we are trying to achieve, in one or two sentences.
+DECISIONS: decisions we made, each with the reason.
+REJECTED APPROACHES: approaches we tried or considered and dropped, each with why.
+DONE: finished steps. For each one, give the evidence and where it can be checked (a link, file, commit, output or message). A step with no evidence goes under OUTCOME UNKNOWN instead.
+OUTCOME UNKNOWN: steps that were started but whose result is not confirmed, for example an email that may or may not have been sent, a payment, a post or a deploy. Say how to check each one.
+OPEN QUESTIONS: questions that are still unanswered.
+PERMISSIONS AND CONSTRAINTS: what I allowed you to do, and the limits I set (budget, tone, tools, things not to touch). Quote my words where you can.
+NEXT ACTION: the single, exact next step.
+
+Rules: use only what is in this conversation. Don't invent evidence. Write "none" under an empty heading. Keep it short enough to paste into a new chat.</pre>
+  <div class="btns"><button type="button" class="btn btn-p" id="copy-checkpoint" data-track="handoff-copy-prompt" data-track-detail="checkpoint" data-en="Copy checkpoint prompt" data-tr="Kontrol noktası promptunu kopyala">Copy checkpoint prompt</button></div>
+  <p class="status" id="cp-status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="band" id="step2"><div class="wrap">
+  <h2 data-en="Step 2: build the handoff prompt" data-tr="2. adım: aktarma promptunu oluştur">Step 2: build the handoff prompt</h2>
+  <p class="muted" data-en="Paste the checkpoint the chat wrote and press Fill, or type into the fields. One item per line. The preview updates as you type, and your draft is saved in this browser." data-tr="Sohbetin yazdığı kontrol noktasını yapıştırıp Doldur’a bas ya da alanlara kendin yaz. Her satıra bir madde. Önizleme sen yazdıkça güncellenir; taslağın bu tarayıcıda saklanır.">Paste the checkpoint the chat wrote and press Fill, or type into the fields. One item per line. The preview updates as you type, and your draft is saved in this browser.</p>
+  <div class="tool">
+    <div class="card">
+      <div class="fld">
+        <label for="f-paste" data-en="Paste the checkpoint (optional)" data-tr="Kontrol noktasını yapıştır (isteğe bağlı)">Paste the checkpoint (optional)</label>
+        <p class="hint" id="h-paste" data-en="The code block the chat replied with. Headings in English or Turkish are recognised." data-tr="Sohbetin yanıt olarak yazdığı kod bloğu. İngilizce ve Türkçe başlıklar tanınır.">The code block the chat replied with. Headings in English or Turkish are recognised.</p>
+        <textarea id="f-paste" rows="5" aria-describedby="h-paste" data-ph-en="GOAL: …&#10;DECISIONS: …&#10;NEXT ACTION: …" data-ph-tr="AMAÇ: …&#10;KARARLAR: …&#10;SONRAKİ ADIM: …"></textarea>
+        <div class="btns"><button type="button" class="btn btn-s" id="fill-from-paste" data-en="Fill the fields" data-tr="Alanları doldur">Fill the fields</button></div>
+        <p class="status" id="paste-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="fld">
+        <label for="f-target" data-en="AI you are moving to" data-tr="Geçtiğin yapay zekâ">AI you are moving to</label>
+        <select id="f-target">
+          <option value="chatgpt">ChatGPT</option>
+          <option value="claude">Claude</option>
+          <option value="gemini">Gemini</option>
+          <option value="other" data-en="Other" data-tr="Diğer">Other</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="f-title" data-en="Task name (optional)" data-tr="Görev adı (isteğe bağlı)">Task name (optional)</label>
+        <input type="text" id="f-title" maxlength="120" data-ph-en="Ship the v1 newsletter" data-ph-tr="İlk bülteni yayınla">
+      </div>
+      <div class="fld">
+        <label for="f-goal" data-en="Goal" data-tr="Amaç">Goal</label>
+        <p class="hint" id="h-goal" data-en="What the work is for, in one or two sentences." data-tr="İşin ne için yapıldığı, bir iki cümleyle.">What the work is for, in one or two sentences.</p>
+        <textarea id="f-goal" rows="2" aria-describedby="h-goal"></textarea>
+      </div>
+      <div class="fld">
+        <label for="f-decisions" data-en="Decisions made, and why" data-tr="Alınan kararlar ve gerekçeleri">Decisions made, and why</label>
+        <p class="hint" id="h-decisions" data-en="So the new chat doesn’t reopen them." data-tr="Yeni sohbet bunları yeniden tartışmasın diye.">So the new chat doesn’t reopen them.</p>
+        <textarea id="f-decisions" rows="3" aria-describedby="h-decisions" data-ph-en="Use Buttondown, not Mailchimp: cheaper for our list size" data-ph-tr="Mailchimp yerine Buttondown: liste boyutumuz için daha ucuz"></textarea>
+      </div>
+      <div class="fld">
+        <label for="f-rejected" data-en="Rejected approaches" data-tr="Vazgeçilen yaklaşımlar">Rejected approaches</label>
+        <p class="hint" id="h-rejected" data-en="What was tried or considered and dropped, and why." data-tr="Denenen ya da düşünülüp bırakılanlar ve nedeni.">What was tried or considered and dropped, and why.</p>
+        <textarea id="f-rejected" rows="2" aria-describedby="h-rejected"></textarea>
+      </div>
+      <div class="fld">
+        <label for="f-done" data-en="Steps done, with evidence" data-tr="Tamamlanan adımlar ve kanıtları">Steps done, with evidence</label>
+        <p class="hint" id="h-done" data-en="Each step with where it can be checked: a link, file, commit, output or message." data-tr="Her adım, nerede doğrulanabileceğiyle: bağlantı, dosya, commit, çıktı ya da mesaj.">Each step with where it can be checked: a link, file, commit, output or message.</p>
+        <textarea id="f-done" rows="3" aria-describedby="h-done" data-ph-en="Draft approved: approval message, Dec 8 14:02" data-ph-tr="Taslak onaylandı: onay mesajı, 8 Ara 14:02"></textarea>
+      </div>
+      <div class="fld">
+        <label for="f-unknown" data-en="Steps with unknown outcome" data-tr="Sonucu belirsiz adımlar">Steps with unknown outcome</label>
+        <p class="hint" id="h-unknown" data-en="Started but not confirmed, like an email that may or may not have gone out. The new chat checks these before redoing anything." data-tr="Başlanmış ama doğrulanmamış; örneğin gidip gitmediği bilinmeyen bir e-posta. Yeni sohbet bir şeyi yeniden yapmadan önce bunları kontrol eder.">Started but not confirmed, like an email that may or may not have gone out. The new chat checks these before redoing anything.</p>
+        <textarea id="f-unknown" rows="2" aria-describedby="h-unknown" data-ph-en="Send newsletter: tab closed before confirmation; check Buttondown for a sent campaign" data-ph-tr="Bülteni gönder: onaydan önce sekme kapandı; Buttondown’da gönderilmiş kampanya var mı bak"></textarea>
+      </div>
+      <div class="fld">
+        <label for="f-questions" data-en="Open questions" data-tr="Açık sorular">Open questions</label>
+        <textarea id="f-questions" rows="2"></textarea>
+      </div>
+      <div class="fld">
+        <label for="f-permissions" data-en="Permissions and constraints you gave" data-tr="Verdiğin izinler ve kısıtlar">Permissions and constraints you gave</label>
+        <p class="hint" id="h-permissions" data-en="What the AI may do, and limits: budget, tone, tools, things not to touch. Anything beyond these, the new chat asks you first." data-tr="Yapay zekânın neleri yapabileceği ve sınırlar: bütçe, üslup, araçlar, dokunulmayacak şeyler. Bunların dışındaki her şey için yeni sohbet önce sana sorar.">What the AI may do, and limits: budget, tone, tools, things not to touch. Anything beyond these, the new chat asks you first.</p>
+        <textarea id="f-permissions" rows="2" aria-describedby="h-permissions" data-ph-en="May send the newsletter after I approve the draft" data-ph-tr="Taslağı onayladıktan sonra bülteni gönderebilir"></textarea>
+      </div>
+      <div class="fld">
+        <label for="f-next" data-en="Exact next action" data-tr="Net sonraki adım">Exact next action</label>
+        <textarea id="f-next" rows="2"></textarea>
+      </div>
+    </div>
+    <div>
+      <div class="card sticky">
+        <h3 id="out-h" style="margin-top:0" data-en="Handoff prompt for the new chat" data-tr="Yeni sohbet için aktarma promptu">Handoff prompt for the new chat</h3>
+        <pre class="code out" id="handoff-out" aria-labelledby="out-h"></pre>
+        <div class="btns">
+          <button type="button" class="btn btn-p" id="copy-handoff" data-track="handoff-copy-prompt" data-track-detail="handoff" data-en="Copy handoff prompt" data-tr="Aktarma promptunu kopyala">Copy handoff prompt</button>
+          <button type="button" class="btn btn-s" id="download-handoff" data-track="handoff-download" data-en="Download .md" data-tr=".md indir">Download .md</button>
+          <button type="button" class="btn btn-s" id="clear-handoff" data-en="Clear" data-tr="Temizle">Clear</button>
+        </div>
+        <p class="status" id="out-status" role="status" aria-live="polite"></p>
+        <p class="muted small" id="target-tip"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+</form>
+
+<section class="wrap sec" id="leftoff">
+  <div class="card cta">
+    <h2 data-en="Doing this by hand every time? LeftOff does it in one click." data-tr="Bunu her seferinde elle mi yapıyorsun? LeftOff tek tıkla yapar.">Doing this by hand every time? LeftOff does it in one click.</h2>
+    <p class="muted" data-en="LeftOff is a free Chrome extension. It puts the checkpoint request into your ChatGPT, Claude or Gemini chat, saves the reply as a task, and inserts it into a new chat, even in a different AI. You mark steps verified with evidence as work lands, so the task stays current between chats." data-tr="LeftOff ücretsiz bir Chrome eklentisidir. Kontrol noktası isteğini ChatGPT, Claude ya da Gemini sohbetine koyar, yanıtı görev olarak kaydeder ve yeni bir sohbete, farklı bir yapay zekâda bile, ekler. İş ilerledikçe adımları kanıtla doğrulandı olarak işaretlersin; görev sohbetler arasında güncel kalır.">LeftOff is a free Chrome extension. It puts the checkpoint request into your ChatGPT, Claude or Gemini chat, saves the reply as a task, and inserts it into a new chat, even in a different AI. You mark steps verified with evidence as work lands, so the task stays current between chats.</p>
+    <ul class="list tight">
+      <li data-en="Free: 3 tasks. No account, no tracking; tasks stay in your browser." data-tr="Ücretsiz: 3 görev. Hesap yok, takip yok; görevler tarayıcında kalır.">Free: 3 tasks. No account, no tracking; tasks stay in your browser.</li>
+      <li data-en="Pro: $19 one-time until Jan 13, 2027, then $29. Unlimited tasks, tasks stored in a file on your computer, and an MCP bridge for Claude Desktop, Cursor, Codex and ChatGPT. The only network call is the Pro license check to Gumroad." data-tr="Pro: 13 Ocak 2027’ye kadar tek seferlik 19 $, sonra 29 $. Sınırsız görev, bilgisayarında bir dosyada saklanan görevler ve Claude Desktop, Cursor, Codex ve ChatGPT için MCP köprüsü. Tek ağ isteği, Gumroad’a yapılan Pro lisans kontrolüdür.">Pro: $19 one-time until Jan 13, 2027, then $29. Unlimited tasks, tasks stored in a file on your computer, and an MCP bridge for Claude Desktop, Cursor, Codex and ChatGPT. The only network call is the Pro license check to Gumroad.</li>
+    </ul>
+    <div class="ctas"><a href="https://chromewebstore.google.com/detail/aaogkfekbdjdodhhpgaogcjdhbbbkdif" class="btn btn-p" target="_blank" rel="noopener" data-track="handoff-install"><span data-en="Install LeftOff free" data-tr="LeftOff’u ücretsiz kur">Install LeftOff free</span></a><a href="https://aykutmayali.gumroad.com/l/leftoff" class="btn btn-s" target="_blank" rel="noopener" data-track="handoff-pro"><span data-en="Get Pro · $19" data-tr="Pro’yu al · 19 $">Get Pro · $19</span></a></div>
+    <p class="fine" data-en="This page stays free and works without the extension." data-tr="Bu sayfa ücretsiz kalır ve eklenti olmadan da çalışır.">This page stays free and works without the extension.</p>
+  </div>
+</section>
+
+<section class="wrap sec" id="faq">
+  <h2 data-en="Questions" data-tr="Sorular">Questions</h2>
+  <div class="card"><h3 data-en="Does this send my text anywhere?" data-tr="Bu araç yazdıklarımı bir yere gönderiyor mu?">Does this send my text anywhere?</h3><p class="muted" data-en="No. The generator runs in your browser and your text never leaves it. Your draft is kept only in this browser’s local storage, and Clear deletes it." data-tr="Hayır. Oluşturucu tarayıcında çalışır ve yazdıkların tarayıcından çıkmaz. Taslağın yalnızca bu tarayıcının yerel depolamasında tutulur; Temizle onu siler.">No. The generator runs in your browser and your text never leaves it. Your draft is kept only in this browser’s local storage, and Clear deletes it.</p></div>
+  <div class="card"><h3 data-en="Why not just ask the chat to “summarize”?" data-tr="Neden sohbete sadece “özetle” demiyorum?">Why not just ask the chat to “summarize”?</h3><p class="muted" data-en="A summary shortens the conversation and loses what the next chat needs most: the decisions and why they were made, the evidence for finished steps, and the steps whose outcome is unknown. Without those, the new chat redoes work or repeats an action, such as sending the same email twice." data-tr="Özet sohbeti kısaltır ve bir sonraki sohbetin en çok ihtiyaç duyduğu şeyleri kaybeder: kararları ve gerekçelerini, biten adımların kanıtlarını ve sonucu belirsiz adımları. Bunlar olmadan yeni sohbet işi yeniden yapar ya da aynı e-postayı iki kez göndermek gibi bir işlemi tekrarlar.">A summary shortens the conversation and loses what the next chat needs most: the decisions and why they were made, the evidence for finished steps, and the steps whose outcome is unknown. Without those, the new chat redoes work or repeats an action, such as sending the same email twice.</p></div>
+  <div class="card"><h3 data-en="Does it work with Claude and Gemini?" data-tr="Claude ve Gemini ile çalışır mı?">Does it work with Claude and Gemini?</h3><p class="muted" data-en="Yes. Ask ChatGPT, Claude or Gemini for the checkpoint, and paste the handoff into any of them. Choose the AI you are moving to: for Claude the checkpoint is wrapped in XML-style checkpoint tags, which Claude follows well." data-tr="Evet. Kontrol noktasını ChatGPT, Claude ya da Gemini’den iste; aktarma promptunu herhangi birine yapıştır. Geçtiğin yapay zekâyı seç: Claude için kontrol noktası, Claude’un iyi takip ettiği XML tarzı checkpoint etiketleriyle sarılır.">Yes. Ask ChatGPT, Claude or Gemini for the checkpoint, and paste the handoff into any of them. Choose the AI you are moving to: for Claude the checkpoint is wrapped in XML-style checkpoint tags, which Claude follows well.</p></div>
+  <div class="card"><h3 data-en="ChatGPT says I reached the maximum length. Can I still get a checkpoint?" data-tr="ChatGPT azami uzunluğa ulaştığımı söylüyor. Yine de kontrol noktası alabilir miyim?">ChatGPT says I reached the maximum length. Can I still get a checkpoint?</h3><p class="muted" data-en="Often yes: edit one of your recent messages, replace it with the Step 1 prompt and send it. The reply is based on the chat up to that message, so anything after it is missing from the checkpoint. If that does not work, fill in the fields yourself." data-tr="Çoğu zaman evet: son mesajlarından birini düzenle, yerine 1. adımdaki promptu koy ve gönder. Yanıt sohbetin o mesaja kadarki kısmına dayanır; ondan sonrası kontrol noktasında olmaz. Bu işe yaramazsa alanları kendin doldur.">Often yes: edit one of your recent messages, replace it with the Step 1 prompt and send it. The reply is based on the chat up to that message, so anything after it is missing from the checkpoint. If that does not work, fill in the fields yourself.</p></div>
+</section>
+
+<section id="contact" class="wrap sec end">
+  <h2 data-en="Questions or ideas for this tool?" data-tr="Bu araçla ilgili soru ya da fikrin mi var?">Questions or ideas for this tool?</h2>
+  <p class="muted" data-en="Email me. I reply in English or Turkish." data-tr="Bana e-posta gönder. İngilizce veya Türkçe yanıt veririm.">Email me. I reply in English or Turkish.</p>
+  <div class="ctas"><a href="mailto:hello@aykutmayali.com?subject=ChatGPT%20Handoff%20Prompt%20Generator" class="btn btn-s" data-en="Email me" data-tr="E-posta gönder">Email me</a></div>
+  <p class="small"><a href="../" data-en="← LeftOff" data-tr="← LeftOff">← LeftOff</a> · <a href="../../products/" data-en="All products" data-tr="Tüm ürünler">All products</a></p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  © 2026 Aykut Mayali · <a href="mailto:hello@aykutmayali.com">hello@aykutmayali.com</a> · <a href="https://github.com/aykutmayali">GitHub</a> · <a href="https://linkedin.com/in/aykutmayali">LinkedIn</a> · <a href="https://www.upwork.com/freelancers/~01fc934a613be9241e">Upwork</a> · <a href="https://dev.to/aykutmayali">dev.to</a>
+</div></footer>
+<script src="../../assets/lang.js"></script>
+<script src="handoff.js" defer></script>
+<script src="../../assets/track.js" defer></script>
+</body>
+</html>

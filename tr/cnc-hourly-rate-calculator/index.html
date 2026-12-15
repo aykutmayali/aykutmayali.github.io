@@ -4,27 +4,77 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Ücretsiz CNC Makine Saat Ücreti Hesaplayıcı (Excel + Google Sheets) | Aykut Mayali</title>
-<meta content="Ücretsiz Excel ve Google Sheets hesaplayıcı: her CNC makinenin bir çalışma saatinin gerçek maliyeti ve hedef marja ulaşmak için satış ücreti." name="description"/>
+<title>Makine Atölyesi Saat Ücreti Hesaplayıcı (Ücretsiz, Çevrimiçi + Excel) | Aykut Mayali</title>
+<meta content="Ücretsiz çevrimiçi CNC makine saat ücreti hesaplayıcı: hedef marjına göre makine başına gerçek maliyet ve satış ücreti. Ücretsiz Excel ve Google Sheets sürümü de var." name="description"/>
 <link href="https://aykutmayali.com/tr/cnc-hourly-rate-calculator/" rel="canonical"/>
 <link href="https://aykutmayali.com/cnc-hourly-rate-calculator/" hreflang="en" rel="alternate"/>
 <link href="https://aykutmayali.com/tr/cnc-hourly-rate-calculator/" hreflang="tr" rel="alternate"/>
 <link href="https://aykutmayali.com/cnc-hourly-rate-calculator/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/><meta content="tr_TR" property="og:locale"/>
 <meta content="Aykut Mayali" property="og:site_name"/>
-<meta content="Ücretsiz CNC Makine Saat Ücreti Hesaplayıcı (Excel + Google Sheets) | Aykut Mayali" property="og:title"/>
-<meta content="Ücretsiz Excel ve Google Sheets hesaplayıcı: her CNC makinenin bir çalışma saatinin gerçek maliyeti ve hedef marja ulaşmak için satış ücreti." property="og:description"/>
+<meta content="Makine Atölyesi Saat Ücreti Hesaplayıcı (Ücretsiz, Çevrimiçi + Excel) | Aykut Mayali" property="og:title"/>
+<meta content="Ücretsiz çevrimiçi CNC makine saat ücreti hesaplayıcı: hedef marjına göre makine başına gerçek maliyet ve satış ücreti. Ücretsiz Excel ve Google Sheets sürümü de var." property="og:description"/>
 <meta content="https://aykutmayali.com/tr/cnc-hourly-rate-calculator/" property="og:url"/>
 <meta content="https://aykutmayali.com/cnc-hourly-rate-calculator/cover.png" property="og:image"/>
 <meta content="1280" property="og:image:width"/>
 <meta content="720" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Ücretsiz CNC Makine Saat Ücreti Hesaplayıcı (Excel + Google Sheets) | Aykut Mayali" name="twitter:title"/>
-<meta content="Ücretsiz Excel ve Google Sheets hesaplayıcı: her CNC makinenin bir çalışma saatinin gerçek maliyeti ve hedef marja ulaşmak için satış ücreti." name="twitter:description"/>
+<meta content="Makine Atölyesi Saat Ücreti Hesaplayıcı (Ücretsiz, Çevrimiçi + Excel) | Aykut Mayali" name="twitter:title"/>
+<meta content="Ücretsiz çevrimiçi CNC makine saat ücreti hesaplayıcı: hedef marjına göre makine başına gerçek maliyet ve satış ücreti. Ücretsiz Excel ve Google Sheets sürümü de var." name="twitter:description"/>
 <meta content="https://aykutmayali.com/cnc-hourly-rate-calculator/cover.png" name="twitter:image"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/site.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "@id": "https://aykutmayali.com/cnc-hourly-rate-calculator/#product", "name": "Free CNC Machine Hourly Rate Calculator", "description": "Free Excel and Google Sheets calculator for the real cost rate and sell rate of a CNC machine hour.", "image": ["https://aykutmayali.com/cnc-hourly-rate-calculator/cover.png"], "brand": {"@type": "Brand", "name": "Aykut Mayali"}, "offers": {"@type": "Offer", "url": "https://aykutmayali.gumroad.com/l/free-cnc-hourly-rate-calculator", "priceCurrency": "USD", "price": "0.00", "availability": "https://schema.org/InStock", "shippingDetails": {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": ["US", "GB", "CA", "AU", "DE"]}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "d"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "d"}}}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": ["US", "GB", "CA", "AU", "DE"], "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}}}</script>
+<style>
+.calc{display:grid;gap:1.25rem}
+.calc fieldset{margin:0;min-width:0}
+.mlegend{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-weight:700;padding:0 .4rem;margin-left:-.4rem}
+.fgrid{display:grid;gap:.9rem 1rem;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));margin-top:.5rem}
+.fld{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.fld-wide{grid-column:1/-1}
+.fld label{font-size:.85rem;color:#cbd5e1;font-weight:600}
+.fld input{width:100%;padding:.6rem .7rem;border-radius:.5rem;border:1px solid #334155;background:#020617;color:#f1f5f9;font:inherit;font-variant-numeric:tabular-nums}
+.fld input:focus{outline:2px solid #10b981;outline-offset:1px;border-color:#10b981}
+.hint{font-size:.75rem;color:#64748b}
+.mcard .btn-sm{margin-top:1rem}
+.btn-sm{padding:.45rem .8rem;font-size:.85rem;background:transparent;cursor:pointer;font-family:inherit}
+.calc button.btn{cursor:pointer;font-family:inherit}
+.calc button.btn-s{background:transparent}
+.calc button:disabled{opacity:.45;cursor:not-allowed}
+.calc .ctas{margin-top:0}
+.status{min-height:1.4em;margin:0;color:#6ee7b7;font-size:.875rem}
+.warn{color:#fcd34d}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #1e293b;border-radius:.75rem;margin-top:.75rem}
+.tscroll:focus{outline:2px solid #10b981}
+.rtable{border-collapse:collapse;width:100%;min-width:52rem;font-size:.9rem;font-variant-numeric:tabular-nums}
+.rtable th,.rtable td{padding:.6rem .75rem;border-bottom:1px solid #1e293b;text-align:right;white-space:nowrap}
+.rtable thead th{background:#0b1222;color:#cbd5e1;font-weight:600;font-size:.8rem}
+.rtable th[scope=row],.rtable thead th:first-child{text-align:left;white-space:normal;min-width:10rem}
+.rtable tbody tr:last-child>*{border-bottom:0}
+.rtable .hl{background:rgba(16,185,129,.08)}
+.rtable .strong{font-weight:700;color:#6ee7b7}
+.bhead{margin-top:1.75rem}
+.blegend{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:0;margin:.25rem 0 .9rem}
+.blegend li{display:flex;align-items:center;gap:.4rem}
+.bgrid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
+.bcard h4{margin:0 0 .6rem;font-size:1rem;overflow-wrap:anywhere}
+.bnums{display:flex;gap:1.5rem;flex-wrap:wrap}
+.bnums div{display:flex;flex-direction:column}
+.bnums strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.bnums .sell{color:#34d399}
+.bar{display:flex;height:.6rem;border-radius:999px;overflow:hidden;margin:.9rem 0 .6rem;background:#1e293b}
+.seg{display:block;height:100%}
+.sw{display:inline-block;width:.7rem;height:.7rem;border-radius:.2rem;flex-shrink:0}
+.seg-dep{background:#38bdf8}.seg-energy{background:#fbbf24}.seg-maint{background:#a78bfa}.seg-op{background:#34d399}.seg-oh{background:#f472b6}
+.blist{list-style:none;padding:0;margin:0}
+.blist li{display:flex;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:1px solid #1e293b;color:#cbd5e1}
+.blist li:last-child{border:0}
+.blist .bl{flex:1}
+.blist .bv{font-variant-numeric:tabular-nums;color:#94a3b8}
+.cta-card{border-color:rgba(16,185,129,.45);background:linear-gradient(180deg,rgba(16,185,129,.08),#0f172a)}
+.cta-card h2{font-size:1.4rem}
+.formulas li{margin:.55rem 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "@id": "https://aykutmayali.com/cnc-hourly-rate-calculator/#product", "name": "Free CNC Machine Hourly Rate Calculator", "description": "Free Excel and Google Sheets calculator for the real cost rate and sell rate of a CNC machine hour, also available as a free online calculator.", "image": ["https://aykutmayali.com/cnc-hourly-rate-calculator/cover.png"], "url": "https://aykutmayali.com/cnc-hourly-rate-calculator/", "brand": {"@type": "Brand", "name": "Aykut Mayali"}, "offers": {"@type": "Offer", "url": "https://aykutmayali.gumroad.com/l/free-cnc-hourly-rate-calculator", "priceCurrency": "USD", "price": "0.00", "availability": "https://schema.org/InStock", "shippingDetails": {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": ["US", "GB", "CA", "AU", "DE"]}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "d"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "d"}}}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": ["US", "GB", "CA", "AU", "DE"], "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}}}, {"@type": "WebApplication", "@id": "https://aykutmayali.com/cnc-hourly-rate-calculator/#app", "name": "Machine Shop Hourly Rate Calculator", "url": "https://aykutmayali.com/cnc-hourly-rate-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "Free online calculator for CNC machine shops: depreciation, energy, maintenance, operator and shop overhead per hour become a cost rate and a sell rate for a target margin, for up to 12 machines. Runs in the browser; nothing is sent to a server.", "isAccessibleForFree": true, "inLanguage": ["en", "tr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@id": "https://aykutmayali.com/#person"}}, {"@type": "Person", "@id": "https://aykutmayali.com/#person", "name": "Aykut Mayali", "url": "https://aykutmayali.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aykut Mayali", "item": "https://aykutmayali.com/"}, {"@type": "ListItem", "position": 2, "name": "Machine Shop Hourly Rate Calculator", "item": "https://aykutmayali.com/cnc-hourly-rate-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bir CNC makinesi için iyi bir saat ücreti ne kadardır?", "acceptedAnswer": {"@type": "Answer", "text": "Herkes için geçerli tek bir rakam yok. Makinenin fiyatına, gerçekte kaç saat çalıştığına, enerji fiyatına, operatör ücretlerine ve atölye genel giderine bağlı; bunlar atölyeden atölyeye ve bölgeden bölgeye çok değişir. Başkasından kopyalanan bir ücret senin maliyetini karşılamayabilir. Maliyet ücretini ve marjını tutturan satış ücretini görmek için kendi rakamlarını yukarıdaki hesaplayıcıya gir."}}, {"@type": "Question", "name": "Maliyet ücreti ile satış ücreti arasındaki fark ne?", "acceptedAnswer": {"@type": "Answer", "text": "Maliyet ücreti, makinenin bir çalışma saatinin sana maliyetidir; bunu istersen yalnızca başa baş çıkarsın. Satış ücreti, maliyet ücretinin (1 − hedef marj) değerine bölünmesiyle bulunur; böylece marj fiyatın o kadarlık payı olur. 30,85’lik maliyet ücretinde %30 marj 30,85 ÷ 0,70 = 44,07 eder, 30,85 × 1,30 değil."}}, {"@type": "Question", "name": "Atölye genel gideri neden faturalanabilir saate bölünüyor?", "acceptedAnswer": {"@type": "Answer", "text": "Kira, idari giderler, yazılım ve sigorta makineler çalışsa da çalışmasa da ödenir ve yalnızca satılan saatlerden geri kazanılabilir. Bunları yıldaki tüm saatlere değil, makinelerin gerçekten faturaladığı saatlere bölmek, satılan her saatin taşıması gereken payı verir."}}, {"@type": "Question", "name": "Gerçekten ücretsiz mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Çevrimiçi hesaplayıcı hesap gerektirmez. Excel ve Google Sheets sürümü Gumroad’da; fiyatı sen belirlersin ve $0’dan başlar."}}, {"@type": "Question", "name": "Verilerim kaydediliyor ya da bir yere gönderiliyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hiçbir veri tarayıcından çıkmaz. Hesaplayıcı bu sayfada çalışır, girdilerini bu tarayıcının deposunda ve sayfa bağlantısında tutar, sunucuya hiçbir şey göndermez. Bir sonucu saklamak ya da paylaşmak için bağlantıyı kopyala."}}, {"@type": "Question", "name": "Örnek makineler gerçek mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Örnek makineler ve değerler örnek amaçlıdır. Kendi değerlerinle değiştir."}}, {"@type": "Question", "name": "Parçaların tamamını teklifleyecek olursam?", "acceptedAnswer": {"@type": "Answer", "text": "Ücretli İş Atölyesi Teklif ve Makine Saat Ücreti Çalışma Kitabı aynı makine ücretlerini kullanır; beş adet kademeli teklif oluşturucu, yazdırılabilir müşteri teklifi, kazanma oranlı teklif kaydı ve gerçekleşen iş takibi ekler."}}], "inLanguage": "tr"}]}</script>
 </head>
 <body class="lang-tr">
 <header class="nav"><div class="wrap navin">
@@ -43,26 +93,100 @@
 <section class="wrap hero">
 <div>
 <p class="kicker"><span data-en="For CNC machine shops" data-tr="CNC atölyeleri için">CNC atölyeleri için</span></p>
-<div class="row"><span class="pill pill-free" data-en="Free" data-tr="Ücretsiz">Ücretsiz</span></div>
-<h1 data-en="Free CNC Machine Hourly Rate Calculator" data-tr="Ücretsiz CNC Makine Saat Ücreti Hesaplayıcı">Ücretsiz CNC Makine Saat Ücreti Hesaplayıcı</h1>
-<p class="lead" data-en="Find out what one running hour of each of your CNC machines really costs, and the rate you need to sell it at to hit your target margin." data-tr="Her CNC makinenin bir çalışma saatinin gerçekte neye mal olduğunu ve hedef marjına ulaşmak için hangi saat ücretiyle satman gerektiğini öğren.">Her CNC makinenin bir çalışma saatinin gerçekte neye mal olduğunu ve hedef marjına ulaşmak için hangi saat ücretiyle satman gerektiğini öğren.</p>
-<div class="ctas"><a class="btn btn-p" href="https://aykutmayali.gumroad.com/l/free-cnc-hourly-rate-calculator" rel="noopener" target="_blank"><span data-en="Get it free on Gumroad" data-tr="Gumroad’dan ücretsiz al">Gumroad’dan ücretsiz al</span></a><a class="btn btn-s" href="/tr/cnc-quote-workbook/"><span data-en="Quote whole jobs: the workbook" data-tr="Tüm işleri teklifle: çalışma kitabı">Tüm işleri teklifle: çalışma kitabı</span></a></div>
+<div class="row"><span class="pill pill-free" data-en="Free" data-tr="Ücretsiz">Ücretsiz</span><span class="pill" data-en="Online + Excel" data-tr="Çevrimiçi + Excel">Çevrimiçi + Excel</span></div>
+<h1 data-en="Machine Shop Hourly Rate Calculator" data-tr="Makine Atölyesi Saat Ücreti Hesaplayıcı">Makine Atölyesi Saat Ücreti Hesaplayıcı</h1>
+<p class="lead" data-en="Find out what one running hour of each of your CNC machines really costs, and the rate you need to sell it at to hit your target margin. Calculate it right here, or download the free Excel version." data-tr="Her CNC makinenin bir çalışma saatinin gerçekte neye mal olduğunu ve hedef marjına ulaşmak için hangi saat ücretiyle satman gerektiğini öğren. Hemen burada hesapla ya da ücretsiz Excel sürümünü indir.">Her CNC makinenin bir çalışma saatinin gerçekte neye mal olduğunu ve hedef marjına ulaşmak için hangi saat ücretiyle satman gerektiğini öğren. Hemen burada hesapla ya da ücretsiz Excel sürümünü indir.</p>
+<div class="ctas"><a class="btn btn-p" href="#calculator"><span data-en="Calculate your rate" data-tr="Ücretini hesapla">Ücretini hesapla</span></a><a class="btn btn-s" data-track="cnc-calc-download" href="https://aykutmayali.gumroad.com/l/free-cnc-hourly-rate-calculator" rel="noopener" target="_blank"><span data-en="Get the Excel version free on Gumroad" data-tr="Excel sürümünü Gumroad’dan ücretsiz al">Excel sürümünü Gumroad’dan ücretsiz al</span></a></div>
 </div>
-<div class="card side glance"><p class="muted small"><span data-en="At a glance" data-tr="Kısaca">Kısaca</span></p><ul class="list tight"><li data-en="Free, Excel and Google Sheets." data-tr="Ücretsiz, Excel ve Google Sheets.">Ücretsiz, Excel ve Google Sheets.</li><li data-en="Up to 12 machines." data-tr="12 makineye kadar.">12 makineye kadar.</li><li data-en="Any currency." data-tr="Her para birimi.">Her para birimi.</li></ul></div>
+<div class="card side glance"><p class="muted small"><span data-en="At a glance" data-tr="Kısaca">Kısaca</span></p><ul class="list tight"><li data-en="Free, no account, runs in your browser." data-tr="Ücretsiz, hesap gerekmez, tarayıcında çalışır.">Ücretsiz, hesap gerekmez, tarayıcında çalışır.</li><li data-en="Up to 12 machines, any currency." data-tr="12 makineye kadar, her para birimi.">12 makineye kadar, her para birimi.</li><li data-en="Save or share a result with its link." data-tr="Sonucu bağlantısıyla sakla ya da paylaş.">Sonucu bağlantısıyla sakla ya da paylaş.</li><li data-en="Free Excel and Google Sheets version." data-tr="Ücretsiz Excel ve Google Sheets sürümü.">Ücretsiz Excel ve Google Sheets sürümü.</li></ul></div>
+</section>
+<section aria-labelledby="calc-title" class="wrap sec" id="calculator">
+<h2 data-en="Calculate your machine hour rate" data-tr="Makine saat ücretini hesapla" id="calc-title">Makine saat ücretini hesapla</h2>
+<p class="muted" data-en="The example values are placeholders. Replace them with your own: results update as you type." data-tr="Örnek değerler yer tutucudur. Kendi değerlerinle değiştir: sonuçlar sen yazdıkça güncellenir.">Örnek değerler yer tutucudur. Kendi değerlerinle değiştir: sonuçlar sen yazdıkça güncellenir.</p>
+<noscript><p class="note" data-en="This calculator needs JavaScript. The free Excel version works without it." data-tr="Bu hesaplayıcı JavaScript gerektirir. Ücretsiz Excel sürümü JavaScript olmadan çalışır.">Bu hesaplayıcı JavaScript gerektirir. Ücretsiz Excel sürümü JavaScript olmadan çalışır.</p></noscript>
+<form class="calc" id="calc-form" novalidate="">
+<fieldset class="card">
+<legend class="mlegend" data-en="Your shop" data-tr="Atölyen">Atölyen</legend>
+<div class="fgrid">
+<div class="fld">
+<label data-en="Currency" data-tr="Para birimi" for="shop-cur">Para birimi</label>
+<input aria-describedby="shop-cur-hint" autocomplete="off" id="shop-cur" maxlength="8" type="text" value="$"/>
+<span class="hint" data-en="Symbol or code: $, €, £, TRY…" data-tr="Sembol ya da kod: $, €, £, TL…" id="shop-cur-hint">Sembol ya da kod: $, €, £, TL…</span>
+</div>
+<div class="fld">
+<label data-en="Yearly shop overhead" data-tr="Yıllık atölye genel gideri" for="shop-oh">Yıllık atölye genel gideri</label>
+<input aria-describedby="shop-oh-hint" id="shop-oh" inputmode="decimal" min="0" step="1" type="number" value="30000"/>
+<span class="hint" data-en="Rent, admin, software, insurance, utilities not tied to a machine." data-tr="Kira, idari giderler, yazılım, sigorta ve makineye bağlı olmayan diğer giderler." id="shop-oh-hint">Kira, idari giderler, yazılım, sigorta ve makineye bağlı olmayan diğer giderler.</span>
+</div>
+<div class="fld">
+<label data-en="Default billable hours per machine per year" data-tr="Makine başına varsayılan yıllık faturalanabilir saat" for="shop-dh">Makine başına varsayılan yıllık faturalanabilir saat</label>
+<input aria-describedby="shop-dh-hint" id="shop-dh" inputmode="decimal" min="0" step="1" type="number" value="2000"/>
+<span class="hint" data-en="Used where a machine’s hours are left blank." data-tr="Bir makinenin saati boş bırakılırsa kullanılır." id="shop-dh-hint">Bir makinenin saati boş bırakılırsa kullanılır.</span>
+</div>
+<div class="fld">
+<label data-en="Target margin (%)" data-tr="Hedef marj (%)" for="shop-mg">Hedef marj (%)</label>
+<input aria-describedby="shop-mg-hint" id="shop-mg" inputmode="decimal" max="99" min="0" step="0.1" type="number" value="30"/>
+<span class="hint" data-en="Share of the price that is profit." data-tr="Fiyatın kâr olan payı." id="shop-mg-hint">Fiyatın kâr olan payı.</span>
+</div>
+</div>
+</fieldset>
+<div class="calc" id="machines"></div>
+<div class="ctas">
+<button class="btn btn-s" id="add-machine" type="button"><span data-en="+ Add machine" data-tr="+ Makine ekle">+ Makine ekle</span></button>
+<button class="btn btn-s" id="reset-calc" type="button"><span data-en="Reset to examples" data-tr="Örneklere dön">Örneklere dön</span></button>
+</div>
+</form>
+<div class="card" style="margin-top:1.5rem">
+<div class="row" style="justify-content:space-between;margin-top:0">
+<h2 data-en="Your machine hour rates" data-tr="Makine saat ücretlerin" style="margin:0">Makine saat ücretlerin</h2>
+<button class="btn btn-s btn-sm" data-track="cnc-calc-copy" id="copy-calc" style="margin:0" type="button"><span data-en="Copy results" data-tr="Sonuçları kopyala">Sonuçları kopyala</span></button>
+</div>
+<p aria-live="polite" class="status" id="calc-status" role="status"></p>
+<div id="results"></div>
+<p class="fine" data-en="Runs in your browser. Nothing is sent to a server; your inputs stay in this browser and in the page link, so you can bookmark or share it." data-tr="Tarayıcında çalışır. Sunucuya hiçbir şey gönderilmez; girdilerin bu tarayıcıda ve sayfa bağlantısında kalır, böylece yer imine ekleyebilir ya da paylaşabilirsin.">Tarayıcında çalışır. Sunucuya hiçbir şey gönderilmez; girdilerin bu tarayıcıda ve sayfa bağlantısında kalır, böylece yer imine ekleyebilir ya da paylaşabilirsin.</p>
+</div>
+<div class="card cta-card" style="margin-top:1.5rem">
+<h2 data-en="Now quote whole jobs" data-tr="Şimdi işlerin tamamını teklifle">Şimdi işlerin tamamını teklifle</h2>
+<p class="muted" data-en="Your hourly rate is the start of a quote, not the end. The Job Shop Quote &amp; Shop-Rate Workbook uses these same machine rates and adds a quote builder with five quantity breaks, a printable customer quote, a quote log with your win rate and job actuals." data-tr="Saat ücretin teklifin başlangıcıdır, sonu değil. İş Atölyesi Teklif ve Makine Saat Ücreti Çalışma Kitabı aynı makine ücretlerini kullanır; beş adet kademeli teklif oluşturucu, yazdırılabilir müşteri teklifi, kazanma oranlı teklif kaydı ve gerçekleşen iş takibi ekler.">Saat ücretin teklifin başlangıcıdır, sonu değil. İş Atölyesi Teklif ve Makine Saat Ücreti Çalışma Kitabı aynı makine ücretlerini kullanır; beş adet kademeli teklif oluşturucu, yazdırılabilir müşteri teklifi, kazanma oranlı teklif kaydı ve gerçekleşen iş takibi ekler.</p>
+<p class="price" data-en="$39" data-tr="39 $">39 $</p>
+<p class="small" data-en="Code CNCLAUNCH gives 25% off for the first 20 buyers. It is applied automatically through the button below." data-tr="CNCLAUNCH kodu ilk 20 alıcıya %25 indirim sağlar. Aşağıdaki düğmeyle otomatik uygulanır.">CNCLAUNCH kodu ilk 20 alıcıya %25 indirim sağlar. Aşağıdaki düğmeyle otomatik uygulanır.</p>
+<div class="ctas" style="margin-top:1rem"><a class="btn btn-p" data-track="cnc-calc-workbook" href="https://aykutmayali.gumroad.com/l/cnc-quote-workbook/CNCLAUNCH" rel="noopener" target="_blank"><span data-en="Get the workbook — 25% off" data-tr="Çalışma kitabını al — %25 indirim">Çalışma kitabını al — %25 indirim</span></a><a class="btn btn-s" href="/tr/cnc-quote-workbook/"><span data-en="See what’s inside" data-tr="İçinde neler var">İçinde neler var</span></a></div>
+</div>
+</section>
+<section aria-labelledby="how-title" class="wrap sec">
+<h2 data-en="How the rate is calculated" data-tr="Ücret nasıl hesaplanır" id="how-title">Ücret nasıl hesaplanır</h2>
+<p class="muted" data-en="Each machine gets five costs per running hour. Added together they make the cost rate; the sell rate adds your target margin on top." data-tr="Her makine için çalışma saati başına beş maliyet kalemi hesaplanır. Toplamları maliyet ücretini verir; satış ücreti bunun üzerine hedef marjını ekler.">Her makine için çalışma saati başına beş maliyet kalemi hesaplanır. Toplamları maliyet ücretini verir; satış ücreti bunun üzerine hedef marjını ekler.</p>
+<ul class="list formulas">
+<li data-en="Depreciation per hour = (purchase price − residual value) ÷ (life in years × hours run per year)" data-tr="Saatlik amortisman = (alış fiyatı − kalıntı değer) ÷ (yıl olarak ömür × yıllık çalışma saati)">Saatlik amortisman = (alış fiyatı − kalıntı değer) ÷ (yıl olarak ömür × yıllık çalışma saati)</li>
+<li data-en="Energy per hour = rated power in kW × average load % × energy price per kWh" data-tr="Saatlik enerji = kW olarak anma gücü × ortalama yük % × kWh başına enerji fiyatı">Saatlik enerji = kW olarak anma gücü × ortalama yük % × kWh başına enerji fiyatı</li>
+<li data-en="Maintenance and consumables per hour = yearly maintenance and consumables ÷ hours run per year" data-tr="Saatlik bakım ve sarf = yıllık bakım ve sarf ÷ yıllık çalışma saati">Saatlik bakım ve sarf = yıllık bakım ve sarf ÷ yıllık çalışma saati</li>
+<li data-en="Operator per hour = operator cost per hour ÷ machines per operator" data-tr="Saatlik operatör = operatörün saatlik maliyeti ÷ operatör başına makine">Saatlik operatör = operatörün saatlik maliyeti ÷ operatör başına makine</li>
+<li data-en="Shop overhead per hour = yearly shop overhead ÷ billable hours of all machines together" data-tr="Saatlik atölye genel gideri = yıllık atölye genel gideri ÷ tüm makinelerin toplam faturalanabilir saati">Saatlik atölye genel gideri = yıllık atölye genel gideri ÷ tüm makinelerin toplam faturalanabilir saati</li>
+<li data-en="Cost rate per hour = the five lines above added together" data-tr="Saatlik maliyet ücreti = yukarıdaki beş kalemin toplamı">Saatlik maliyet ücreti = yukarıdaki beş kalemin toplamı</li>
+<li data-en="Sell rate per hour = cost rate ÷ (1 − target margin %)" data-tr="Saatlik satış ücreti = maliyet ücreti ÷ (1 − hedef marj %)">Saatlik satış ücreti = maliyet ücreti ÷ (1 − hedef marj %)</li>
+</ul>
+<p class="note" data-en="Example: a cost rate of 30.85 per hour with a 30% target margin gives a sell rate of 30.85 ÷ 0.70 = 44.07 per hour." data-tr="Örnek: saatte 30,85 maliyet ücreti ve %30 hedef marj, saatte 30,85 ÷ 0,70 = 44,07 satış ücreti verir." style="margin-top:1rem">Örnek: saatte 30,85 maliyet ücreti ve %30 hedef marj, saatte 30,85 ÷ 0,70 = 44,07 satış ücreti verir.</p>
 </section>
 <section class="band"><div class="wrap grid3">
 <div class="card"><h2 data-en="The problem" data-tr="Sorun">Sorun</h2><ul class="list"><li data-en="Hourly rates are copied from a competitor or a guess, not built from your own costs." data-tr="Saat ücretleri rakipten kopyalanıyor ya da tahmin ediliyor, kendi maliyetinden çıkarılmıyor.">Saat ücretleri rakipten kopyalanıyor ya da tahmin ediliyor, kendi maliyetinden çıkarılmıyor.</li></ul></div>
 <div class="card"><h2 data-en="Who it’s for" data-tr="Kimin için">Kimin için</h2><ul class="list"><li data-en="CNC job shop owners who want a defensible machine hour rate." data-tr="Savunulabilir bir makine saat ücreti isteyen CNC atölye sahipleri.">Savunulabilir bir makine saat ücreti isteyen CNC atölye sahipleri.</li></ul></div>
 <div class="card"><h2 data-en="What it calculates" data-tr="Ne hesaplar">Ne hesaplar</h2><ul class="list"><li data-en="Depreciation per hour from purchase price, residual value, life and hours run per year." data-tr="Alış fiyatı, kalıntı değer, ömür ve yıllık çalışma saatinden saatlik amortisman.">Alış fiyatı, kalıntı değer, ömür ve yıllık çalışma saatinden saatlik amortisman.</li><li data-en="Energy per hour from rated power, energy price and average load factor." data-tr="Anma gücü, enerji fiyatı ve ortalama yük faktöründen saatlik enerji.">Anma gücü, enerji fiyatı ve ortalama yük faktöründen saatlik enerji.</li><li data-en="Maintenance, consumables and operator cost per hour, including one operator running several machines." data-tr="Saatlik bakım, sarf ve operatör maliyeti; bir operatörün birden fazla makine çalıştırması dahil.">Saatlik bakım, sarf ve operatör maliyeti; bir operatörün birden fazla makine çalıştırması dahil.</li><li data-en="Shop overhead per billable hour, then a cost rate and a sell rate per machine." data-tr="Faturalanabilir saat başına atölye genel gideri, ardından makine başına maliyet ve satış ücreti.">Faturalanabilir saat başına atölye genel gideri, ardından makine başına maliyet ve satış ücreti.</li></ul></div>
 </div></section>
-<section class="wrap sec">
-<h2 data-en="Questions" data-tr="Sorular">Sorular</h2>
-<details class="card"><summary data-en="Is it really free?" data-tr="Gerçekten ücretsiz mi?">Gerçekten ücretsiz mi?</summary><p class="muted" data-en="Yes. Name a fair price on Gumroad starts at $0." data-tr="Evet. Gumroad’da fiyat $0’dan başlar.">Evet. Gumroad’da fiyat $0’dan başlar.</p></details><details class="card"><summary data-en="Are the example machines real?" data-tr="Örnek makineler gerçek mi?">Örnek makineler gerçek mi?</summary><p class="muted" data-en="No. Example machines and values are placeholders. Replace them with your own." data-tr="Hayır. Örnek makineler ve değerler örnek amaçlıdır. Kendi değerlerinle değiştir.">Hayır. Örnek makineler ve değerler örnek amaçlıdır. Kendi değerlerinle değiştir.</p></details><details class="card"><summary data-en="What if I want to quote whole parts?" data-tr="Parçaların tamamını teklifleyecek olursam?">Parçaların tamamını teklifleyecek olursam?</summary><p class="muted" data-en="The paid Job Shop Quote &amp; Shop-Rate Workbook adds a quote builder with five quantity breaks, a customer quote sheet and a quote log." data-tr="Ücretli İş Atölyesi Teklif ve Makine Saat Ücreti Çalışma Kitabı; beş adet kademeli teklif oluşturucu, müşteri teklif sayfası ve teklif günlüğü ekler.">Ücretli İş Atölyesi Teklif ve Makine Saat Ücreti Çalışma Kitabı; beş adet kademeli teklif oluşturucu, müşteri teklif sayfası ve teklif günlüğü ekler.</p></details>
+<section class="wrap sec" id="faq">
+<h2 data-en="Frequently asked questions" data-tr="Sık sorulan sorular">Sık sorulan sorular</h2>
+<div class="card" style="margin-bottom:1rem"><h3 data-en="What is a good hourly rate for a CNC machine?" data-tr="Bir CNC makinesi için iyi bir saat ücreti ne kadardır?">Bir CNC makinesi için iyi bir saat ücreti ne kadardır?</h3><p class="muted" data-en="There is no single right number. It depends on what the machine cost, how many hours it really runs, your energy price, your operators’ wages and your shop overhead, and these differ a lot between shops and regions. A rate copied from someone else can be too low to cover your own costs. Enter your numbers in the calculator above to see your cost rate and the sell rate that hits your margin." data-tr="Herkes için geçerli tek bir rakam yok. Makinenin fiyatına, gerçekte kaç saat çalıştığına, enerji fiyatına, operatör ücretlerine ve atölye genel giderine bağlı; bunlar atölyeden atölyeye ve bölgeden bölgeye çok değişir. Başkasından kopyalanan bir ücret senin maliyetini karşılamayabilir. Maliyet ücretini ve marjını tutturan satış ücretini görmek için kendi rakamlarını yukarıdaki hesaplayıcıya gir.">Herkes için geçerli tek bir rakam yok. Makinenin fiyatına, gerçekte kaç saat çalıştığına, enerji fiyatına, operatör ücretlerine ve atölye genel giderine bağlı; bunlar atölyeden atölyeye ve bölgeden bölgeye çok değişir. Başkasından kopyalanan bir ücret senin maliyetini karşılamayabilir. Maliyet ücretini ve marjını tutturan satış ücretini görmek için kendi rakamlarını yukarıdaki hesaplayıcıya gir.</p></div>
+<div class="card" style="margin-bottom:1rem"><h3 data-en="What is the difference between the cost rate and the sell rate?" data-tr="Maliyet ücreti ile satış ücreti arasındaki fark ne?">Maliyet ücreti ile satış ücreti arasındaki fark ne?</h3><p class="muted" data-en="The cost rate is what one running hour of the machine costs you, so charging it means you only break even. The sell rate is the cost rate divided by (1 − target margin), so the margin is that share of the price. A 30% margin on a 30.85 cost rate is 30.85 ÷ 0.70 = 44.07, not 30.85 × 1.30." data-tr="Maliyet ücreti, makinenin bir çalışma saatinin sana maliyetidir; bunu istersen yalnızca başa baş çıkarsın. Satış ücreti, maliyet ücretinin (1 − hedef marj) değerine bölünmesiyle bulunur; böylece marj fiyatın o kadarlık payı olur. 30,85’lik maliyet ücretinde %30 marj 30,85 ÷ 0,70 = 44,07 eder, 30,85 × 1,30 değil.">Maliyet ücreti, makinenin bir çalışma saatinin sana maliyetidir; bunu istersen yalnızca başa baş çıkarsın. Satış ücreti, maliyet ücretinin (1 − hedef marj) değerine bölünmesiyle bulunur; böylece marj fiyatın o kadarlık payı olur. 30,85’lik maliyet ücretinde %30 marj 30,85 ÷ 0,70 = 44,07 eder, 30,85 × 1,30 değil.</p></div>
+<div class="card" style="margin-bottom:1rem"><h3 data-en="Why is shop overhead divided by billable hours?" data-tr="Atölye genel gideri neden faturalanabilir saate bölünüyor?">Atölye genel gideri neden faturalanabilir saate bölünüyor?</h3><p class="muted" data-en="Rent, admin, software and insurance are paid whether the machines run or not, and they can only be recovered from hours you sell. Dividing them by the hours your machines actually bill, not by every hour in the year, gives the amount each sold hour has to carry." data-tr="Kira, idari giderler, yazılım ve sigorta makineler çalışsa da çalışmasa da ödenir ve yalnızca satılan saatlerden geri kazanılabilir. Bunları yıldaki tüm saatlere değil, makinelerin gerçekten faturaladığı saatlere bölmek, satılan her saatin taşıması gereken payı verir.">Kira, idari giderler, yazılım ve sigorta makineler çalışsa da çalışmasa da ödenir ve yalnızca satılan saatlerden geri kazanılabilir. Bunları yıldaki tüm saatlere değil, makinelerin gerçekten faturaladığı saatlere bölmek, satılan her saatin taşıması gereken payı verir.</p></div>
+<div class="card" style="margin-bottom:1rem"><h3 data-en="Is it really free?" data-tr="Gerçekten ücretsiz mi?">Gerçekten ücretsiz mi?</h3><p class="muted" data-en="Yes. The online calculator needs no account. The Excel and Google Sheets version is on Gumroad with a name-your-price that starts at $0." data-tr="Evet. Çevrimiçi hesaplayıcı hesap gerektirmez. Excel ve Google Sheets sürümü Gumroad’da; fiyatı sen belirlersin ve $0’dan başlar.">Evet. Çevrimiçi hesaplayıcı hesap gerektirmez. Excel ve Google Sheets sürümü Gumroad’da; fiyatı sen belirlersin ve $0’dan başlar.</p></div>
+<div class="card" style="margin-bottom:1rem"><h3 data-en="Is my data saved or sent anywhere?" data-tr="Verilerim kaydediliyor ya da bir yere gönderiliyor mu?">Verilerim kaydediliyor ya da bir yere gönderiliyor mu?</h3><p class="muted" data-en="No data leaves your browser. The calculator runs on this page, keeps your inputs in this browser’s storage and in the page link, and sends nothing to a server. Copy the link to save or share a result." data-tr="Hiçbir veri tarayıcından çıkmaz. Hesaplayıcı bu sayfada çalışır, girdilerini bu tarayıcının deposunda ve sayfa bağlantısında tutar, sunucuya hiçbir şey göndermez. Bir sonucu saklamak ya da paylaşmak için bağlantıyı kopyala.">Hiçbir veri tarayıcından çıkmaz. Hesaplayıcı bu sayfada çalışır, girdilerini bu tarayıcının deposunda ve sayfa bağlantısında tutar, sunucuya hiçbir şey göndermez. Bir sonucu saklamak ya da paylaşmak için bağlantıyı kopyala.</p></div>
+<div class="card" style="margin-bottom:1rem"><h3 data-en="Are the example machines real?" data-tr="Örnek makineler gerçek mi?">Örnek makineler gerçek mi?</h3><p class="muted" data-en="No. The example machines and values are placeholders. Replace them with your own." data-tr="Hayır. Örnek makineler ve değerler örnek amaçlıdır. Kendi değerlerinle değiştir.">Hayır. Örnek makineler ve değerler örnek amaçlıdır. Kendi değerlerinle değiştir.</p></div>
+<div class="card" style="margin-bottom:1rem"><h3 data-en="What if I want to quote whole parts?" data-tr="Parçaların tamamını teklifleyecek olursam?">Parçaların tamamını teklifleyecek olursam?</h3><p class="muted" data-en="The paid Job Shop Quote &amp; Shop-Rate Workbook uses the same machine rates and adds a quote builder with five quantity breaks, a printable customer quote, a quote log with your win rate and job actuals." data-tr="Ücretli İş Atölyesi Teklif ve Makine Saat Ücreti Çalışma Kitabı aynı makine ücretlerini kullanır; beş adet kademeli teklif oluşturucu, yazdırılabilir müşteri teklifi, kazanma oranlı teklif kaydı ve gerçekleşen iş takibi ekler.">Ücretli İş Atölyesi Teklif ve Makine Saat Ücreti Çalışma Kitabı aynı makine ücretlerini kullanır; beş adet kademeli teklif oluşturucu, yazdırılabilir müşteri teklifi, kazanma oranlı teklif kaydı ve gerçekleşen iş takibi ekler.</p></div>
+<div class="ctas" style="margin-top:1rem"><a class="btn btn-s" data-track="cnc-calc-download" href="https://aykutmayali.gumroad.com/l/free-cnc-hourly-rate-calculator" rel="noopener" target="_blank"><span data-en="Get the Excel version free on Gumroad" data-tr="Excel sürümünü Gumroad’dan ücretsiz al">Excel sürümünü Gumroad’dan ücretsiz al</span></a></div>
 </section>
 <section class="wrap sec end" id="contact">
 <h2 data-en="Questions before you buy?" data-tr="Almadan önce sorun mu var?">Almadan önce sorun mu var?</h2>
 <p class="muted" data-en="Email me. I reply in English or Turkish." data-tr="Bana e-posta gönder. İngilizce veya Türkçe yanıt veririm.">Bana e-posta gönder. İngilizce veya Türkçe yanıt veririm.</p>
-<div class="ctas"><a class="btn btn-s" data-en="Email me" data-tr="E-posta gönder" href="mailto:hello@aykutmayali.com?subject=Free%20CNC%20Machine%20Hourly%20Rate%20Calculator">E-posta gönder</a></div>
+<div class="ctas"><a class="btn btn-s" data-en="Email me" data-tr="E-posta gönder" href="mailto:hello@aykutmayali.com?subject=Machine%20Shop%20Hourly%20Rate%20Calculator">E-posta gönder</a></div>
 <p class="small"><a data-en="← All products" data-tr="← Tüm ürünler" href="/tr/products/">← Tüm ürünler</a></p>
 </section>
 </main>
@@ -70,5 +194,7 @@
   © 2026 Aykut Mayali · <a href="mailto:hello@aykutmayali.com">hello@aykutmayali.com</a> · <a href="https://github.com/aykutmayali">GitHub</a> · <a href="https://linkedin.com/in/aykutmayali">LinkedIn</a> · <a href="https://www.upwork.com/freelancers/~01fc934a613be9241e">Upwork</a> · <a href="https://dev.to/aykutmayali">dev.to</a>
 </div></footer>
 <script src="/assets/lang.js"></script>
+<script defer="" src="/cnc-hourly-rate-calculator/calc.js"></script>
+<script defer="" src="/assets/track.js"></script>
 </body>
 </html>
