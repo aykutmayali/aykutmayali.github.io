@@ -30,6 +30,17 @@ Bu klasör ortak takip sisteminin bir parçası. Genel kurallar, zamanlanmış g
 - **LeftOff fiyatı 29 $'a güncellenecek** (tek seferlik görev, `trig_01YN2yJNzvJewYaKSZb6PeUJ`, 14 Ocak 2027 10:07 TR). Görev `chatgpt-assistant/site/template.html` ve `i18n.json` ile bu repodaki `products/` kartını ("Free · Pro $29") değiştirip build + push yapacak. Görev öncesinde bu repoda yeni değişiklik varsa çakışmayı kontrol et.
 - **aykutmayali.com 30 günlük SEO ve kit satış kontrolü** (salt okuma, `trig_01B72QKVGvg5XfKX9DxVpvGH`, 6 Ocak 2027 10:17 TR). 6 Aralık 2026'da yayınlanan SEO düzeltmelerini (Product/FAQ/Breadcrumb schema, `/tr/` sayfaları, llms.txt, sitemap) izler.
 
+## Ziyaret sayacı (16 Aralık 2026)
+
+- `assets/track.js` çerezsiz sayaç: sayfa görüntüleme ve `data-track` öznitelikli bağlantı tıklamalarını Supabase projesi `site-analytics` (`rwgkxgemugmcswhgqeuf`, ücretsiz plan) `public.events` tablosuna yazar. Gönderilen alanlar: olay adı, yol, yönlendiren alan adı, utm_*, dil, kısa `data-track-detail`. Form içeriği, çerez ya da kimlik gönderilmez.
+- Anonim anahtar yalnızca ekleme yapabilir (RLS + sütun yetkisi); okuma yalnızca Supabase panelinden ya da MCP `execute_sql` ile.
+- Örnek sorgu: `select event, detail, utm_source, count(*) from events where ts > now() - interval '7 days' group by 1,2,3 order by 4 desc;`
+- 15 Aralık'tan kalan bir `selftest` satırı var; raporlarda `event <> 'selftest'` ile dışarıda bırak.
+
+## 13 Ocak sonrası fiyat metni
+
+- 14 Ocak'taki LeftOff fiyat görevi şu sayfalardaki "$19 until Jan 13, 2027" metnini de güncellemeli: `leftoff/handoff/index.html`, `leftoff/handoff/handoff.js` (varsa), `leftoff/alternatives/index.html`, `guides/chatgpt-maximum-length-conversation/index.html`. Değişiklikten sonra `python3 tools/build_i18n.py`.
+
 ## Güncel durum (14 Aralık 2026)
 
 - Çalışma ağacı temiz; son commit `03caac1` ("Rebuild Turkish pages and sitemap").
