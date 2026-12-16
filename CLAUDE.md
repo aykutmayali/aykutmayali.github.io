@@ -46,3 +46,8 @@ Bu klasör ortak takip sisteminin bir parçası. Genel kurallar, zamanlanmış g
 - Çalışma ağacı temiz; son commit `03caac1` ("Rebuild Turkish pages and sitemap").
 - Son dönem commit'leri: LeftOff Product Hunt rozeti, ürün sayfalarının Gumroad teslim dosyalarıyla eşitlenmesi, CNC çalışma kitabı ve hesap makinesi sayfaları.
 - Ürün sayfalarında kullanılan fiyat ve dosya bilgileri Gumroad'daki gerçek ürünle eşleşmeli; eşleşmiyorsa önce `Personal-Automation-Center/projeler/gumroad-urunler.md` kontrol edilir.
+
+## Google Analytics (site)
+- Property "aykutmayali.com" in its own GA account, web stream measurement ID G-5C62Y4MFM5 (stream 16565293492). Separate from the Chrome Web Store property.
+- Loaded by assets/ga.js only after the visitor presses Accept on the cookie bar (choice in localStorage "ga-consent"). Every content page includes it before </body>; Turkish pages get it via tools/build_i18n.py.
+- Not on readiness/* (strict CSP) or leftoff/privacy/ (extension policy says no analytics). The /leftoff/ page source lives in chatGpt-assistant site/template.html; that template includes ga.js too.
