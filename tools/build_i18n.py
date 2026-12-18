@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://aykutmayali.com/"
 # English pages with a Turkish twin (path relative to site root; "" = home)
 PAGES = ["", "ai-shopping-kit/", "ls-exit/", "retrace-exit/", "is-audit-workspace/",
-         "trade-tax-agent-env/", "etsy-beauty-trackers/", "cnc-quote-workbook/", "cnc-hourly-rate-calculator/", "leftoff/", "leftoff/handoff/", "products/"]
+         "trade-tax-agent-env/", "etsy-beauty-trackers/", "cnc-quote-workbook/", "cnc-hourly-rate-calculator/", "leftoff/", "leftoff/handoff/", "products/", "whatsapp-asistani/"]
 # English-only pages that still belong in the sitemap
-EXTRA = ["leftoff/privacy/", "leftoff/alternatives/", "guides/", "guides/chatgpt-maximum-length-conversation/", "guides/how-to-quote-cnc-machining/", "guides/machine-shop-hourly-rate/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html", "whatsapp-asistani/"]
+EXTRA = ["leftoff/privacy/", "leftoff/alternatives/", "guides/", "guides/chatgpt-maximum-length-conversation/", "guides/how-to-quote-cnc-machining/", "guides/machine-shop-hourly-rate/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
 # External pages served on this domain from other repos (no local source file)
 EXTRA_STATIC = ["launch-audit/"]
 META = json.loads((ROOT / "tools/i18n_meta.json").read_text(encoding="utf-8"))

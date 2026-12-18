@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WhatsApp yapay zekâ asistanı kurulumu | Aykut Mayali</title>
-<meta name="description" content="Kliniğinizin, salonunuzun ya da dükkânınızın WhatsApp hattı fiyat, saat ve randevu sorularını gece gündüz yanıtlasın. Kurulum bir haftada, sizin hesabınızda.">
+<title>AI WhatsApp Assistant Setup for Businesses in Turkey | Aykut Mayali</title>
+<meta name="description" content="An AI assistant on your clinic, salon or shop WhatsApp line answers price, hours and booking questions day and night. Set up in about a week, on your own account.">
 <link rel="canonical" href="https://aykutmayali.com/whatsapp-asistani/">
+<link rel="alternate" hreflang="en" href="https://aykutmayali.com/whatsapp-asistani/">
+<link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/whatsapp-asistani/">
+<link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/whatsapp-asistani/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aykut Mayali">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="WhatsApp yapay zekâ asistanı kurulumu">
-<meta property="og:description" content="Kliniğinizin, salonunuzun ya da dükkânınızın WhatsApp hattı fiyat, saat ve randevu sorularını gece gündüz yanıtlasın. Kurulum bir haftada, sizin hesabınızda.">
+<meta property="og:title" content="AI WhatsApp Assistant Setup for Businesses in Turkey | Aykut Mayali">
+<meta property="og:description" content="An AI assistant on your clinic, salon or shop WhatsApp line answers price, hours and booking questions day and night. Set up in about a week, on your own account.">
 <meta property="og:url" content="https://aykutmayali.com/whatsapp-asistani/">
-<meta property="og:image" content="https://aykutmayali.com/assets/og.png">
+<meta property="og:image" content="https://aykutmayali.com/whatsapp-asistani/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -82,23 +84,25 @@ footer{background:light-dark(#0b0d10,#05070a);color:#d5dae1;padding-block:40px;f
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pilot .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-1px)}}
+.langs{display:flex;gap:6px}.lb{padding:4px 10px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.75}.lb.on{background:var(--blue);border-color:var(--blue);color:#fff;opacity:1}
+nav .navr{display:flex;gap:18px;align-items:center}
 </style>
 </head>
-<body>
+<body class="lang-en">
 <header class="hero">
-  <div class="wrap" style="padding-block:0"><nav><a href="/">aykutmayali.com</a><a href="#paketler">Paketler</a></nav></div>
+  <div class="wrap" style="padding-block:0"><nav><a href="/">aykutmayali.com</a><div class="navr"><a href="#paketler" data-en="Plans" data-tr="Paketler">Plans</a><div class="langs"><button id="btn-en" class="lb on" type="button">EN</button><button id="btn-tr" class="lb" type="button">TR</button></div></div></nav></div>
   <div class="wrap">
     <div>
-      <h1>WhatsApp'ınız gece gündüz yanıt versin, randevuyu kendisi alsın</h1>
-      <p class="lead">Kliniğinize, salonunuza ya da dükkânınıza gelen fiyat, saat ve randevu sorularını yapay zekâ destekli bir asistan yanıtlar. Zor bir soru gelirse konuşmayı size devreder. Kurulum yaklaşık bir hafta sürer ve her şey sizin hesabınızda kalır.</p>
+      <h1 data-en="Let your WhatsApp answer day and night and book appointments by itself" data-tr="WhatsApp&#x27;ınız gece gündüz yanıt versin, randevuyu kendisi alsın">Let your WhatsApp answer day and night and book appointments by itself</h1>
+      <p class="lead" data-en="An AI assistant answers the price, hours and booking questions that reach your clinic, salon or shop. If a hard question comes in, it hands the conversation to you. Setup takes about a week and everything stays on your own account." data-tr="Kliniğinize, salonunuza ya da dükkânınıza gelen fiyat, saat ve randevu sorularını yapay zekâ destekli bir asistan yanıtlar. Zor bir soru gelirse konuşmayı size devreder. Kurulum yaklaşık bir hafta sürer ve her şey sizin hesabınızda kalır.">An AI assistant answers the price, hours and booking questions that reach your clinic, salon or shop. If a hard question comes in, it hands the conversation to you. Setup takes about a week and everything stays on your own account.</p>
       <div class="row">
-        <a class="btn main" id="demo" data-track="wa-demo" target="_blank" rel="noopener" href="https://whatsapp-asistan-production-373e6da6.up.railway.app/?kod=40bdc5">Demoyu deneyin</a>
-        <a class="btn ghost" id="iletisim" data-track="wa-gorusme" href="mailto:hello@aykutmayali.com?subject=WhatsApp%20asistan%C4%B1%20g%C3%B6r%C3%BC%C5%9Fmesi">Görüşme isteyin</a>
+        <a class="btn main" id="demo" data-track="wa-demo" target="_blank" rel="noopener" href="https://whatsapp-asistan-production-373e6da6.up.railway.app/?kod=40bdc5" data-en="Try the demo" data-tr="Demoyu deneyin">Try the demo</a>
+        <a class="btn ghost" id="iletisim" data-track="wa-gorusme" href="mailto:hello@aykutmayali.com?subject=WhatsApp%20asistan%C4%B1%20g%C3%B6r%C3%BC%C5%9Fmesi" data-en="Book a call" data-tr="Görüşme isteyin">Book a call</a>
       </div>
       <div class="facts">
-        <div><b>7/24</b><span>mesai dışında da yanıt</span></div>
-        <div><b>Saniyeler</b><span>içinde ilk dönüş</span></div>
-        <div><b>1 hafta</b><span>kurulum süresi</span></div>
+        <div><b>7/24</b><span data-en="answers outside working hours" data-tr="mesai dışında da yanıt">answers outside working hours</span></div>
+        <div><b data-en="Seconds" data-tr="Saniyeler">Seconds</b><span data-en="to the first reply" data-tr="içinde ilk dönüş">to the first reply</span></div>
+        <div><b data-en="1 week" data-tr="1 hafta">1 week</b><span data-en="to set up" data-tr="kurulum süresi">to set up</span></div>
       </div>
     </div>
     <div class="phone" aria-label="Örnek yazışma">
@@ -111,96 +115,97 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
           <div class="m a">Randevunuzu Perşembe 13:15 için oluşturdum, Ayşe Hanım. İptal etmeniz gerekirse en geç 24 saat önce buraya yazmanız yeterli.<span class="t">22:42</span></div>
         </div>
       </div>
-      <p style="color:#a9b1bd;font-size:13px;text-align:center;margin:8px 0 2px">Örnek yazışma, kurgusal işletme</p>
+      <p style="color:#a9b1bd;font-size:13px;text-align:center;margin:8px 0 2px" data-en="Sample conversation in Turkish, fictional business" data-tr="Örnek yazışma, kurgusal işletme">Sample conversation in Turkish, fictional business</p>
     </div>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <h2>Aynı soruları yanıtlamak yerine işinize odaklanın</h2>
+    <h2 data-en="Focus on your work instead of answering the same questions" data-tr="Aynı soruları yanıtlamak yerine işinize odaklanın">Focus on your work instead of answering the same questions</h2>
     <div class="split" style="margin-top:24px">
-      <div class="card"><div class="ico" style="background:var(--blue)">?</div><h3>Soruları yanıtlar</h3><p>Fiyatlar, çalışma saatleri, adres, ödeme ve sigorta gibi sorulara sizin verdiğiniz bilgilerle cevap verir; bilmediğini uydurmaz.</p></div>
-      <div class="card"><div class="ico" style="background:var(--green)">✓</div><h3>Randevu alır</h3><p>Boş saatleri kendisi bulur, müşteriye seçenek sunar, onay alınca randevuyu yazar ve size anında haber verir. İptal ve değişikliği de yönetir.</p></div>
-      <div class="card"><div class="ico" style="background:var(--amber);color:#0b0d10">→</div><h3>Talepleri toplar</h3><p>Sipariş, fiyat teklifi ve geri arama isteklerini gerekli bilgilerle birlikte toplayıp size iletir.</p></div>
-      <div class="card"><div class="ico" style="background:var(--red)">!</div><h3>Gerekince size devreder</h3><p>Müşteri bir insanla görüşmek isterse ya da konu hassassa konuşmayı size bırakır ve sizi uyarır. Paneldeki konuşmayı okuyup yanıtlarsınız.</p></div>
+      <div class="card"><div class="ico" style="background:var(--blue)">?</div><h3 data-en="Answers questions" data-tr="Soruları yanıtlar">Answers questions</h3><p data-en="Prices, hours, address, payment and insurance: it answers with the information you give it and never makes things up." data-tr="Fiyatlar, çalışma saatleri, adres, ödeme ve sigorta gibi sorulara sizin verdiğiniz bilgilerle cevap verir; bilmediğini uydurmaz.">Prices, hours, address, payment and insurance: it answers with the information you give it and never makes things up.</p></div>
+      <div class="card"><div class="ico" style="background:var(--green)">✓</div><h3 data-en="Books appointments" data-tr="Randevu alır">Books appointments</h3><p data-en="It finds free slots, offers them to the customer, books the one they confirm and tells you right away. It also handles cancellations and changes." data-tr="Boş saatleri kendisi bulur, müşteriye seçenek sunar, onay alınca randevuyu yazar ve size anında haber verir. İptal ve değişikliği de yönetir.">It finds free slots, offers them to the customer, books the one they confirm and tells you right away. It also handles cancellations and changes.</p></div>
+      <div class="card"><div class="ico" style="background:var(--amber);color:#0b0d10">→</div><h3 data-en="Collects requests" data-tr="Talepleri toplar">Collects requests</h3><p data-en="It gathers orders, quote and call-back requests with the details you need and passes them to you." data-tr="Sipariş, fiyat teklifi ve geri arama isteklerini gerekli bilgilerle birlikte toplayıp size iletir.">It gathers orders, quote and call-back requests with the details you need and passes them to you.</p></div>
+      <div class="card"><div class="ico" style="background:var(--red)">!</div><h3 data-en="Hands over when needed" data-tr="Gerekince size devreder">Hands over when needed</h3><p data-en="If the customer wants a person or the topic is sensitive, it passes the conversation to you and alerts you. You read and reply in the panel." data-tr="Müşteri bir insanla görüşmek isterse ya da konu hassassa konuşmayı size bırakır ve sizi uyarır. Paneldeki konuşmayı okuyup yanıtlarsınız.">If the customer wants a person or the topic is sensitive, it passes the conversation to you and alerts you. You read and reply in the panel.</p></div>
     </div>
   </div>
 </section>
 
 <section style="background:var(--card)">
   <div class="wrap">
-    <h2>Dört durakta yayında</h2>
+    <h2 data-en="Live in four stops" data-tr="Dört durakta yayında">Live in four stops</h2>
     <div class="metro">
-      <div class="stop"><span class="dur">1. gün</span><h3>Tanışma görüşmesi</h3><p>En çok gelen soruları, hizmetlerinizi, fiyatlarınızı ve randevu kurallarınızı birlikte çıkarırız.</p></div>
-      <div class="stop"><span class="dur">2-3. gün</span><h3>Bilgi tabanı ve deneme</h3><p>Asistanı işletmenize göre hazırlarım. Siz ve çalışanlarınız telefondan deneyip düzeltme istersiniz.</p></div>
-      <div class="stop"><span class="dur">4-5. gün</span><h3>WhatsApp bağlantısı</h3><p>Meta hesabınız ve numaranız sizin adınıza açılır; ben teknik bağlantıyı yaparım. Numaranızı WhatsApp Business uygulamasında kullanmaya devam etmek isterseniz bu da mümkün.</p></div>
-      <div class="stop"><span class="dur">1. hafta</span><h3>Yayın ve takip</h3><p>İlk iki hafta konuşmaları birlikte izler, yanıtları iyileştiririz. Her ay kısa bir rapor alırsınız.</p></div>
+      <div class="stop"><span class="dur" data-en="Day 1" data-tr="1. gün">Day 1</span><h3 data-en="Intro call" data-tr="Tanışma görüşmesi">Intro call</h3><p data-en="We list your most common questions, services, prices and booking rules together." data-tr="En çok gelen soruları, hizmetlerinizi, fiyatlarınızı ve randevu kurallarınızı birlikte çıkarırız.">We list your most common questions, services, prices and booking rules together.</p></div>
+      <div class="stop"><span class="dur" data-en="Days 2-3" data-tr="2-3. gün">Days 2-3</span><h3 data-en="Knowledge base and testing" data-tr="Bilgi tabanı ve deneme">Knowledge base and testing</h3><p data-en="I prepare the assistant for your business. You and your staff try it on your phones and ask for fixes." data-tr="Asistanı işletmenize göre hazırlarım. Siz ve çalışanlarınız telefondan deneyip düzeltme istersiniz.">I prepare the assistant for your business. You and your staff try it on your phones and ask for fixes.</p></div>
+      <div class="stop"><span class="dur" data-en="Days 4-5" data-tr="4-5. gün">Days 4-5</span><h3 data-en="WhatsApp connection" data-tr="WhatsApp bağlantısı">WhatsApp connection</h3><p data-en="Your Meta account and number are opened in your name; I do the technical connection. You can keep using your number in the WhatsApp Business app if you want." data-tr="Meta hesabınız ve numaranız sizin adınıza açılır; ben teknik bağlantıyı yaparım. Numaranızı WhatsApp Business uygulamasında kullanmaya devam etmek isterseniz bu da mümkün.">Your Meta account and number are opened in your name; I do the technical connection. You can keep using your number in the WhatsApp Business app if you want.</p></div>
+      <div class="stop"><span class="dur" data-en="Week 1" data-tr="1. hafta">Week 1</span><h3 data-en="Launch and follow-up" data-tr="Yayın ve takip">Launch and follow-up</h3><p data-en="For the first two weeks we watch the conversations together and improve the answers. You get a short report every month." data-tr="İlk iki hafta konuşmaları birlikte izler, yanıtları iyileştiririz. Her ay kısa bir rapor alırsınız.">For the first two weeks we watch the conversations together and improve the answers. You get a short report every month.</p></div>
     </div>
   </div>
 </section>
 
 <section id="paketler">
   <div class="wrap">
-    <h2>Paketler</h2>
-    <p style="color:var(--soft);max-width:44em;margin:0">Aylık ücrete sunucu, yapay zekâ kullanımı (ayda 2.000 mesaja kadar), bakım ve bilgi güncellemeleri dahildir.</p>
-    <div class="plans" id="plans"></div>
-    <p class="note">WhatsApp'ın kendi mesaj ücretleri doğrudan işletmenizin Meta hesabından ödenir; müşteriden gelen mesajlara verilen yanıtlarda ayda ilk 1.000 mesaj ücretsizdir. Mevcut numaranızı uygulamada korumak için gereken aracı hizmetin aylık ücreti ayrıca yansıtılır.</p>
+    <h2 data-en="Plans" data-tr="Paketler">Plans</h2>
+    <p style="color:var(--soft);max-width:44em;margin:0" data-en="The monthly fee includes the server, AI usage (up to 2,000 messages a month), maintenance and information updates." data-tr="Aylık ücrete sunucu, yapay zekâ kullanımı (ayda 2.000 mesaja kadar), bakım ve bilgi güncellemeleri dahildir.">The monthly fee includes the server, AI usage (up to 2,000 messages a month), maintenance and information updates.</p>
+    <div class="plans" id="plans">
+    <div class="plan">
+      
+      <h3 data-en="Starter" data-tr="Başlangıç">Starter</h3>
+      <div class="price"><span data-en="TRY 2,500" data-tr="2.500 TL">TRY 2,500</span><span class="per" data-en=" / month" data-tr=" / ay"> / month</span></div>
+      <div class="per" data-en="Setup TRY 12,000" data-tr="Kurulum 12.000 TL">Setup TRY 12,000</div>
+      <ul><li data-en="Prices, hours, address and FAQs" data-tr="Fiyat, saat, adres ve sık sorulan sorular">Prices, hours, address and FAQs</li><li data-en="Hand-off to staff when needed" data-tr="Gerekince çalışana devir">Hand-off to staff when needed</li><li data-en="A panel to read conversations" data-tr="Konuşmaları görebileceğiniz panel">A panel to read conversations</li><li data-en="One information update a month" data-tr="Ayda bir bilgi güncellemesi">One information update a month</li></ul>
+    </div>
+    <div class="plan pick">
+      <span class="tag" data-en="Most recommended" data-tr="En çok önerilen">Most recommended</span>
+      <h3 data-en="Bookings" data-tr="Randevu">Bookings</h3>
+      <div class="price"><span data-en="TRY 4,000" data-tr="4.000 TL">TRY 4,000</span><span class="per" data-en=" / month" data-tr=" / ay"> / month</span></div>
+      <div class="per" data-en="Setup TRY 20,000" data-tr="Kurulum 20.000 TL">Setup TRY 20,000</div>
+      <ul><li data-en="Everything in Starter" data-tr="Başlangıç paketindeki her şey">Everything in Starter</li><li data-en="Booking, rescheduling and cancelling" data-tr="Randevu alma, değiştirme ve iptal">Booking, rescheduling and cancelling</li><li data-en="Instant alerts for new bookings and requests" data-tr="Yeni randevu ve taleplerde anında bildirim">Instant alerts for new bookings and requests</li><li data-en="Order, quote and call-back requests" data-tr="Sipariş, teklif ve geri arama talepleri">Order, quote and call-back requests</li><li data-en="Monthly conversation report" data-tr="Aylık konuşma raporu">Monthly conversation report</li><li data-en="Unlimited information updates" data-tr="Sınırsız bilgi güncellemesi">Unlimited information updates</li></ul>
+    </div>
+    <div class="plan">
+      
+      <h3 data-en="Professional" data-tr="Profesyonel">Professional</h3>
+      <div class="price"><span data-en="TRY 6,500" data-tr="6.500 TL">TRY 6,500</span><span class="per" data-en=" / month" data-tr=" / ay"> / month</span></div>
+      <div class="per" data-en="Setup from TRY 35,000" data-tr="Kurulum 35.000 TL&#x27;den">Setup from TRY 35,000</div>
+      <ul><li data-en="Everything in Bookings" data-tr="Randevu paketindeki her şey">Everything in Bookings</li><li data-en="Keep your number in the WhatsApp Business app" data-tr="Mevcut numaranızı WhatsApp Business uygulamasında koruma">Keep your number in the WhatsApp Business app</li><li data-en="Google Calendar or your own software connected" data-tr="Google Takvim veya kullandığınız yazılımla bağlantı">Google Calendar or your own software connected</li><li data-en="Appointment reminder messages" data-tr="Randevu hatırlatma mesajları">Appointment reminder messages</li><li data-en="Several branches" data-tr="Birden fazla şube">Several branches</li></ul>
+    </div>
+    </div>
+    <p class="note" data-en="WhatsApp&#x27;s own message fees are paid directly from your business&#x27;s Meta account; replies to customer messages are free for the first 1,000 each month. The monthly fee of the provider needed to keep your existing number in the app is passed on separately." data-tr="WhatsApp&#x27;ın kendi mesaj ücretleri doğrudan işletmenizin Meta hesabından ödenir; müşteriden gelen mesajlara verilen yanıtlarda ayda ilk 1.000 mesaj ücretsizdir. Mevcut numaranızı uygulamada korumak için gereken aracı hizmetin aylık ücreti ayrıca yansıtılır.">WhatsApp's own message fees are paid directly from your business's Meta account; replies to customer messages are free for the first 1,000 each month. The monthly fee of the provider needed to keep your existing number in the app is passed on separately.</p>
   </div>
 </section>
 
 <section class="pilot">
   <div class="wrap">
     <div>
-      <h2 style="margin-bottom:8px">İlk 3 işletmeye pilot fiyat</h2>
-      <p>Kurulum yarı fiyatına, ilk ay bakım ücretsiz. Karşılığında iki hafta boyunca kısa geri bildirim vermeniz ve memnun kalırsanız deneyiminizi paylaşmanız yeterli.</p>
+      <h2 style="margin-bottom:8px" data-en="Pilot price for the first 3 businesses" data-tr="İlk 3 işletmeye pilot fiyat">Pilot price for the first 3 businesses</h2>
+      <p data-en="Setup at half price and the first month of maintenance free. In return, you give short feedback for two weeks and share your experience if you are happy." data-tr="Kurulum yarı fiyatına, ilk ay bakım ücretsiz. Karşılığında iki hafta boyunca kısa geri bildirim vermeniz ve memnun kalırsanız deneyiminizi paylaşmanız yeterli.">Setup at half price and the first month of maintenance free. In return, you give short feedback for two weeks and share your experience if you are happy.</p>
     </div>
-    <a class="btn" href="mailto:hello@aykutmayali.com?subject=WhatsApp%20asistan%C4%B1%20pilot%20ba%C5%9Fvurusu" id="pilot" data-track="wa-pilot">Pilot için yazın</a>
+    <a class="btn" href="mailto:hello@aykutmayali.com?subject=WhatsApp%20asistan%C4%B1%20pilot%20ba%C5%9Fvurusu" id="pilot" data-track="wa-pilot" data-en="Apply for the pilot" data-tr="Pilot için yazın">Apply for the pilot</a>
   </div>
 </section>
 
 <section>
   <div class="wrap" style="max-width:900px">
-    <h2>Sık sorulanlar</h2>
-    <div id="faq"></div>
+    <h2 data-en="Frequently asked questions" data-tr="Sık sorulanlar">Frequently asked questions</h2>
+    <div id="faq">
+    <details><summary data-en="Will my number change?" data-tr="Numaram değişecek mi?">Will my number change?</summary><p data-en="No. We can add the assistant while you keep using your number in the WhatsApp Business app (Professional plan). You can also use a separate number for the assistant, which makes the setup cheaper." data-tr="Hayır. Mevcut numaranızı WhatsApp Business uygulamasında kullanmaya devam ederek asistanı ekleyebiliriz (Profesyonel paket). İsterseniz asistan için ayrı bir numara da kullanabilirsiniz; bu durumda kurulum daha ucuzdur.">No. We can add the assistant while you keep using your number in the WhatsApp Business app (Professional plan). You can also use a separate number for the assistant, which makes the setup cheaper.</p></details>
+    <details><summary data-en="What if the assistant gives wrong information?" data-tr="Asistan yanlış bilgi verirse ne olur?">What if the assistant gives wrong information?</summary><p data-en="It only answers with information you approved and hands the conversation to you when it does not know. For the first two weeks we review the answers together and fix what needs fixing." data-tr="Asistan yalnızca sizin onayladığınız bilgilerle cevap verir ve bilmediği konularda konuşmayı size devreder. İlk iki hafta yanıtları birlikte inceler, gereken yerleri düzeltiriz.">It only answers with information you approved and hands the conversation to you when it does not know. For the first two weeks we review the answers together and fix what needs fixing.</p></details>
+    <details><summary data-en="What if a customer wants to talk to a person?" data-tr="Müşteri bir insanla konuşmak isterse?">What if a customer wants to talk to a person?</summary><p data-en="The assistant hands over right away and alerts you. It sends that customer no automatic messages until you reply." data-tr="Asistan hemen size devreder ve sizi uyarır. Siz yanıtlayana kadar o müşteriye otomatik mesaj göndermez.">The assistant hands over right away and alerts you. It sends that customer no automatic messages until you reply.</p></details>
+    <details><summary data-en="What about personal data?" data-tr="Kişisel verilerin durumu ne?">What about personal data?</summary><p data-en="Conversations are kept in a database that belongs to you and are deleted after the period you choose. Your privacy notice needs to mention the AI assistant; I suggest working on that with your legal adviser." data-tr="Konuşmalar size ait bir veritabanında tutulur ve belirlediğiniz süre sonunda silinir. Aydınlatma metninize yapay zekâ asistanını eklemeniz gerekir; bunun için hukuk danışmanınızla çalışmanızı öneririm.">Conversations are kept in a database that belongs to you and are deleted after the period you choose. Your privacy notice needs to mention the AI assistant; I suggest working on that with your legal adviser.</p></details>
+    <details><summary data-en="Do I pay Meta separately?" data-tr="Meta&#x27;ya ayrıca ücret ödeyecek miyim?">Do I pay Meta separately?</summary><p data-en="WhatsApp charges businesses per message. Replies to messages from customers are free for the first 1,000 each month; after that the price per message in Turkey is very low. Campaign messages you send are charged separately." data-tr="WhatsApp, işletme mesajlarını mesaj başına ücretlendirir. Müşteriden gelen mesajlara verilen yanıtlarda her ay ilk 1.000 mesaj ücretsizdir; sonrası Türkiye için mesaj başına çok düşük bir tutardır. Kampanya mesajı gönderirseniz o mesajlar ayrıca ücretlenir.">WhatsApp charges businesses per message. Replies to messages from customers are free for the first 1,000 each month; after that the price per message in Turkey is very low. Campaign messages you send are charged separately.</p></details>
+    <details><summary data-en="Can I stop whenever I want?" data-tr="İstediğim zaman bırakabilir miyim?">Can I stop whenever I want?</summary><p data-en="Yes. The monthly service renews month to month. Your Meta account and number are already yours, and I hand over your conversation records." data-tr="Evet. Aylık hizmet aydan aya yenilenir. Bıraktığınızda Meta hesabınız ve numaranız zaten sizindir; konuşma kayıtlarınızı da teslim ederim.">Yes. The monthly service renews month to month. Your Meta account and number are already yours, and I hand over your conversation records.</p></details>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>Kurulum ve bakım: <a href="/tr/" style="color:inherit;text-decoration:underline">Aykut Mayali</a>, yazılım geliştirici</span>
+    <span><span data-en="Setup and maintenance:" data-tr="Kurulum ve bakım:">Setup and maintenance:</span> <a href="/" style="color:inherit;text-decoration:underline">Aykut Mayali</a><span data-en=", software developer" data-tr=", yazılım geliştirici">, software developer</span></span>
     <span>aykutmayali.com</span>
   </div>
 </footer>
-
-<script>
-{
-  const plans = [
-    { name: "Başlangıç", setup: "12.000 TL", month: "2.500 TL", items: ["Fiyat, saat, adres ve sık sorulan sorular", "Gerekince çalışana devir", "Konuşmaları görebileceğiniz panel", "Ayda bir bilgi güncellemesi"] },
-    { name: "Randevu", pick: true, setup: "20.000 TL", month: "4.000 TL", items: ["Başlangıç paketindeki her şey", "Randevu alma, değiştirme ve iptal", "Yeni randevu ve taleplerde anında bildirim", "Sipariş, teklif ve geri arama talepleri", "Aylık konuşma raporu", "Sınırsız bilgi güncellemesi"] },
-    { name: "Profesyonel", setup: "35.000 TL'den", month: "6.500 TL", items: ["Randevu paketindeki her şey", "Mevcut numaranızı WhatsApp Business uygulamasında koruma", "Google Takvim veya kullandığınız yazılımla bağlantı", "Randevu hatırlatma mesajları", "Birden fazla şube"] }
-  ];
-  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  document.getElementById("plans").innerHTML = plans.map((p) => `
-    <div class="plan${p.pick ? " pick" : ""}">
-      ${p.pick ? '<span class="tag">En çok önerilen</span>' : ""}
-      <h3>${esc(p.name)}</h3>
-      <div class="price">${esc(p.month)}<span class="per"> / ay</span></div>
-      <div class="per">Kurulum ${esc(p.setup)}</div>
-      <ul>${p.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
-    </div>`).join("");
-
-  const faq = [
-    ["Numaram değişecek mi?", "Hayır. Mevcut numaranızı WhatsApp Business uygulamasında kullanmaya devam ederek asistanı ekleyebiliriz (Profesyonel paket). İsterseniz asistan için ayrı bir numara da kullanabilirsiniz; bu durumda kurulum daha ucuzdur."],
-    ["Asistan yanlış bilgi verirse ne olur?", "Asistan yalnızca sizin onayladığınız bilgilerle cevap verir ve bilmediği konularda konuşmayı size devreder. İlk iki hafta yanıtları birlikte inceler, gereken yerleri düzeltiriz."],
-    ["Müşteri bir insanla konuşmak isterse?", "Asistan hemen size devreder ve sizi uyarır. Siz yanıtlayana kadar o müşteriye otomatik mesaj göndermez."],
-    ["Kişisel verilerin durumu ne?", "Konuşmalar size ait bir veritabanında tutulur ve belirlediğiniz süre sonunda silinir. Aydınlatma metninize yapay zekâ asistanını eklemeniz gerekir; bunun için hukuk danışmanınızla çalışmanızı öneririm."],
-    ["Meta'ya ayrıca ücret ödeyecek miyim?", "WhatsApp, işletme mesajlarını mesaj başına ücretlendirir. Müşteriden gelen mesajlara verilen yanıtlarda her ay ilk 1.000 mesaj ücretsizdir; sonrası Türkiye için mesaj başına çok düşük bir tutardır. Kampanya mesajı gönderirseniz o mesajlar ayrıca ücretlenir."],
-    ["İstediğim zaman bırakabilir miyim?", "Evet. Aylık hizmet aydan aya yenilenir. Bıraktığınızda Meta hesabınız ve numaranız zaten sizindir; konuşma kayıtlarınızı da teslim ederim."]
-  ];
-  document.getElementById("faq").innerHTML = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-}
-</script>
+<script src="/assets/lang.js"></script>
 <script src="/assets/track.js" defer></script>
 <script src="/assets/ga.js" defer></script>
 </body>

@@ -46,5 +46,9 @@
   "leftoff/handoff/": {
     "title": "Ücretsiz ChatGPT Aktarma Promptu: Yeni Sohbette Devam Et",
     "description": "ChatGPT sohbet uzunluğu sınırına mı takıldın? Kararları, kanıtları ve belirsiz adımları koruyan bir aktarma promptu oluştur. Ücretsiz, tarayıcında çalışır."
+  },
+  "whatsapp-asistani/": {
+    "title": "WhatsApp yapay zekâ asistanı kurulumu | Aykut Mayali",
+    "description": "Kliniğinizin, salonunuzun ya da dükkânınızın WhatsApp hattı fiyat, saat ve randevu sorularını gece gündüz yanıtlasın. Kurulum bir haftada, sizin hesabınızda."
   }
 }
