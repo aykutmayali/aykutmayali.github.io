@@ -18,7 +18,7 @@ BASE = "https://aykutmayali.com/"
 PAGES = ["", "ai-shopping-kit/", "ls-exit/", "retrace-exit/", "is-audit-workspace/",
          "trade-tax-agent-env/", "etsy-beauty-trackers/", "cnc-quote-workbook/", "cnc-hourly-rate-calculator/", "leftoff/", "leftoff/handoff/", "products/"]
 # English-only pages that still belong in the sitemap
-EXTRA = ["leftoff/privacy/", "leftoff/alternatives/", "guides/", "guides/chatgpt-maximum-length-conversation/", "guides/how-to-quote-cnc-machining/", "guides/machine-shop-hourly-rate/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
+EXTRA = ["leftoff/privacy/", "leftoff/alternatives/", "guides/", "guides/chatgpt-maximum-length-conversation/", "guides/how-to-quote-cnc-machining/", "guides/machine-shop-hourly-rate/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html", "whatsapp-asistani/"]
 # External pages served on this domain from other repos (no local source file)
 EXTRA_STATIC = ["launch-audit/"]
 META = json.loads((ROOT / "tools/i18n_meta.json").read_text(encoding="utf-8"))

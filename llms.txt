@@ -36,6 +36,7 @@
 - [Beauty & Self-Care Trackers](https://aykutmayali.com/etsy-beauty-trackers/): Spreadsheet trackers for beauty inventory and project pan, a curly hair journal and a Sunday Reset kit.
 - [IS Audit Evidence Workspace](https://aykutmayali.com/is-audit-workspace/): Early access. Track information-systems audit controls, evidence and deadlines in one place, with read-only access for the auditor.
 - [Cross-Border Trade-Tax Environment](https://aykutmayali.com/trade-tax-agent-env/): Early access. Expert-verified test environment for AI agents doing e-invoicing, VAT and customs tasks across borders.
+- [WhatsApp AI assistant setup (Turkish)](https://aykutmayali.com/whatsapp-asistani/): Setup service for small businesses in Turkey: an AI assistant on the business's own WhatsApp line that answers price and opening-hours questions and books appointments.
 
 ## Elsewhere
 
