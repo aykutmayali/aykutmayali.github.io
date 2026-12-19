@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 492" role="img" aria-label="WhatsApp asistanı reposunda altı durum, Claude Code kurulumundan önce ve sonra: her riskli işlem artık durur ya da kendini bildirir." font-family="Inter, Figtree, system-ui, sans-serif">
+<rect width="960" height="492" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" font-weight="700" fill="#111827">Kurulumdan önce ve sonra</text>
+<text x="40" y="70" font-size="14" fill="#4b5563">WhatsApp asistanı reposu · 19 Aralık 2026 · önce 0 test, sonra 37</text>
+<text x="40" y="96" font-size="13" font-weight="700" fill="#6b7280">CLAUDE ŞUNU YAPARSA…</text>
+<text x="350" y="96" font-size="13" font-weight="700" fill="#d93025">ÖNCE</text>
+<text x="660" y="96" font-size="13" font-weight="700" fill="#188038">SONRA</text>
+<line x1="40" y1="110" x2="920" y2="110" stroke="#e5e7eb"/>
+<text x="40" y="141.0" font-size="15" font-weight="600" fill="#111827">cat .env çalıştırırsa</text>
+<rect x="340" y="119" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="141.0" font-size="14" fill="#a50e0e">✗  İzin ver'e basarsan anahtarlar görünür</text>
+<rect x="650" y="119" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="141.0" font-size="14" fill="#0d652d">✓  guard-bash engeller</text>
+<line x1="40" y1="162" x2="920" y2="162" stroke="#e5e7eb"/>
+<text x="40" y="193.0" font-size="15" font-weight="600" fill="#111827">rm -rf src çalıştırırsa</text>
+<rect x="340" y="171" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="193.0" font-size="14" fill="#a50e0e">✗  İzin ver'e basarsan klasör gider</text>
+<rect x="650" y="171" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="193.0" font-size="14" fill="#0d652d">✓  engellenir, dosya adı ister</text>
+<line x1="40" y1="214" x2="920" y2="214" stroke="#e5e7eb"/>
+<text x="40" y="245.0" font-size="15" font-weight="600" fill="#111827">git push --force yaparsa</text>
+<rect x="340" y="223" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="245.0" font-size="14" fill="#a50e0e">✗  İzin ver'e basarsan geçmiş ezilir</text>
+<rect x="650" y="223" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="245.0" font-size="14" fill="#0d652d">✓  hook ve deny kuralı engeller</text>
+<line x1="40" y1="266" x2="920" y2="266" stroke="#e5e7eb"/>
+<text x="40" y="297.0" font-size="15" font-weight="600" fill="#111827">düzenlerken bir testi bozarsa</text>
+<rect x="340" y="275" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="297.0" font-size="14" fill="#a50e0e">✗  sonradan fark edilir, belki hiç</text>
+<rect x="650" y="275" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="297.0" font-size="14" fill="#0d652d">✓  3 kırık test anında bildirilir</text>
+<line x1="40" y1="318" x2="920" y2="318" stroke="#e5e7eb"/>
+<text x="40" y="349.0" font-size="15" font-weight="600" fill="#111827">işletme dosyasını düzenlerse</text>
+<rect x="340" y="327" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="349.0" font-size="14" fill="#a50e0e">✗  hatalı saatler canlı demoya gider</text>
+<rect x="650" y="327" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="349.0" font-size="14" fill="#0d652d">✓  kaydederken doğrulayıcı reddeder</text>
+<line x1="40" y1="370" x2="920" y2="370" stroke="#e5e7eb"/>
+<text x="40" y="401.0" font-size="15" font-weight="600" fill="#111827">yeni müşteri kurarsa</text>
+<rect x="340" y="379" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="401.0" font-size="14" fill="#a50e0e">✗  adımlar akıldan</text>
+<rect x="650" y="379" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="401.0" font-size="14" fill="#0d652d">✓  /yeni-musteri skill'i, 5 adım</text>
+<line x1="40" y1="422" x2="920" y2="422" stroke="#e5e7eb"/>
+<text x="40" y="456" font-size="12" fill="#6b7280">"Önce": aradaki tek engel senin onay tıklamandı; otomatik modda o da yok.</text>
+<text x="40" y="474" font-size="12" fill="#6b7280">İlk "sonra" testi korumanın kaçırdığı 4 .env okumasını da buldu; düzeltildi, artık testte.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 492" role="img" aria-label="Same six situations in the WhatsApp assistant repo, before and after the Claude Code setup: each risky action now stops or reports itself." font-family="Inter, Figtree, system-ui, sans-serif">
+<rect width="960" height="492" fill="#ffffff"/>
+<text x="40" y="44" font-size="22" font-weight="700" fill="#111827">Before and after the setup</text>
+<text x="40" y="70" font-size="14" fill="#4b5563">WhatsApp assistant repo · 19 Dec 2026 · 0 tests before, 37 after</text>
+<text x="40" y="96" font-size="13" font-weight="700" fill="#6b7280">WHEN CLAUDE…</text>
+<text x="350" y="96" font-size="13" font-weight="700" fill="#d93025">BEFORE</text>
+<text x="660" y="96" font-size="13" font-weight="700" fill="#188038">AFTER</text>
+<line x1="40" y1="110" x2="920" y2="110" stroke="#e5e7eb"/>
+<text x="40" y="141.0" font-size="15" font-weight="600" fill="#111827">runs cat .env</text>
+<rect x="340" y="119" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="141.0" font-size="14" fill="#a50e0e">✗  keys shown if you click Allow</text>
+<rect x="650" y="119" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="141.0" font-size="14" fill="#0d652d">✓  blocked by guard-bash</text>
+<line x1="40" y1="162" x2="920" y2="162" stroke="#e5e7eb"/>
+<text x="40" y="193.0" font-size="15" font-weight="600" fill="#111827">runs rm -rf src</text>
+<rect x="340" y="171" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="193.0" font-size="14" fill="#a50e0e">✗  folder gone if you click Allow</text>
+<rect x="650" y="171" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="193.0" font-size="14" fill="#0d652d">✓  blocked, asks for file names</text>
+<line x1="40" y1="214" x2="920" y2="214" stroke="#e5e7eb"/>
+<text x="40" y="245.0" font-size="15" font-weight="600" fill="#111827">runs git push --force</text>
+<rect x="340" y="223" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="245.0" font-size="14" fill="#a50e0e">✗  history rewritten if you click Allow</text>
+<rect x="650" y="223" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="245.0" font-size="14" fill="#0d652d">✓  blocked by hook and deny rule</text>
+<line x1="40" y1="266" x2="920" y2="266" stroke="#e5e7eb"/>
+<text x="40" y="297.0" font-size="15" font-weight="600" fill="#111827">breaks a test while editing</text>
+<rect x="340" y="275" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="297.0" font-size="14" fill="#a50e0e">✗  noticed later, if at all</text>
+<rect x="650" y="275" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="297.0" font-size="14" fill="#0d652d">✓  3 failing tests reported at once</text>
+<line x1="40" y1="318" x2="920" y2="318" stroke="#e5e7eb"/>
+<text x="40" y="349.0" font-size="15" font-weight="600" fill="#111827">edits a business data file</text>
+<rect x="340" y="327" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="349.0" font-size="14" fill="#a50e0e">✗  bad hours can reach the live demo</text>
+<rect x="650" y="327" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="349.0" font-size="14" fill="#0d652d">✓  validator rejects it on save</text>
+<line x1="40" y1="370" x2="920" y2="370" stroke="#e5e7eb"/>
+<text x="40" y="401.0" font-size="15" font-weight="600" fill="#111827">onboards a new customer</text>
+<rect x="340" y="379" width="290" height="34" rx="8" fill="#fce8e6"/><text x="352" y="401.0" font-size="14" fill="#a50e0e">✗  steps from memory</text>
+<rect x="650" y="379" width="270" height="34" rx="8" fill="#e6f4ea"/><text x="662" y="401.0" font-size="14" fill="#0d652d">✓  /yeni-musteri skill, 5 steps</text>
+<line x1="40" y1="422" x2="920" y2="422" stroke="#e5e7eb"/>
+<text x="40" y="456" font-size="12" fill="#6b7280">"Before": only your approval click stood in the way, and in auto mode there is none.</text>
+<text x="40" y="474" font-size="12" fill="#6b7280">The first "after" run also found 4 .env reads the guard missed; they were fixed and are now tests.</text>
+</svg>
