@@ -30,6 +30,7 @@
 ## Engineering services
 
 - [Launch Audit](https://aykutmayali.com/launch-audit/): Launch audits and fixes for apps built with AI tools such as Lovable, Bolt, Cursor and Replit.
+- [Claude Code Team Setup](https://aykutmayali.com/claude-code-setup/): Fixed-price Claude Code setup for software teams: CLAUDE.md, permissions, skills, hooks, subagents and MCP connections on your repos, each part tested, documented and handed over with team training. Starter USD 249, Team USD 749, Audit USD 399. Independent service, not affiliated with Anthropic.
 
 ## Other products
 

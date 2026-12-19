@@ -50,5 +50,9 @@
   "whatsapp-asistani/": {
     "title": "WhatsApp yapay zekâ asistanı kurulumu | Aykut Mayali",
     "description": "Kliniğinizin, salonunuzun ya da dükkânınızın WhatsApp hattı fiyat, saat ve randevu sorularını gece gündüz yanıtlasın. Kurulum bir haftada, sizin hesabınızda."
+  },
+  "claude-code-setup/": {
+    "title": "Ekipler için Claude Code kurulumu: sabit fiyat, test ve eğitim | Aykut Mayali",
+    "description": "Claude Code'u repolarınıza CLAUDE.md, izinler, skill, hook ve MCP ile kurarım; test eder, belgeler ve ekibinizi eğitirim. Sabit fiyat, 2-5 günde teslim."
   }
 }

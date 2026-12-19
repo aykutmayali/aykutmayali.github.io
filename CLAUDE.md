@@ -15,7 +15,7 @@ Bu klasör ortak takip sisteminin bir parçası. Genel kurallar, zamanlanmış g
 - `.github/workflows/i18n.yml`: `main` dalına push'ta `build_i18n.py` çalıştırır; `tr/**` ve `sitemap.xml` değişiklikleri tetiklemez. Workflow `contents: write` izni ile çıktıyı repoya yazar.
 - `readiness/`: AI Shopping Readiness aracı (`app.js`, `checks.json`, `config.js`, `readiness.css`, `index.html`) ve `method.html`, `about.html`, `terms.html`.
 - `leftoff/`: LeftOff sayfası (`index.html`, `og.png`, `media/`, `privacy/`). Kod ayrı repoda (`aykutmayali/chatGpt-assistant`).
-- Ürün alt klasörleri (her biri kendi `index.html`'i ve görselleriyle): `ai-shopping-kit/`, `ls-exit/`, `retrace-exit/`, `is-audit-workspace/`, `trade-tax-agent-env/`, `etsy-beauty-trackers/`, `cnc-quote-workbook/` (görseller: cover, customer-quote, machine-rates, quantity-breaks), `cnc-hourly-rate-calculator/`.
+- Ürün alt klasörleri (her biri kendi `index.html`'i ve görselleriyle): `ai-shopping-kit/`, `ls-exit/`, `retrace-exit/`, `is-audit-workspace/`, `trade-tax-agent-env/`, `etsy-beauty-trackers/`, `cnc-quote-workbook/` (görseller: cover, customer-quote, machine-rates, quantity-breaks), `cnc-hourly-rate-calculator/`, `whatsapp-asistani/`, `claude-code-setup/` (Claude Code ekip kurulumu hizmeti; Başlangıç 249 $ / 7.500 TL, Ekip 749 $ / 22.500 TL, Denetim 399 $ / 12.000 TL; ilk 3 ekibe %30 lansman indirimi).
 - `tr/`: otomatik üretilen Türkçe sayfalar. **Elle düzenlenmez**; değişiklik İngilizce kaynakta yapılıp betik yeniden çalıştırılır.
 
 ## Nasıl çalışır / nasıl çalıştırılır
