@@ -1,0 +1,1939 @@
+From a2d1c376b1d7ff32c704c35ffe15b7a625441ec6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 15:04:27 +0300
+Subject: [PATCH] Add Claude Code team setup service page (/claude-code-setup/)
+
+Bilingual EN source + generated /tr/ page with three fixed-price plans,
+a five-day process, launch offer and FAQ. Listed on home, products and
+llms.txt; sitemap includes both language URLs.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ CLAUDE.md                       |   2 +-
+ claude-code-setup/index.html    | 198 ++++++++++++++++++++++++++++++++
+ claude-code-setup/og.png        | Bin 0 -> 74808 bytes
+ index.html                      |   6 +-
+ llms.txt                        |   1 +
+ products/index.html             |   6 +
+ sitemap.xml                     |  12 +-
+ tools/build_i18n.py             |   2 +-
+ tools/i18n_meta.json            |   4 +
+ tr/claude-code-setup/index.html | 191 ++++++++++++++++++++++++++++++
+ tr/index.html                   |   6 +-
+ tr/products/index.html          |   6 +
+ 12 files changed, 429 insertions(+), 5 deletions(-)
+ create mode 100644 claude-code-setup/index.html
+ create mode 100644 claude-code-setup/og.png
+ create mode 100644 tr/claude-code-setup/index.html
+
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 2dc1574..fa3aab5 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -15,7 +15,7 @@ Bu klasör ortak takip sisteminin bir parçası. Genel kurallar, zamanlanmış g
+ - `.github/workflows/i18n.yml`: `main` dalına push'ta `build_i18n.py` çalıştırır; `tr/**` ve `sitemap.xml` değişiklikleri tetiklemez. Workflow `contents: write` izni ile çıktıyı repoya yazar.
+ - `readiness/`: AI Shopping Readiness aracı (`app.js`, `checks.json`, `config.js`, `readiness.css`, `index.html`) ve `method.html`, `about.html`, `terms.html`.
+ - `leftoff/`: LeftOff sayfası (`index.html`, `og.png`, `media/`, `privacy/`). Kod ayrı repoda (`aykutmayali/chatGpt-assistant`).
+-- Ürün alt klasörleri (her biri kendi `index.html`'i ve görselleriyle): `ai-shopping-kit/`, `ls-exit/`, `retrace-exit/`, `is-audit-workspace/`, `trade-tax-agent-env/`, `etsy-beauty-trackers/`, `cnc-quote-workbook/` (görseller: cover, customer-quote, machine-rates, quantity-breaks), `cnc-hourly-rate-calculator/`.
++- Ürün alt klasörleri (her biri kendi `index.html`'i ve görselleriyle): `ai-shopping-kit/`, `ls-exit/`, `retrace-exit/`, `is-audit-workspace/`, `trade-tax-agent-env/`, `etsy-beauty-trackers/`, `cnc-quote-workbook/` (görseller: cover, customer-quote, machine-rates, quantity-breaks), `cnc-hourly-rate-calculator/`, `whatsapp-asistani/`, `claude-code-setup/` (Claude Code ekip kurulumu hizmeti; Başlangıç 249 $ / 7.500 TL, Ekip 749 $ / 22.500 TL, Denetim 399 $ / 12.000 TL; ilk 3 ekibe %30 lansman indirimi).
+ - `tr/`: otomatik üretilen Türkçe sayfalar. **Elle düzenlenmez**; değişiklik İngilizce kaynakta yapılıp betik yeniden çalıştırılır.
+ 
+ ## Nasıl çalışır / nasıl çalıştırılır
+diff --git a/claude-code-setup/index.html b/claude-code-setup/index.html
+new file mode 100644
+index 0000000..eaa2899
+--- /dev/null
++++ b/claude-code-setup/index.html
+@@ -0,0 +1,198 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Claude Code Setup for Teams: Fixed-Price Install, Skills, Hooks and Audit | Aykut Mayali</title>
++<meta name="description" content="Claude Code set up on your repo with CLAUDE.md, permissions, skills, hooks and MCP, tested and documented. Fixed price, delivered in 2 to 5 days, plus team training.">
++<link rel="canonical" href="https://aykutmayali.com/claude-code-setup/">
++<link rel="alternate" hreflang="en" href="https://aykutmayali.com/claude-code-setup/">
++<link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/claude-code-setup/">
++<link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/claude-code-setup/">
++<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Aykut Mayali">
++<meta property="og:title" content="Claude Code Setup for Teams: Fixed-Price Install, Skills, Hooks and Audit | Aykut Mayali">
++<meta property="og:description" content="Claude Code set up on your repo with CLAUDE.md, permissions, skills, hooks and MCP, tested and documented. Fixed price, delivered in 2 to 5 days, plus team training.">
++<meta property="og:url" content="https://aykutmayali.com/claude-code-setup/">
++<meta property="og:image" content="https://aykutmayali.com/claude-code-setup/og.png">
++<meta name="twitter:card" content="summary_large_image">
++<link rel="preconnect" href="https://fonts.googleapis.com">
++<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
++<style>
++:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0b0d10,#eef1f5);--soft:light-dark(#4a5260,#a9b1bd);--line:light-dark(#e3e6ea,#262c35);--blue:#0a5cff;--amber:#ffb400;--red:#e6261f;--green:#00a05a;--card:light-dark(#f5f7fa,#161b22)}
++:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
++*{box-sizing:border-box;min-width:0}
++body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
++a{color:inherit}
++.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
++nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:600}
++nav a{text-decoration:none}
++.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--blue)}
++.btn.main{background:var(--blue);color:#fff}
++.btn.ghost{color:var(--blue)}
++.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
++.hero{background:var(--blue);color:#fff}
++.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:48px 64px}
++h1{font-weight:800;font-size:clamp(34px,5.2vw,52px);line-height:1.05;margin:0 0 18px}
++h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 16px}
++h3{font-weight:800;font-size:20px;margin:0 0 6px}
++.lead{font-size:19px;max-width:34em;opacity:.95}
++.hero .btn.main{background:var(--amber);border-color:var(--amber);color:#0b0d10}
++.hero .btn.ghost{color:#fff;border-color:#fff}
++.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
++.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
++.facts b{display:block;font-size:30px;font-weight:800;line-height:1}
++.facts span{font-size:14px;opacity:.9}
++.phone{background:#0b0d10;border-radius:36px;padding:12px;max-width:360px;margin-inline:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
++.screen{background:#efeae2;border-radius:26px;overflow:hidden;color:#111b21}
++.bar{background:#0f3d3e;color:#fff;padding:12px 16px;font-size:14px}
++.bar b{display:block;font-size:15px}
++.chat{padding:12px;display:flex;flex-direction:column;gap:6px;min-height:380px}
++.m{max-width:85%;padding:7px 10px;border-radius:8px;font-size:14px;line-height:1.35;box-shadow:0 1px .5px rgba(0,0,0,.12)}
++.u{align-self:flex-end;background:#d9fdd3}.a{align-self:flex-start;background:#fff}
++.t{display:block;font-size:11px;color:#667781;text-align:end}
++section{padding-block:64px}
++.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
++.card{background:var(--card);border-radius:18px;padding:22px}
++.card p{margin:0;color:var(--soft)}
++.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;color:#fff;font-weight:800}
++.metro{position:relative;margin-top:28px;padding-inline-start:44px}
++.metro::before{content:"";position:absolute;inset-block:10px;inset-inline-start:14px;width:8px;border-radius:8px;background:var(--blue)}
++.stop{position:relative;padding-bottom:30px}
++.stop::before{content:"";position:absolute;inset-inline-start:-40px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--blue)}
++.stop:last-child::before{border-color:var(--amber)}
++.stop p{margin:0;color:var(--soft);max-width:44em}
++.dur{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);margin-bottom:2px}
++.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:28px}
++.plan{border:2px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
++.plan.pick{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
++.tag{align-self:flex-start;background:var(--amber);color:#0b0d10;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:10px}
++.price{font-size:34px;font-weight:800;line-height:1.1;margin:8px 0 2px}
++.per{color:var(--soft);font-size:15px}
++.plan ul{padding-inline-start:20px;margin:16px 0 0;flex:1}
++.plan li{margin:6px 0}
++.note{font-size:14px;color:var(--soft);margin-top:16px}
++.pilot{background:var(--amber);color:#0b0d10}
++.pilot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
++.pilot p{margin:0;max-width:46em}
++.pilot .btn{background:#0b0d10;border-color:#0b0d10;color:#fff}
++details{border-bottom:1px solid var(--line);padding:16px 0}
++summary{cursor:pointer;font-weight:800;font-size:18px;min-height:28px}
++details p{color:var(--soft);margin:10px 0 0;max-width:52em}
++footer{background:light-dark(#0b0d10,#05070a);color:#d5dae1;padding-block:40px;font-size:15px}
++footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
++@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pilot .wrap{grid-template-columns:minmax(0,1fr)}}
++@media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-1px)}}
++.langs{display:flex;gap:6px}.lb{padding:4px 10px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.75}.lb.on{background:var(--blue);border-color:var(--blue);color:#fff;opacity:1}
++nav .navr{display:flex;gap:18px;align-items:center}
++.term{background:#0b0d10;color:#d5dae1;border-radius:20px;padding:18px 20px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:440px;margin-inline:auto}
++.term .h{color:#a9b1bd;margin-bottom:8px}.ok{color:#3ddc84}.bad{color:#ff6b62}.warn{color:#ffb400}
++.term p{margin:2px 0}
++</style>
++</head>
++<body class="lang-en">
++<header class="hero">
++  <div class="wrap" style="padding-block:0"><nav><a href="/">aykutmayali.com</a><div class="navr"><a href="#plans" data-en="Plans" data-tr="Paketler">Plans</a><div class="langs"><button id="btn-en" class="lb on" type="button">EN</button><button id="btn-tr" class="lb" type="button">TR</button></div></div></nav></div>
++  <div class="wrap">
++    <div>
++      <h1 data-en="Claude Code set up for your team, tested and documented" data-tr="Ekibiniz için Claude Code kurulumu: test edilmiş ve belgelenmiş">Claude Code set up for your team, tested and documented</h1>
++      <p class="lead" data-en="I install and configure Claude Code on your repos: CLAUDE.md, permissions, skills, hooks, subagents and MCP connections. Then I prove each part works and train your team. Fixed price, delivered in 2 to 5 days." data-tr="Claude Code&#x27;u repolarınıza kurar ve yapılandırırım: CLAUDE.md, izinler, skill&#x27;ler, hook&#x27;lar, alt ajanlar ve MCP bağlantıları. Ardından her parçanın çalıştığını kanıtlar, ekibinizi eğitirim. Sabit fiyat, 2-5 günde teslim.">I install and configure Claude Code on your repos: CLAUDE.md, permissions, skills, hooks, subagents and MCP connections. Then I prove each part works and train your team. Fixed price, delivered in 2 to 5 days.</p>
++      <div class="row">
++        <a class="btn main" data-track="ccs-plans" href="#plans" data-en="See plans" data-tr="Paketleri gör">See plans</a>
++        <a class="btn ghost" data-track="ccs-call" href="mailto:hello@aykutmayali.com?subject=Claude%20Code%20setup" data-en="Book a 30-min call" data-tr="30 dk görüşme iste">Book a 30-min call</a>
++      </div>
++      <div class="facts">
++        <div><b data-en="$249" data-tr="7.500 TL">$249</b><span data-en="starting price" data-tr="başlangıç fiyatı">starting price</span></div>
++        <div><b data-en="2-5 days" data-tr="2-5 gün">2-5 days</b><span data-en="to delivery" data-tr="teslim süresi">to delivery</span></div>
++        <div><b>16</b><span data-en="years of software experience" data-tr="yıl yazılım deneyimi">years of software experience</span></div>
++      </div>
++    </div>
++    <div class="term" aria-label="Sample setup report">
++      <p class="h">$ setup-report --repo example-api</p>
++      <p><span class="ok">✓</span> CLAUDE.md · 42 lines, build/test commands checked</p>
++      <p><span class="ok">✓</span> permissions · rm -rf, force-push denied</p>
++      <p><span class="ok">✓</span> hook PostToolUse · formatter ran on edit</p>
++      <p><span class="bad">✗</span> hook PreToolUse · matcher typo, never fired</p>
++      <p><span class="ok">✓</span> fixed → re-tested, blocks .env reads</p>
++      <p><span class="ok">✓</span> skill /release · triggered 3 of 3 runs</p>
++      <p><span class="warn">!</span> MCP postgres · write access, set to read-only</p>
++      <p class="h" style="margin-top:10px">7 checks · 1 fixed · 1 tightened</p>
++      <p style="color:#a9b1bd;font-size:12px;font-family:Figtree,system-ui,sans-serif;margin-top:8px" data-en="Sample report, fictional repo" data-tr="Örnek rapor, kurgusal repo">Sample report, fictional repo</p>
++    </div>
++  </div>
++</header>
++
++<section>
++  <div class="wrap">
++    <h2 data-en="What your team gets" data-tr="Ekibinizin aldıkları">What your team gets</h2>
++    <div class="split" style="margin-top:24px"><div class="card"><div class="ico" style="background:var(--blue)">?</div><h3 data-en="Instructions it actually follows" data-tr="Gerçekten uyduğu talimatlar">Instructions it actually follows</h3><p data-en="A CLAUDE.md built from your code, not a template, so Claude Code knows your stack, commands and rules from the first prompt." data-tr="Şablondan değil kodunuzdan yazılmış CLAUDE.md; Claude Code yığınınızı, komutlarınızı ve kurallarınızı ilk istemden bilir.">A CLAUDE.md built from your code, not a template, so Claude Code knows your stack, commands and rules from the first prompt.</p></div><div class="card"><div class="ico" style="background:var(--green)">✓</div><h3 data-en="Proof that it works" data-tr="Çalıştığının kanıtı">Proof that it works</h3><p data-en="Hooks can fail without a word and skills can stay unused. I test every piece and give you a report of what ran and what did not." data-tr="Hook&#x27;lar sessizce başarısız olabilir, skill&#x27;ler hiç tetiklenmeyebilir. Her parçayı test eder, neyin çalışıp neyin çalışmadığını raporlarım.">Hooks can fail without a word and skills can stay unused. I test every piece and give you a report of what ran and what did not.</p></div><div class="card"><div class="ico" style="background:var(--red)">!</div><h3 data-en="Guardrails" data-tr="Güvenlik bariyerleri">Guardrails</h3><p data-en="Permission rules and hooks that stop force-pushes, stray deletes and secrets in commits before they happen." data-tr="Force-push, yanlışlıkla silme ve commit&#x27;e giren gizli anahtarları olmadan önce durduran izin kuralları ve hook&#x27;lar.">Permission rules and hooks that stop force-pushes, stray deletes and secrets in commits before they happen.</p></div><div class="card"><div class="ico" style="background:var(--amber);color:#0b0d10">→</div><h3 data-en="One setup for the whole team" data-tr="Tüm ekip için tek kurulum">One setup for the whole team</h3><p data-en="Everything lives in the repo&#x27;s .claude folder, so anyone who clones it gets the same setup with no extra steps." data-tr="Her şey reponun .claude klasöründe durur; repoyu klonlayan herkes ek adım olmadan aynı kurulumu alır.">Everything lives in the repo&#x27;s .claude folder, so anyone who clones it gets the same setup with no extra steps.</p></div></div>
++  </div>
++</section>
++
++<section style="background:var(--card)">
++  <div class="wrap">
++    <h2 data-en="From call to a working setup in five days" data-tr="Görüşmeden çalışan kuruluma beş günde">From call to a working setup in five days</h2>
++    <div class="metro"><div class="stop"><span class="dur" data-en="Day 1" data-tr="1. gün">Day 1</span><h3 data-en="Intro call" data-tr="Tanışma görüşmesi">Intro call</h3><p data-en="30 minutes on your stack, repos, team size and what you want Claude Code to do. You get a fixed price and date." data-tr="Yığınınız, repolarınız, ekip büyüklüğünüz ve Claude Code&#x27;dan beklentiniz üzerine 30 dakika. Sabit fiyat ve tarih alırsınız.">30 minutes on your stack, repos, team size and what you want Claude Code to do. You get a fixed price and date.</p></div><div class="stop"><span class="dur" data-en="Days 2-3" data-tr="2-3. gün">Days 2-3</span><h3 data-en="Setup in your repo" data-tr="Reponuzda kurulum">Setup in your repo</h3><p data-en="I read the codebase, write the CLAUDE.md, permissions, skills and hooks, and connect the MCP servers you need." data-tr="Kod tabanını okur; CLAUDE.md, izinler, skill ve hook&#x27;ları yazar, gereken MCP sunucularını bağlarım.">I read the codebase, write the CLAUDE.md, permissions, skills and hooks, and connect the MCP servers you need.</p></div><div class="stop"><span class="dur" data-en="Day 4" data-tr="4. gün">Day 4</span><h3 data-en="Test and report" data-tr="Test ve rapor">Test and report</h3><p data-en="Every hook, skill and connection is run against real tasks. The report lists what passed and what was fixed." data-tr="Her hook, skill ve bağlantı gerçek görevlerle çalıştırılır. Rapor neyin geçtiğini ve neyin düzeltildiğini listeler.">Every hook, skill and connection is run against real tasks. The report lists what passed and what was fixed.</p></div><div class="stop"><span class="dur" data-en="Day 5" data-tr="5. gün">Day 5</span><h3 data-en="Handover and training" data-tr="Teslim ve eğitim">Handover and training</h3><p data-en="A live session with your team, an onboarding guide, and two weeks of questions by email included." data-tr="Ekibinizle canlı oturum, giriş rehberi ve iki hafta e-postayla soru desteği dahil.">A live session with your team, an onboarding guide, and two weeks of questions by email included.</p></div></div>
++  </div>
++</section>
++
++<section id="plans">
++  <div class="wrap">
++    <h2 data-en="Plans" data-tr="Paketler">Plans</h2>
++    <p style="color:var(--soft);max-width:44em;margin:0" data-en="Fixed prices. You get a written scope before any work starts. Claude subscription or API costs are paid by you directly to Anthropic." data-tr="Sabit fiyatlar. İş başlamadan önce yazılı kapsam alırsınız. Claude aboneliği veya API ücretini doğrudan Anthropic&#x27;e siz ödersiniz.">Fixed prices. You get a written scope before any work starts. Claude subscription or API costs are paid by you directly to Anthropic.</p>
++    <div class="plans">
++    <div class="plan">
++      
++      <h3 data-en="Starter" data-tr="Başlangıç">Starter</h3>
++      <div class="price"><span data-en="$249" data-tr="7.500 TL">$249</span></div>
++      <div class="per" data-en="One repo · delivered in 2 days" data-tr="Tek repo · 2 günde teslim">One repo · delivered in 2 days</div>
++      <ul><li data-en="Claude Code installed and signed in on your machine or CI" data-tr="Claude Code&#x27;un makinenizde veya CI&#x27;da kurulumu ve girişi">Claude Code installed and signed in on your machine or CI</li><li data-en="A CLAUDE.md written from your real codebase and conventions" data-tr="Gerçek kod tabanınıza ve kurallarınıza göre yazılmış CLAUDE.md">A CLAUDE.md written from your real codebase and conventions</li><li data-en="Safe permission rules: what it may run, edit and never touch" data-tr="Güvenli izin kuralları: neyi çalıştırabilir, düzenleyebilir, neye asla dokunmaz">Safe permission rules: what it may run, edit and never touch</li><li data-en="A one-hour live walkthrough" data-tr="Bir saatlik canlı kullanım anlatımı">A one-hour live walkthrough</li></ul>
++    </div>
++    <div class="plan pick">
++      <span class="tag" data-en="Most recommended" data-tr="En çok önerilen">Most recommended</span>
++      <h3 data-en="Team" data-tr="Ekip">Team</h3>
++      <div class="price"><span data-en="$749" data-tr="22.500 TL">$749</span></div>
++      <div class="per" data-en="Up to 3 repos · delivered in 5 days" data-tr="3 repoya kadar · 5 günde teslim">Up to 3 repos · delivered in 5 days</div>
++      <ul><li data-en="Everything in Starter" data-tr="Başlangıç paketindeki her şey">Everything in Starter</li><li data-en="Skills and slash commands for the jobs you repeat: reviews, releases, migrations" data-tr="Tekrarladığınız işler için skill ve komutlar: inceleme, sürüm, migration">Skills and slash commands for the jobs you repeat: reviews, releases, migrations</li><li data-en="Hooks that format, test and block risky commands" data-tr="Biçimlendiren, test eden ve riskli komutları engelleyen hook&#x27;lar">Hooks that format, test and block risky commands</li><li data-en="Subagents for review and research" data-tr="İnceleme ve araştırma için alt ajanlar">Subagents for review and research</li><li data-en="MCP connections to GitHub, your database or tracker" data-tr="GitHub, veritabanınız veya iş takip aracınızla MCP bağlantıları">MCP connections to GitHub, your database or tracker</li><li data-en="Shared setup committed to git, plus an onboarding guide" data-tr="Git&#x27;e işlenmiş ortak kurulum ve ekibe giriş rehberi">Shared setup committed to git, plus an onboarding guide</li><li data-en="A 90-minute team training session" data-tr="90 dakikalık ekip eğitimi">A 90-minute team training session</li></ul>
++    </div>
++    <div class="plan">
++      
++      <h3 data-en="Audit" data-tr="Denetim">Audit</h3>
++      <div class="price"><span data-en="$399" data-tr="12.000 TL">$399</span></div>
++      <div class="per" data-en="Existing setup · report in 2 days" data-tr="Mevcut kurulum · 2 günde rapor">Existing setup · report in 2 days</div>
++      <ul><li data-en="Each hook, skill and MCP server tested and its result written down" data-tr="Her hook, skill ve MCP sunucusunun test edilip sonucunun yazılması">Each hook, skill and MCP server tested and its result written down</li><li data-en="Permissions checked against what your team actually allows" data-tr="İzinlerin ekibinizin gerçekte izin verdikleriyle karşılaştırılması">Permissions checked against what your team actually allows</li><li data-en="Where tokens and money go, with ways to cut cost" data-tr="Token ve paranın nereye gittiği, maliyeti azaltma yolları">Where tokens and money go, with ways to cut cost</li><li data-en="A ranked fix list; fixes billed separately if you want them" data-tr="Öncelik sıralı düzeltme listesi; isterseniz düzeltmeler ayrıca fiyatlanır">A ranked fix list; fixes billed separately if you want them</li></ul>
++    </div>
++    </div>
++    <p class="note" data-en="Larger teams, more repos or custom MCP servers: quoted after the intro call." data-tr="Daha büyük ekipler, daha fazla repo veya özel MCP sunucusu: tanışma görüşmesinden sonra fiyatlanır.">Larger teams, more repos or custom MCP servers: quoted after the intro call.</p>
++  </div>
++</section>
++
++<section class="pilot">
++  <div class="wrap">
++    <div>
++      <h2 style="margin-bottom:8px" data-en="Launch price for the first 3 teams" data-tr="İlk 3 ekibe lansman fiyatı">Launch price for the first 3 teams</h2>
++      <p data-en="30% off any plan. In return, you give short feedback after handover and, if you are happy, let me describe the project without naming your company unless you agree." data-tr="Tüm paketlerde %30 indirim. Karşılığında teslimden sonra kısa geri bildirim verirsiniz ve memnun kalırsanız, onayınız olmadan şirket adınızı vermeden projeyi anlatmama izin verirsiniz.">30% off any plan. In return, you give short feedback after handover and, if you are happy, let me describe the project without naming your company unless you agree.</p>
++    </div>
++    <a class="btn" data-track="ccs-pilot" href="mailto:hello@aykutmayali.com?subject=Claude%20Code%20setup%20pilot" data-en="Ask for the launch price" data-tr="Lansman fiyatı için yazın">Ask for the launch price</a>
++  </div>
++</section>
++
++<section>
++  <div class="wrap" style="max-width:900px">
++    <h2 data-en="Frequently asked questions" data-tr="Sık sorulanlar">Frequently asked questions</h2>
++    <div><details><summary data-en="Do you need access to my code?" data-tr="Koduma erişmeniz gerekiyor mu?">Do you need access to my code?</summary><p data-en="Yes, read access to the repos in scope, or a screen-share session if your code cannot leave your machines. I sign an NDA if you need one and remove my access at the end." data-tr="Evet, kapsamdaki repolara okuma erişimi ya da kodunuz makinelerinizden çıkamıyorsa ekran paylaşımlı oturum. Gerekirse gizlilik sözleşmesi imzalarım ve iş bitince erişimimi kaldırırım.">Yes, read access to the repos in scope, or a screen-share session if your code cannot leave your machines. I sign an NDA if you need one and remove my access at the end.</p></details><details><summary data-en="Can&#x27;t Claude write its own CLAUDE.md?" data-tr="Claude kendi CLAUDE.md dosyasını yazamaz mı?">Can&#x27;t Claude write its own CLAUDE.md?</summary><p data-en="It can write a first draft in a minute. What it cannot do is check that your hooks fire, that the permissions match your team&#x27;s rules and that the setup keeps working after the next update. That testing is what you pay for." data-tr="Bir dakikada ilk taslağı yazabilir. Yapamadığı şey hook&#x27;larınızın gerçekten tetiklendiğini, izinlerin ekip kurallarınıza uyduğunu ve kurulumun bir sonraki güncellemeden sonra da çalıştığını kontrol etmektir. Ücretini ödediğiniz şey bu test.">It can write a first draft in a minute. What it cannot do is check that your hooks fire, that the permissions match your team&#x27;s rules and that the setup keeps working after the next update. That testing is what you pay for.</p></details><details><summary data-en="Which plan or model do we need?" data-tr="Hangi plan veya modele ihtiyacımız var?">Which plan or model do we need?</summary><p data-en="Claude Code needs a Claude subscription or API access, paid by you directly to Anthropic. On the intro call I tell you which option fits your team&#x27;s usage." data-tr="Claude Code için doğrudan Anthropic&#x27;e ödediğiniz bir Claude aboneliği veya API erişimi gerekir. Tanışma görüşmesinde ekibinizin kullanımına hangisinin uyduğunu söylerim.">Claude Code needs a Claude subscription or API access, paid by you directly to Anthropic. On the intro call I tell you which option fits your team&#x27;s usage.</p></details><details><summary data-en="What if something breaks after handover?" data-tr="Teslimden sonra bir şey bozulursa?">What if something breaks after handover?</summary><p data-en="Two weeks of email support are included. After that, small fixes are billed by the hour, or you can book an Audit when Claude Code changes a lot." data-tr="İki hafta e-posta desteği dahildir. Sonrasında küçük düzeltmeler saatlik ücretlendirilir; Claude Code çok değişirse Denetim paketi alabilirsiniz.">Two weeks of email support are included. After that, small fixes are billed by the hour, or you can book an Audit when Claude Code changes a lot.</p></details><details><summary data-en="Who is behind this?" data-tr="Bu hizmeti kim veriyor?">Who is behind this?</summary><p data-en="Aykut Mayali, a software engineer with 16 years of experience who uses Claude Code every day to build and ship his own products. Independent; not affiliated with Anthropic." data-tr="16 yıllık deneyime sahip, kendi ürünlerini her gün Claude Code ile geliştirip yayınlayan yazılım mühendisi Aykut Mayali. Bağımsızdır; Anthropic ile bağlantısı yoktur.">Aykut Mayali, a software engineer with 16 years of experience who uses Claude Code every day to build and ship his own products. Independent; not affiliated with Anthropic.</p></details></div>
++  </div>
++</section>
++
++<footer>
++  <div class="wrap">
++    <span><span data-en="Setup and training:" data-tr="Kurulum ve eğitim:">Setup and training:</span> <a href="/" style="color:inherit;text-decoration:underline">Aykut Mayali</a><span data-en=", software engineer · hello@aykutmayali.com" data-tr=", yazılım mühendisi · hello@aykutmayali.com">, software engineer · hello@aykutmayali.com</span></span>
++    <span data-en="Claude and Claude Code are trademarks of Anthropic. This is an independent service." data-tr="Claude ve Claude Code, Anthropic&#x27;in ticari markalarıdır. Bu bağımsız bir hizmettir.">Claude and Claude Code are trademarks of Anthropic. This is an independent service.</span>
++  </div>
++</footer>
++<script src="/assets/lang.js"></script>
++<script src="/assets/track.js" defer></script>
++<script src="/assets/ga.js" defer></script>
++</body>
++</html>
+diff --git a/claude-code-setup/og.png b/claude-code-setup/og.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..43db9cea3086821bb4cb27fa7adbde53839e15a6
+GIT binary patch
+literal 74808
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/index.html b/index.html
+index 864c00c..7e47e10 100644
+--- a/index.html
++++ b/index.html
+@@ -138,7 +138,11 @@
+   <div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Service</span><span class="muted small"><span data-en="Separate page" data-tr="Ayrı sayfa">Separate page</span></span></div>
+   <h3>Launch Audit</h3>
+   <p class="muted" data-en="Make your Lovable, Bolt, Cursor or Replit app safe for real users and real payments. Report in 48 hours." data-tr="Lovable, Bolt, Cursor veya Replit ile yaptığın uygulamayı gerçek kullanıcılar ve gerçek ödemeler için güvenli hale getir. 48 saatte rapor.">Make your Lovable, Bolt, Cursor or Replit app safe for real users and real payments. Report in 48 hours.</p>
+-  <span class="more"><span data-en="Open page →" data-tr="Sayfayı aç →">Open page →</span></span></a><a class="card pcard" href="whatsapp-asistani/" data-track="home-whatsapp-asistani">
++  <span class="more"><span data-en="Open page →" data-tr="Sayfayı aç →">Open page →</span></span></a><a class="card pcard" href="claude-code-setup/" data-track="home-claude-code-setup">
++  <div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Service</span><span class="muted small"><span data-en="From $249" data-tr="249 $'dan başlayan">From $249</span></span></div>
++  <h3 data-en="Claude Code Team Setup" data-tr="Claude Code ekip kurulumu">Claude Code Team Setup</h3>
++  <p class="muted" data-en="Claude Code on your repos with CLAUDE.md, permissions, skills, hooks and MCP, tested and documented. Delivered in 2 to 5 days." data-tr="Repolarınızda CLAUDE.md, izinler, skill, hook ve MCP ile Claude Code; test edilmiş ve belgelenmiş. 2-5 günde teslim.">Claude Code on your repos with CLAUDE.md, permissions, skills, hooks and MCP, tested and documented. Delivered in 2 to 5 days.</p>
++  <span class="more"><span data-en="Details →" data-tr="Detaylar →">Details →</span></span></a><a class="card pcard" href="whatsapp-asistani/" data-track="home-whatsapp-asistani">
+   <div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Service</span><span class="muted small"><span data-en="Businesses in Turkey" data-tr="Türkiye'deki işletmeler">Businesses in Turkey</span></span></div>
+   <h3 data-en="AI WhatsApp Assistant" data-tr="WhatsApp yapay zekâ asistanı">AI WhatsApp Assistant</h3>
+   <p class="muted" data-en="An assistant on your clinic, salon or shop WhatsApp line that answers price and hours questions and books appointments. Set up in about a week." data-tr="Kliniğinizin, salonunuzun ya da dükkânınızın WhatsApp hattında fiyat ve saat sorularını yanıtlayan, randevu alan asistan. Kurulum yaklaşık bir hafta.">An assistant on your clinic, salon or shop WhatsApp line that answers price and hours questions and books appointments. Set up in about a week.</p>
+diff --git a/llms.txt b/llms.txt
+index b3083b6..23b8d4b 100644
+--- a/llms.txt
++++ b/llms.txt
+@@ -30,6 +30,7 @@
+ ## Engineering services
+ 
+ - [Launch Audit](https://aykutmayali.com/launch-audit/): Launch audits and fixes for apps built with AI tools such as Lovable, Bolt, Cursor and Replit.
++- [Claude Code Team Setup](https://aykutmayali.com/claude-code-setup/): Fixed-price Claude Code setup for software teams: CLAUDE.md, permissions, skills, hooks, subagents and MCP connections on your repos, each part tested, documented and handed over with team training. Starter USD 249, Team USD 749, Audit USD 399. Independent service, not affiliated with Anthropic.
+ 
+ ## Other products
+ 
+diff --git a/products/index.html b/products/index.html
+index 4babec7..c0d63b2 100644
+--- a/products/index.html
++++ b/products/index.html
+@@ -154,6 +154,12 @@
+       <p class="muted" data-en="Make your Lovable, Bolt, Cursor or Replit app safe for real users and real payments. Report in 48 hours." data-tr="Lovable, Bolt, Cursor veya Replit uygulamanı gerçek kullanıcılar ve gerçek ödemeler için güvenli hâle getir. Rapor 48 saatte.">Make your Lovable, Bolt, Cursor or Replit app safe for real users and real payments. Report in 48 hours.</p>
+       <span class="more" data-en="Open page →" data-tr="Sayfayı aç →">Open page →</span>
+     </a>
++    <a class="card pcard" href="../claude-code-setup/" data-track="products-claude-code-setup">
++      <div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Service</span><span class="muted small" data-en="From $249" data-tr="249 $'dan başlayan">From $249</span></div>
++      <h3 data-en="Claude Code Team Setup" data-tr="Claude Code ekip kurulumu">Claude Code Team Setup</h3>
++      <p class="muted" data-en="Claude Code on your repos with CLAUDE.md, permissions, skills, hooks and MCP, tested and documented. Delivered in 2 to 5 days." data-tr="Repolarınızda CLAUDE.md, izinler, skill, hook ve MCP ile Claude Code; test edilmiş ve belgelenmiş. 2-5 günde teslim.">Claude Code on your repos with CLAUDE.md, permissions, skills, hooks and MCP, tested and documented. Delivered in 2 to 5 days.</p>
++      <span class="more" data-en="Details →" data-tr="Detaylar →">Details →</span>
++    </a>
+     <a class="card pcard" href="../whatsapp-asistani/" data-track="products-whatsapp-asistani">
+       <div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Service</span><span class="muted small" data-en="Businesses in Turkey" data-tr="Türkiye'deki işletmeler">Businesses in Turkey</span></div>
+       <h3 data-en="AI WhatsApp Assistant" data-tr="WhatsApp yapay zekâ asistanı">AI WhatsApp Assistant</h3>
+diff --git a/sitemap.xml b/sitemap.xml
+index 01ccc9b..793466f 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -132,6 +132,16 @@
+     <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/whatsapp-asistani/"/>
+     <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/whatsapp-asistani/"/>
+   </url>
++  <url><loc>https://aykutmayali.com/claude-code-setup/</loc><lastmod>2026-12-19</lastmod>
++    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/claude-code-setup/"/>
++    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/claude-code-setup/"/>
++    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/claude-code-setup/"/>
++  </url>
++  <url><loc>https://aykutmayali.com/tr/claude-code-setup/</loc><lastmod>2026-12-19</lastmod>
++    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/claude-code-setup/"/>
++    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/claude-code-setup/"/>
++    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/claude-code-setup/"/>
++  </url>
+   <url><loc>https://aykutmayali.com/leftoff/privacy/</loc><lastmod>2026-12-12</lastmod></url>
+   <url><loc>https://aykutmayali.com/leftoff/alternatives/</loc><lastmod>2026-12-16</lastmod></url>
+   <url><loc>https://aykutmayali.com/guides/</loc><lastmod>2026-12-16</lastmod></url>
+@@ -142,5 +152,5 @@
+   <url><loc>https://aykutmayali.com/readiness/method.html</loc><lastmod>2026-12-14</lastmod></url>
+   <url><loc>https://aykutmayali.com/readiness/about.html</loc><lastmod>2026-12-12</lastmod></url>
+   <url><loc>https://aykutmayali.com/readiness/terms.html</loc><lastmod>2026-12-12</lastmod></url>
+-  <url><loc>https://aykutmayali.com/launch-audit/</loc><lastmod>2026-12-18</lastmod></url>
++  <url><loc>https://aykutmayali.com/launch-audit/</loc><lastmod>2026-12-19</lastmod></url>
+ </urlset>
+diff --git a/tools/build_i18n.py b/tools/build_i18n.py
+index dacdd8f..ad990bb 100644
+--- a/tools/build_i18n.py
++++ b/tools/build_i18n.py
+@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
+ BASE = "https://aykutmayali.com/"
+ # English pages with a Turkish twin (path relative to site root; "" = home)
+ PAGES = ["", "ai-shopping-kit/", "ls-exit/", "retrace-exit/", "is-audit-workspace/",
+-         "trade-tax-agent-env/", "etsy-beauty-trackers/", "cnc-quote-workbook/", "cnc-hourly-rate-calculator/", "leftoff/", "leftoff/handoff/", "products/", "whatsapp-asistani/"]
++         "trade-tax-agent-env/", "etsy-beauty-trackers/", "cnc-quote-workbook/", "cnc-hourly-rate-calculator/", "leftoff/", "leftoff/handoff/", "products/", "whatsapp-asistani/", "claude-code-setup/"]
+ # English-only pages that still belong in the sitemap
+ EXTRA = ["leftoff/privacy/", "leftoff/alternatives/", "guides/", "guides/chatgpt-maximum-length-conversation/", "guides/how-to-quote-cnc-machining/", "guides/machine-shop-hourly-rate/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
+ # External pages served on this domain from other repos (no local source file)
+diff --git a/tools/i18n_meta.json b/tools/i18n_meta.json
+index 79ac599..692cc9f 100644
+--- a/tools/i18n_meta.json
++++ b/tools/i18n_meta.json
+@@ -50,5 +50,9 @@
+   "whatsapp-asistani/": {
+     "title": "WhatsApp yapay zekâ asistanı kurulumu | Aykut Mayali",
+     "description": "Kliniğinizin, salonunuzun ya da dükkânınızın WhatsApp hattı fiyat, saat ve randevu sorularını gece gündüz yanıtlasın. Kurulum bir haftada, sizin hesabınızda."
++  },
++  "claude-code-setup/": {
++    "title": "Ekipler için Claude Code kurulumu: sabit fiyat, test ve eğitim | Aykut Mayali",
++    "description": "Claude Code'u repolarınıza CLAUDE.md, izinler, skill, hook ve MCP ile kurarım; test eder, belgeler ve ekibinizi eğitirim. Sabit fiyat, 2-5 günde teslim."
+   }
+ }
+\ No newline at end of file
+diff --git a/tr/claude-code-setup/index.html b/tr/claude-code-setup/index.html
+new file mode 100644
+index 0000000..dc5bfe7
+--- /dev/null
++++ b/tr/claude-code-setup/index.html
+@@ -0,0 +1,191 @@
++<!doctype html>
++<!-- Generated by tools/build_i18n.py from /claude-code-setup/ - do not edit by hand. -->
++<html lang="tr">
++<head>
++<meta charset="utf-8"/>
++<meta content="width=device-width, initial-scale=1" name="viewport"/>
++<title>Ekipler için Claude Code kurulumu: sabit fiyat, test ve eğitim | Aykut Mayali</title>
++<meta content="Claude Code'u repolarınıza CLAUDE.md, izinler, skill, hook ve MCP ile kurarım; test eder, belgeler ve ekibinizi eğitirim. Sabit fiyat, 2-5 günde teslim." name="description"/>
++<link href="https://aykutmayali.com/tr/claude-code-setup/" rel="canonical"/>
++<link href="https://aykutmayali.com/claude-code-setup/" hreflang="en" rel="alternate"/>
++<link href="https://aykutmayali.com/tr/claude-code-setup/" hreflang="tr" rel="alternate"/>
++<link href="https://aykutmayali.com/claude-code-setup/" hreflang="x-default" rel="alternate"/>
++<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
++<meta content="website" property="og:type"/><meta content="tr_TR" property="og:locale"/>
++<meta content="Aykut Mayali" property="og:site_name"/>
++<meta content="Ekipler için Claude Code kurulumu: sabit fiyat, test ve eğitim | Aykut Mayali" property="og:title"/>
++<meta content="Claude Code'u repolarınıza CLAUDE.md, izinler, skill, hook ve MCP ile kurarım; test eder, belgeler ve ekibinizi eğitirim. Sabit fiyat, 2-5 günde teslim." property="og:description"/>
++<meta content="https://aykutmayali.com/tr/claude-code-setup/" property="og:url"/>
++<meta content="https://aykutmayali.com/claude-code-setup/og.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++<link href="https://fonts.googleapis.com" rel="preconnect"/>
++<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
++<style>
++:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0b0d10,#eef1f5);--soft:light-dark(#4a5260,#a9b1bd);--line:light-dark(#e3e6ea,#262c35);--blue:#0a5cff;--amber:#ffb400;--red:#e6261f;--green:#00a05a;--card:light-dark(#f5f7fa,#161b22)}
++:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
++*{box-sizing:border-box;min-width:0}
++body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
++a{color:inherit}
++.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
++nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:600}
++nav a{text-decoration:none}
++.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--blue)}
++.btn.main{background:var(--blue);color:#fff}
++.btn.ghost{color:var(--blue)}
++.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
++.hero{background:var(--blue);color:#fff}
++.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:48px 64px}
++h1{font-weight:800;font-size:clamp(34px,5.2vw,52px);line-height:1.05;margin:0 0 18px}
++h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 16px}
++h3{font-weight:800;font-size:20px;margin:0 0 6px}
++.lead{font-size:19px;max-width:34em;opacity:.95}
++.hero .btn.main{background:var(--amber);border-color:var(--amber);color:#0b0d10}
++.hero .btn.ghost{color:#fff;border-color:#fff}
++.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
++.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
++.facts b{display:block;font-size:30px;font-weight:800;line-height:1}
++.facts span{font-size:14px;opacity:.9}
++.phone{background:#0b0d10;border-radius:36px;padding:12px;max-width:360px;margin-inline:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
++.screen{background:#efeae2;border-radius:26px;overflow:hidden;color:#111b21}
++.bar{background:#0f3d3e;color:#fff;padding:12px 16px;font-size:14px}
++.bar b{display:block;font-size:15px}
++.chat{padding:12px;display:flex;flex-direction:column;gap:6px;min-height:380px}
++.m{max-width:85%;padding:7px 10px;border-radius:8px;font-size:14px;line-height:1.35;box-shadow:0 1px .5px rgba(0,0,0,.12)}
++.u{align-self:flex-end;background:#d9fdd3}.a{align-self:flex-start;background:#fff}
++.t{display:block;font-size:11px;color:#667781;text-align:end}
++section{padding-block:64px}
++.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
++.card{background:var(--card);border-radius:18px;padding:22px}
++.card p{margin:0;color:var(--soft)}
++.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;color:#fff;font-weight:800}
++.metro{position:relative;margin-top:28px;padding-inline-start:44px}
++.metro::before{content:"";position:absolute;inset-block:10px;inset-inline-start:14px;width:8px;border-radius:8px;background:var(--blue)}
++.stop{position:relative;padding-bottom:30px}
++.stop::before{content:"";position:absolute;inset-inline-start:-40px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--blue)}
++.stop:last-child::before{border-color:var(--amber)}
++.stop p{margin:0;color:var(--soft);max-width:44em}
++.dur{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);margin-bottom:2px}
++.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:28px}
++.plan{border:2px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
++.plan.pick{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
++.tag{align-self:flex-start;background:var(--amber);color:#0b0d10;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:10px}
++.price{font-size:34px;font-weight:800;line-height:1.1;margin:8px 0 2px}
++.per{color:var(--soft);font-size:15px}
++.plan ul{padding-inline-start:20px;margin:16px 0 0;flex:1}
++.plan li{margin:6px 0}
++.note{font-size:14px;color:var(--soft);margin-top:16px}
++.pilot{background:var(--amber);color:#0b0d10}
++.pilot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
++.pilot p{margin:0;max-width:46em}
++.pilot .btn{background:#0b0d10;border-color:#0b0d10;color:#fff}
++details{border-bottom:1px solid var(--line);padding:16px 0}
++summary{cursor:pointer;font-weight:800;font-size:18px;min-height:28px}
++details p{color:var(--soft);margin:10px 0 0;max-width:52em}
++footer{background:light-dark(#0b0d10,#05070a);color:#d5dae1;padding-block:40px;font-size:15px}
++footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
++@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pilot .wrap{grid-template-columns:minmax(0,1fr)}}
++@media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-1px)}}
++.langs{display:flex;gap:6px}.lb{padding:4px 10px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.75}.lb.on{background:var(--blue);border-color:var(--blue);color:#fff;opacity:1}
++nav .navr{display:flex;gap:18px;align-items:center}
++.term{background:#0b0d10;color:#d5dae1;border-radius:20px;padding:18px 20px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:440px;margin-inline:auto}
++.term .h{color:#a9b1bd;margin-bottom:8px}.ok{color:#3ddc84}.bad{color:#ff6b62}.warn{color:#ffb400}
++.term p{margin:2px 0}
++</style>
++</head>
++<body class="lang-tr">
++<header class="hero">
++<div class="wrap" style="padding-block:0"><nav><a href="/tr/">aykutmayali.com</a><div class="navr"><a data-en="Plans" data-tr="Paketler" href="#plans">Paketler</a><div class="langs"><button class="lb on" id="btn-en" type="button">EN</button><button class="lb" id="btn-tr" type="button">TR</button></div></div></nav></div>
++<div class="wrap">
++<div>
++<h1 data-en="Claude Code set up for your team, tested and documented" data-tr="Ekibiniz için Claude Code kurulumu: test edilmiş ve belgelenmiş">Ekibiniz için Claude Code kurulumu: test edilmiş ve belgelenmiş</h1>
++<p class="lead" data-en="I install and configure Claude Code on your repos: CLAUDE.md, permissions, skills, hooks, subagents and MCP connections. Then I prove each part works and train your team. Fixed price, delivered in 2 to 5 days." data-tr="Claude Code'u repolarınıza kurar ve yapılandırırım: CLAUDE.md, izinler, skill'ler, hook'lar, alt ajanlar ve MCP bağlantıları. Ardından her parçanın çalıştığını kanıtlar, ekibinizi eğitirim. Sabit fiyat, 2-5 günde teslim.">Claude Code'u repolarınıza kurar ve yapılandırırım: CLAUDE.md, izinler, skill'ler, hook'lar, alt ajanlar ve MCP bağlantıları. Ardından her parçanın çalıştığını kanıtlar, ekibinizi eğitirim. Sabit fiyat, 2-5 günde teslim.</p>
++<div class="row">
++<a class="btn main" data-en="See plans" data-tr="Paketleri gör" data-track="ccs-plans" href="#plans">Paketleri gör</a>
++<a class="btn ghost" data-en="Book a 30-min call" data-tr="30 dk görüşme iste" data-track="ccs-call" href="mailto:hello@aykutmayali.com?subject=Claude%20Code%20setup">30 dk görüşme iste</a>
++</div>
++<div class="facts">
++<div><b data-en="$249" data-tr="7.500 TL">7.500 TL</b><span data-en="starting price" data-tr="başlangıç fiyatı">başlangıç fiyatı</span></div>
++<div><b data-en="2-5 days" data-tr="2-5 gün">2-5 gün</b><span data-en="to delivery" data-tr="teslim süresi">teslim süresi</span></div>
++<div><b>16</b><span data-en="years of software experience" data-tr="yıl yazılım deneyimi">yıl yazılım deneyimi</span></div>
++</div>
++</div>
++<div aria-label="Sample setup report" class="term">
++<p class="h">$ setup-report --repo example-api</p>
++<p><span class="ok">✓</span> CLAUDE.md · 42 lines, build/test commands checked</p>
++<p><span class="ok">✓</span> permissions · rm -rf, force-push denied</p>
++<p><span class="ok">✓</span> hook PostToolUse · formatter ran on edit</p>
++<p><span class="bad">✗</span> hook PreToolUse · matcher typo, never fired</p>
++<p><span class="ok">✓</span> fixed → re-tested, blocks .env reads</p>
++<p><span class="ok">✓</span> skill /release · triggered 3 of 3 runs</p>
++<p><span class="warn">!</span> MCP postgres · write access, set to read-only</p>
++<p class="h" style="margin-top:10px">7 checks · 1 fixed · 1 tightened</p>
++<p data-en="Sample report, fictional repo" data-tr="Örnek rapor, kurgusal repo" style="color:#a9b1bd;font-size:12px;font-family:Figtree,system-ui,sans-serif;margin-top:8px">Örnek rapor, kurgusal repo</p>
++</div>
++</div>
++</header>
++<section>
++<div class="wrap">
++<h2 data-en="What your team gets" data-tr="Ekibinizin aldıkları">Ekibinizin aldıkları</h2>
++<div class="split" style="margin-top:24px"><div class="card"><div class="ico" style="background:var(--blue)">?</div><h3 data-en="Instructions it actually follows" data-tr="Gerçekten uyduğu talimatlar">Gerçekten uyduğu talimatlar</h3><p data-en="A CLAUDE.md built from your code, not a template, so Claude Code knows your stack, commands and rules from the first prompt." data-tr="Şablondan değil kodunuzdan yazılmış CLAUDE.md; Claude Code yığınınızı, komutlarınızı ve kurallarınızı ilk istemden bilir.">Şablondan değil kodunuzdan yazılmış CLAUDE.md; Claude Code yığınınızı, komutlarınızı ve kurallarınızı ilk istemden bilir.</p></div><div class="card"><div class="ico" style="background:var(--green)">✓</div><h3 data-en="Proof that it works" data-tr="Çalıştığının kanıtı">Çalıştığının kanıtı</h3><p data-en="Hooks can fail without a word and skills can stay unused. I test every piece and give you a report of what ran and what did not." data-tr="Hook'lar sessizce başarısız olabilir, skill'ler hiç tetiklenmeyebilir. Her parçayı test eder, neyin çalışıp neyin çalışmadığını raporlarım.">Hook'lar sessizce başarısız olabilir, skill'ler hiç tetiklenmeyebilir. Her parçayı test eder, neyin çalışıp neyin çalışmadığını raporlarım.</p></div><div class="card"><div class="ico" style="background:var(--red)">!</div><h3 data-en="Guardrails" data-tr="Güvenlik bariyerleri">Güvenlik bariyerleri</h3><p data-en="Permission rules and hooks that stop force-pushes, stray deletes and secrets in commits before they happen." data-tr="Force-push, yanlışlıkla silme ve commit'e giren gizli anahtarları olmadan önce durduran izin kuralları ve hook'lar.">Force-push, yanlışlıkla silme ve commit'e giren gizli anahtarları olmadan önce durduran izin kuralları ve hook'lar.</p></div><div class="card"><div class="ico" style="background:var(--amber);color:#0b0d10">→</div><h3 data-en="One setup for the whole team" data-tr="Tüm ekip için tek kurulum">Tüm ekip için tek kurulum</h3><p data-en="Everything lives in the repo's .claude folder, so anyone who clones it gets the same setup with no extra steps." data-tr="Her şey reponun .claude klasöründe durur; repoyu klonlayan herkes ek adım olmadan aynı kurulumu alır.">Her şey reponun .claude klasöründe durur; repoyu klonlayan herkes ek adım olmadan aynı kurulumu alır.</p></div></div>
++</div>
++</section>
++<section style="background:var(--card)">
++<div class="wrap">
++<h2 data-en="From call to a working setup in five days" data-tr="Görüşmeden çalışan kuruluma beş günde">Görüşmeden çalışan kuruluma beş günde</h2>
++<div class="metro"><div class="stop"><span class="dur" data-en="Day 1" data-tr="1. gün">1. gün</span><h3 data-en="Intro call" data-tr="Tanışma görüşmesi">Tanışma görüşmesi</h3><p data-en="30 minutes on your stack, repos, team size and what you want Claude Code to do. You get a fixed price and date." data-tr="Yığınınız, repolarınız, ekip büyüklüğünüz ve Claude Code'dan beklentiniz üzerine 30 dakika. Sabit fiyat ve tarih alırsınız.">Yığınınız, repolarınız, ekip büyüklüğünüz ve Claude Code'dan beklentiniz üzerine 30 dakika. Sabit fiyat ve tarih alırsınız.</p></div><div class="stop"><span class="dur" data-en="Days 2-3" data-tr="2-3. gün">2-3. gün</span><h3 data-en="Setup in your repo" data-tr="Reponuzda kurulum">Reponuzda kurulum</h3><p data-en="I read the codebase, write the CLAUDE.md, permissions, skills and hooks, and connect the MCP servers you need." data-tr="Kod tabanını okur; CLAUDE.md, izinler, skill ve hook'ları yazar, gereken MCP sunucularını bağlarım.">Kod tabanını okur; CLAUDE.md, izinler, skill ve hook'ları yazar, gereken MCP sunucularını bağlarım.</p></div><div class="stop"><span class="dur" data-en="Day 4" data-tr="4. gün">4. gün</span><h3 data-en="Test and report" data-tr="Test ve rapor">Test ve rapor</h3><p data-en="Every hook, skill and connection is run against real tasks. The report lists what passed and what was fixed." data-tr="Her hook, skill ve bağlantı gerçek görevlerle çalıştırılır. Rapor neyin geçtiğini ve neyin düzeltildiğini listeler.">Her hook, skill ve bağlantı gerçek görevlerle çalıştırılır. Rapor neyin geçtiğini ve neyin düzeltildiğini listeler.</p></div><div class="stop"><span class="dur" data-en="Day 5" data-tr="5. gün">5. gün</span><h3 data-en="Handover and training" data-tr="Teslim ve eğitim">Teslim ve eğitim</h3><p data-en="A live session with your team, an onboarding guide, and two weeks of questions by email included." data-tr="Ekibinizle canlı oturum, giriş rehberi ve iki hafta e-postayla soru desteği dahil.">Ekibinizle canlı oturum, giriş rehberi ve iki hafta e-postayla soru desteği dahil.</p></div></div>
++</div>
++</section>
++<section id="plans">
++<div class="wrap">
++<h2 data-en="Plans" data-tr="Paketler">Paketler</h2>
++<p data-en="Fixed prices. You get a written scope before any work starts. Claude subscription or API costs are paid by you directly to Anthropic." data-tr="Sabit fiyatlar. İş başlamadan önce yazılı kapsam alırsınız. Claude aboneliği veya API ücretini doğrudan Anthropic'e siz ödersiniz." style="color:var(--soft);max-width:44em;margin:0">Sabit fiyatlar. İş başlamadan önce yazılı kapsam alırsınız. Claude aboneliği veya API ücretini doğrudan Anthropic'e siz ödersiniz.</p>
++<div class="plans">
++<div class="plan">
++<h3 data-en="Starter" data-tr="Başlangıç">Başlangıç</h3>
++<div class="price"><span data-en="$249" data-tr="7.500 TL">7.500 TL</span></div>
++<div class="per" data-en="One repo · delivered in 2 days" data-tr="Tek repo · 2 günde teslim">Tek repo · 2 günde teslim</div>
++<ul><li data-en="Claude Code installed and signed in on your machine or CI" data-tr="Claude Code'un makinenizde veya CI'da kurulumu ve girişi">Claude Code'un makinenizde veya CI'da kurulumu ve girişi</li><li data-en="A CLAUDE.md written from your real codebase and conventions" data-tr="Gerçek kod tabanınıza ve kurallarınıza göre yazılmış CLAUDE.md">Gerçek kod tabanınıza ve kurallarınıza göre yazılmış CLAUDE.md</li><li data-en="Safe permission rules: what it may run, edit and never touch" data-tr="Güvenli izin kuralları: neyi çalıştırabilir, düzenleyebilir, neye asla dokunmaz">Güvenli izin kuralları: neyi çalıştırabilir, düzenleyebilir, neye asla dokunmaz</li><li data-en="A one-hour live walkthrough" data-tr="Bir saatlik canlı kullanım anlatımı">Bir saatlik canlı kullanım anlatımı</li></ul>
++</div>
++<div class="plan pick">
++<span class="tag" data-en="Most recommended" data-tr="En çok önerilen">En çok önerilen</span>
++<h3 data-en="Team" data-tr="Ekip">Ekip</h3>
++<div class="price"><span data-en="$749" data-tr="22.500 TL">22.500 TL</span></div>
++<div class="per" data-en="Up to 3 repos · delivered in 5 days" data-tr="3 repoya kadar · 5 günde teslim">3 repoya kadar · 5 günde teslim</div>
++<ul><li data-en="Everything in Starter" data-tr="Başlangıç paketindeki her şey">Başlangıç paketindeki her şey</li><li data-en="Skills and slash commands for the jobs you repeat: reviews, releases, migrations" data-tr="Tekrarladığınız işler için skill ve komutlar: inceleme, sürüm, migration">Tekrarladığınız işler için skill ve komutlar: inceleme, sürüm, migration</li><li data-en="Hooks that format, test and block risky commands" data-tr="Biçimlendiren, test eden ve riskli komutları engelleyen hook'lar">Biçimlendiren, test eden ve riskli komutları engelleyen hook'lar</li><li data-en="Subagents for review and research" data-tr="İnceleme ve araştırma için alt ajanlar">İnceleme ve araştırma için alt ajanlar</li><li data-en="MCP connections to GitHub, your database or tracker" data-tr="GitHub, veritabanınız veya iş takip aracınızla MCP bağlantıları">GitHub, veritabanınız veya iş takip aracınızla MCP bağlantıları</li><li data-en="Shared setup committed to git, plus an onboarding guide" data-tr="Git'e işlenmiş ortak kurulum ve ekibe giriş rehberi">Git'e işlenmiş ortak kurulum ve ekibe giriş rehberi</li><li data-en="A 90-minute team training session" data-tr="90 dakikalık ekip eğitimi">90 dakikalık ekip eğitimi</li></ul>
++</div>
++<div class="plan">
++<h3 data-en="Audit" data-tr="Denetim">Denetim</h3>
++<div class="price"><span data-en="$399" data-tr="12.000 TL">12.000 TL</span></div>
++<div class="per" data-en="Existing setup · report in 2 days" data-tr="Mevcut kurulum · 2 günde rapor">Mevcut kurulum · 2 günde rapor</div>
++<ul><li data-en="Each hook, skill and MCP server tested and its result written down" data-tr="Her hook, skill ve MCP sunucusunun test edilip sonucunun yazılması">Her hook, skill ve MCP sunucusunun test edilip sonucunun yazılması</li><li data-en="Permissions checked against what your team actually allows" data-tr="İzinlerin ekibinizin gerçekte izin verdikleriyle karşılaştırılması">İzinlerin ekibinizin gerçekte izin verdikleriyle karşılaştırılması</li><li data-en="Where tokens and money go, with ways to cut cost" data-tr="Token ve paranın nereye gittiği, maliyeti azaltma yolları">Token ve paranın nereye gittiği, maliyeti azaltma yolları</li><li data-en="A ranked fix list; fixes billed separately if you want them" data-tr="Öncelik sıralı düzeltme listesi; isterseniz düzeltmeler ayrıca fiyatlanır">Öncelik sıralı düzeltme listesi; isterseniz düzeltmeler ayrıca fiyatlanır</li></ul>
++</div>
++</div>
++<p class="note" data-en="Larger teams, more repos or custom MCP servers: quoted after the intro call." data-tr="Daha büyük ekipler, daha fazla repo veya özel MCP sunucusu: tanışma görüşmesinden sonra fiyatlanır.">Daha büyük ekipler, daha fazla repo veya özel MCP sunucusu: tanışma görüşmesinden sonra fiyatlanır.</p>
++</div>
++</section>
++<section class="pilot">
++<div class="wrap">
++<div>
++<h2 data-en="Launch price for the first 3 teams" data-tr="İlk 3 ekibe lansman fiyatı" style="margin-bottom:8px">İlk 3 ekibe lansman fiyatı</h2>
++<p data-en="30% off any plan. In return, you give short feedback after handover and, if you are happy, let me describe the project without naming your company unless you agree." data-tr="Tüm paketlerde %30 indirim. Karşılığında teslimden sonra kısa geri bildirim verirsiniz ve memnun kalırsanız, onayınız olmadan şirket adınızı vermeden projeyi anlatmama izin verirsiniz.">Tüm paketlerde %30 indirim. Karşılığında teslimden sonra kısa geri bildirim verirsiniz ve memnun kalırsanız, onayınız olmadan şirket adınızı vermeden projeyi anlatmama izin verirsiniz.</p>
++</div>
++<a class="btn" data-en="Ask for the launch price" data-tr="Lansman fiyatı için yazın" data-track="ccs-pilot" href="mailto:hello@aykutmayali.com?subject=Claude%20Code%20setup%20pilot">Lansman fiyatı için yazın</a>
++</div>
++</section>
++<section>
++<div class="wrap" style="max-width:900px">
++<h2 data-en="Frequently asked questions" data-tr="Sık sorulanlar">Sık sorulanlar</h2>
++<div><details><summary data-en="Do you need access to my code?" data-tr="Koduma erişmeniz gerekiyor mu?">Koduma erişmeniz gerekiyor mu?</summary><p data-en="Yes, read access to the repos in scope, or a screen-share session if your code cannot leave your machines. I sign an NDA if you need one and remove my access at the end." data-tr="Evet, kapsamdaki repolara okuma erişimi ya da kodunuz makinelerinizden çıkamıyorsa ekran paylaşımlı oturum. Gerekirse gizlilik sözleşmesi imzalarım ve iş bitince erişimimi kaldırırım.">Evet, kapsamdaki repolara okuma erişimi ya da kodunuz makinelerinizden çıkamıyorsa ekran paylaşımlı oturum. Gerekirse gizlilik sözleşmesi imzalarım ve iş bitince erişimimi kaldırırım.</p></details><details><summary data-en="Can't Claude write its own CLAUDE.md?" data-tr="Claude kendi CLAUDE.md dosyasını yazamaz mı?">Claude kendi CLAUDE.md dosyasını yazamaz mı?</summary><p data-en="It can write a first draft in a minute. What it cannot do is check that your hooks fire, that the permissions match your team's rules and that the setup keeps working after the next update. That testing is what you pay for." data-tr="Bir dakikada ilk taslağı yazabilir. Yapamadığı şey hook'larınızın gerçekten tetiklendiğini, izinlerin ekip kurallarınıza uyduğunu ve kurulumun bir sonraki güncellemeden sonra da çalıştığını kontrol etmektir. Ücretini ödediğiniz şey bu test.">Bir dakikada ilk taslağı yazabilir. Yapamadığı şey hook'larınızın gerçekten tetiklendiğini, izinlerin ekip kurallarınıza uyduğunu ve kurulumun bir sonraki güncellemeden sonra da çalıştığını kontrol etmektir. Ücretini ödediğiniz şey bu test.</p></details><details><summary data-en="Which plan or model do we need?" data-tr="Hangi plan veya modele ihtiyacımız var?">Hangi plan veya modele ihtiyacımız var?</summary><p data-en="Claude Code needs a Claude subscription or API access, paid by you directly to Anthropic. On the intro call I tell you which option fits your team's usage." data-tr="Claude Code için doğrudan Anthropic'e ödediğiniz bir Claude aboneliği veya API erişimi gerekir. Tanışma görüşmesinde ekibinizin kullanımına hangisinin uyduğunu söylerim.">Claude Code için doğrudan Anthropic'e ödediğiniz bir Claude aboneliği veya API erişimi gerekir. Tanışma görüşmesinde ekibinizin kullanımına hangisinin uyduğunu söylerim.</p></details><details><summary data-en="What if something breaks after handover?" data-tr="Teslimden sonra bir şey bozulursa?">Teslimden sonra bir şey bozulursa?</summary><p data-en="Two weeks of email support are included. After that, small fixes are billed by the hour, or you can book an Audit when Claude Code changes a lot." data-tr="İki hafta e-posta desteği dahildir. Sonrasında küçük düzeltmeler saatlik ücretlendirilir; Claude Code çok değişirse Denetim paketi alabilirsiniz.">İki hafta e-posta desteği dahildir. Sonrasında küçük düzeltmeler saatlik ücretlendirilir; Claude Code çok değişirse Denetim paketi alabilirsiniz.</p></details><details><summary data-en="Who is behind this?" data-tr="Bu hizmeti kim veriyor?">Bu hizmeti kim veriyor?</summary><p data-en="Aykut Mayali, a software engineer with 16 years of experience who uses Claude Code every day to build and ship his own products. Independent; not affiliated with Anthropic." data-tr="16 yıllık deneyime sahip, kendi ürünlerini her gün Claude Code ile geliştirip yayınlayan yazılım mühendisi Aykut Mayali. Bağımsızdır; Anthropic ile bağlantısı yoktur.">16 yıllık deneyime sahip, kendi ürünlerini her gün Claude Code ile geliştirip yayınlayan yazılım mühendisi Aykut Mayali. Bağımsızdır; Anthropic ile bağlantısı yoktur.</p></details></div>
++</div>
++</section>
++<footer>
++<div class="wrap">
++<span><span data-en="Setup and training:" data-tr="Kurulum ve eğitim:">Kurulum ve eğitim:</span> <a href="/tr/" style="color:inherit;text-decoration:underline">Aykut Mayali</a><span data-en=", software engineer · hello@aykutmayali.com" data-tr=", yazılım mühendisi · hello@aykutmayali.com">, yazılım mühendisi · hello@aykutmayali.com</span></span>
++<span data-en="Claude and Claude Code are trademarks of Anthropic. This is an independent service." data-tr="Claude ve Claude Code, Anthropic'in ticari markalarıdır. Bu bağımsız bir hizmettir.">Claude ve Claude Code, Anthropic'in ticari markalarıdır. Bu bağımsız bir hizmettir.</span>
++</div>
++</footer>
++<script src="/assets/lang.js"></script>
++<script defer="" src="/assets/track.js"></script>
++<script defer="" src="/assets/ga.js"></script>
++</body>
++</html>
+diff --git a/tr/index.html b/tr/index.html
+index 87882b9..7d164e8 100644
+--- a/tr/index.html
++++ b/tr/index.html
+@@ -139,7 +139,11 @@
+ <div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Hizmet</span><span class="muted small"><span data-en="Separate page" data-tr="Ayrı sayfa">Ayrı sayfa</span></span></div>
+ <h3>Launch Audit</h3>
+ <p class="muted" data-en="Make your Lovable, Bolt, Cursor or Replit app safe for real users and real payments. Report in 48 hours." data-tr="Lovable, Bolt, Cursor veya Replit ile yaptığın uygulamayı gerçek kullanıcılar ve gerçek ödemeler için güvenli hale getir. 48 saatte rapor.">Lovable, Bolt, Cursor veya Replit ile yaptığın uygulamayı gerçek kullanıcılar ve gerçek ödemeler için güvenli hale getir. 48 saatte rapor.</p>
+-<span class="more"><span data-en="Open page →" data-tr="Sayfayı aç →">Sayfayı aç →</span></span></a><a class="card pcard" data-track="home-whatsapp-asistani" href="/tr/whatsapp-asistani/">
++<span class="more"><span data-en="Open page →" data-tr="Sayfayı aç →">Sayfayı aç →</span></span></a><a class="card pcard" data-track="home-claude-code-setup" href="/tr/claude-code-setup/">
++<div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Hizmet</span><span class="muted small"><span data-en="From $249" data-tr="249 $'dan başlayan">249 $'dan başlayan</span></span></div>
++<h3 data-en="Claude Code Team Setup" data-tr="Claude Code ekip kurulumu">Claude Code ekip kurulumu</h3>
++<p class="muted" data-en="Claude Code on your repos with CLAUDE.md, permissions, skills, hooks and MCP, tested and documented. Delivered in 2 to 5 days." data-tr="Repolarınızda CLAUDE.md, izinler, skill, hook ve MCP ile Claude Code; test edilmiş ve belgelenmiş. 2-5 günde teslim.">Repolarınızda CLAUDE.md, izinler, skill, hook ve MCP ile Claude Code; test edilmiş ve belgelenmiş. 2-5 günde teslim.</p>
++<span class="more"><span data-en="Details →" data-tr="Detaylar →">Detaylar →</span></span></a><a class="card pcard" data-track="home-whatsapp-asistani" href="/tr/whatsapp-asistani/">
+ <div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Hizmet</span><span class="muted small"><span data-en="Businesses in Turkey" data-tr="Türkiye'deki işletmeler">Türkiye'deki işletmeler</span></span></div>
+ <h3 data-en="AI WhatsApp Assistant" data-tr="WhatsApp yapay zekâ asistanı">WhatsApp yapay zekâ asistanı</h3>
+ <p class="muted" data-en="An assistant on your clinic, salon or shop WhatsApp line that answers price and hours questions and books appointments. Set up in about a week." data-tr="Kliniğinizin, salonunuzun ya da dükkânınızın WhatsApp hattında fiyat ve saat sorularını yanıtlayan, randevu alan asistan. Kurulum yaklaşık bir hafta.">Kliniğinizin, salonunuzun ya da dükkânınızın WhatsApp hattında fiyat ve saat sorularını yanıtlayan, randevu alan asistan. Kurulum yaklaşık bir hafta.</p>
+diff --git a/tr/products/index.html b/tr/products/index.html
+index 818c922..ff75a9b 100644
+--- a/tr/products/index.html
++++ b/tr/products/index.html
+@@ -150,6 +150,12 @@
+ <p class="muted" data-en="Make your Lovable, Bolt, Cursor or Replit app safe for real users and real payments. Report in 48 hours." data-tr="Lovable, Bolt, Cursor veya Replit uygulamanı gerçek kullanıcılar ve gerçek ödemeler için güvenli hâle getir. Rapor 48 saatte.">Lovable, Bolt, Cursor veya Replit uygulamanı gerçek kullanıcılar ve gerçek ödemeler için güvenli hâle getir. Rapor 48 saatte.</p>
+ <span class="more" data-en="Open page →" data-tr="Sayfayı aç →">Sayfayı aç →</span>
+ </a>
++<a class="card pcard" data-track="products-claude-code-setup" href="/tr/claude-code-setup/">
++<div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Hizmet</span><span class="muted small" data-en="From $249" data-tr="249 $'dan başlayan">249 $'dan başlayan</span></div>
++<h3 data-en="Claude Code Team Setup" data-tr="Claude Code ekip kurulumu">Claude Code ekip kurulumu</h3>
++<p class="muted" data-en="Claude Code on your repos with CLAUDE.md, permissions, skills, hooks and MCP, tested and documented. Delivered in 2 to 5 days." data-tr="Repolarınızda CLAUDE.md, izinler, skill, hook ve MCP ile Claude Code; test edilmiş ve belgelenmiş. 2-5 günde teslim.">Repolarınızda CLAUDE.md, izinler, skill, hook ve MCP ile Claude Code; test edilmiş ve belgelenmiş. 2-5 günde teslim.</p>
++<span class="more" data-en="Details →" data-tr="Detaylar →">Detaylar →</span>
++</a>
+ <a class="card pcard" data-track="products-whatsapp-asistani" href="/tr/whatsapp-asistani/">
+ <div class="row"><span class="pill pill-service" data-en="Service" data-tr="Hizmet">Hizmet</span><span class="muted small" data-en="Businesses in Turkey" data-tr="Türkiye'deki işletmeler">Türkiye'deki işletmeler</span></div>
+ <h3 data-en="AI WhatsApp Assistant" data-tr="WhatsApp yapay zekâ asistanı">WhatsApp yapay zekâ asistanı</h3>
+-- 
+2.43.0
+
