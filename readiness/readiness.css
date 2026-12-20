@@ -85,3 +85,14 @@ details.rt-det summary{cursor:pointer;color:#cbd5e1}
 .rt-kit-cta p{margin:0 0 .75rem;font-size:.95rem;color:#e2e8f0}
 .rt-kit-cta a{display:inline-block;padding:.6rem 1.25rem;border-radius:.5rem;background:#10b981;color:#020617;font-weight:600;text-decoration:none}
 .rt-kit-cta a:hover{background:#059669}
+
+/* Free Quick Check download under the result */
+.rt-qc-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;border:1px solid #334155;background:rgba(148,163,184,.06);border-radius:.85rem;padding:1.1rem 1.25rem;margin:1.25rem 0 .5rem}
+.rt-qc-text{flex:1 1 320px}
+.rt-qc-title{margin:0 0 .35rem;font-weight:600;font-size:1.05rem}
+.rt-qc-text p.small{margin:0}
+.rt-qc-actions{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+.rt-qc-btn{display:inline-block;padding:.7rem 1.3rem;border-radius:.5rem;background:#38bdf8;color:#020617;font-weight:600;text-decoration:none}
+.rt-qc-btn:hover{background:#0ea5e9}
+.rt-qc-actions .fine{margin:0}
+@media (max-width:640px){.rt-qc-actions{width:100%}.rt-qc-btn{width:100%;box-sizing:border-box}}

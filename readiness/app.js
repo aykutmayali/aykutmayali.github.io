@@ -195,6 +195,14 @@ function render() {
       h('a', { href: '../ai-shopping-kit/' }, 'See the kit — from $19')));
   }
   box.append(h('div', { class: 'rt-grid' }, side, main));
+  // Free Quick Check: one-click PDF download hosted on this site (no Gumroad $0 checkout).
+  box.append(h('div', { class: 'rt-qc-cta', id: 'rt-quick-check' },
+    h('div', { class: 'rt-qc-text' },
+      h('p', { class: 'rt-qc-title' }, 'Check your listing text too'),
+      h('p', { class: 'small muted' }, 'The free AI Shopping Quick Check is a 2-page, 12-point checklist for titles, attributes, variants, shipping and return details. No email, no checkout.')),
+    h('div', { class: 'rt-qc-actions' },
+      h('a', { class: 'rt-qc-btn', href: 'downloads/ai-shopping-readiness-quick-check.pdf', download: 'AI-Shopping-Readiness-Quick-Check-FREE.pdf', type: 'application/pdf' }, 'Get the free Quick Check (PDF)'),
+      h('p', { class: 'fine' }, 'Want the full step-by-step fixes? ', h('a', { href: '../ai-shopping-kit/' }, 'AI Shopping Readiness Kit'), ' · ', h('a', { href: 'https://aykutmayali.gumroad.com/l/ai-shopping-quick-check', target: '_blank', rel: 'noopener' }, 'Quick Check on Gumroad')))));
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
