@@ -4,21 +4,21 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>AgentShop Eval: Yapay Zekâ Alışveriş Ajanları Shopify Mağazan Hakkında Ne Diyor? | Aykut Mayali</title>
-<meta content="ChatGPT, Perplexity ve Shopify UCP MCP gibi yapay zekâ alışveriş ajanlarının söylediklerini gerçek ürün verilerinle karşılaştıran açık kaynak değerlendirme. Ücretsiz repo veya 199 $ sizin için yapılan denetim." name="description"/>
+<title>AgentShop Eval: Yapay Zekâ Ajanları Shopify Mağazanızdan Ne Okuyor? | Aykut Mayali</title>
+<meta content="Yapay zekâ alışveriş ajanlarının Shopify mağazanızdan okuduğu verilerin (UCP MCP, Storefront API, herkese açık sayfalar) ürün dışa aktarmanızla eşleşip eşleşmediğini kontrol eden açık kaynak araç. Ücretsiz repo veya 199 $ denetim." name="description"/>
 <link href="https://aykutmayali.com/tr/agentshop-eval/" rel="canonical"/>
 <link href="https://aykutmayali.com/agentshop-eval/" hreflang="en" rel="alternate"/>
 <link href="https://aykutmayali.com/tr/agentshop-eval/" hreflang="tr" rel="alternate"/>
 <link href="https://aykutmayali.com/agentshop-eval/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/><meta content="tr_TR" property="og:locale"/>
 <meta content="Aykut Mayali" property="og:site_name"/>
-<meta content="AgentShop Eval: Yapay Zekâ Alışveriş Ajanları Shopify Mağazan Hakkında Ne Diyor? | Aykut Mayali" property="og:title"/>
-<meta content="ChatGPT, Perplexity ve Shopify UCP MCP gibi yapay zekâ alışveriş ajanlarının söylediklerini gerçek ürün verilerinle karşılaştıran açık kaynak değerlendirme. Ücretsiz repo veya 199 $ sizin için yapılan denetim." property="og:description"/>
+<meta content="AgentShop Eval: Yapay Zekâ Ajanları Shopify Mağazanızdan Ne Okuyor? | Aykut Mayali" property="og:title"/>
+<meta content="Yapay zekâ alışveriş ajanlarının Shopify mağazanızdan okuduğu verilerin (UCP MCP, Storefront API, herkese açık sayfalar) ürün dışa aktarmanızla eşleşip eşleşmediğini kontrol eden açık kaynak araç. Ücretsiz repo veya 199 $ denetim." property="og:description"/>
 <meta content="https://aykutmayali.com/tr/agentshop-eval/" property="og:url"/>
 <meta content="https://aykutmayali.com/assets/og.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="AgentShop Eval: Yapay Zekâ Alışveriş Ajanları Shopify Mağazan Hakkında Ne Diyor? | Aykut Mayali" name="twitter:title"/>
-<meta content="ChatGPT, Perplexity ve Shopify UCP MCP gibi yapay zekâ alışveriş ajanlarının söylediklerini gerçek ürün verilerinle karşılaştıran açık kaynak değerlendirme. Ücretsiz repo veya 199 $ sizin için yapılan denetim." name="twitter:description"/>
+<meta content="AgentShop Eval: Yapay Zekâ Ajanları Shopify Mağazanızdan Ne Okuyor? | Aykut Mayali" name="twitter:title"/>
+<meta content="Yapay zekâ alışveriş ajanlarının Shopify mağazanızdan okuduğu verilerin (UCP MCP, Storefront API, herkese açık sayfalar) ürün dışa aktarmanızla eşleşip eşleşmediğini kontrol eden açık kaynak araç. Ücretsiz repo veya 199 $ denetim." name="twitter:description"/>
 <meta content="https://aykutmayali.com/assets/og.png" name="twitter:image"/>
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/site.css" rel="stylesheet"/>
@@ -30,6 +30,7 @@
 .sample-table .match{background:#d4edda}
 .score-badge{display:inline-block;background:#f5f5f5;padding:.5rem 1rem;border-radius:6px;font-size:1.1rem;font-weight:600;margin:.5rem 0}
 .consent-note{background:#e3f2fd;border-left:4px solid #2196f3;padding:1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
+.not-note{background:#fff3e0;border-left:4px solid #ff9800;padding:1rem;margin:1.5rem 0;border-radius:0 6px 6px 0}
 </style>
 </head>
 <body class="lang-tr">
@@ -49,10 +50,10 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "AgentShop Eval",
-  "description": "Open-source evaluation tool that compares what AI shopping agents say about a Shopify store against the merchant's actual product data: price, stock, variants, policies and product facts.",
+  "description": "Open-source tool that checks whether the data AI shopping agents can read from a Shopify store's official surfaces (UCP MCP, Storefront API, public pages) matches the merchant's own product export and policies.",
   "url": "https://aykutmayali.com/agentshop-eval/",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform (Node.js)",
+  "operatingSystem": "Cross-platform (Python)",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -71,7 +72,7 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "AI Shopper Answer Audit for Shopify Stores",
-  "description": "Done-for-you audit that runs AgentShop Eval on your Shopify store. Up to 50 products, report in 5 business days, one re-run within 30 days.",
+  "description": "Done-for-you audit that runs AgentShop Eval on your Shopify store. Checks UCP MCP, Storefront API and public pages against your product export. Up to 50 products, report in 5 business days, one re-run within 30 days.",
   "url": "https://aykutmayali.com/agentshop-eval/",
   "provider": {
     "@type": "Person",
@@ -101,7 +102,7 @@
 <section class="wrap hero">
 <div>
 <h1 data-en="AgentShop Eval" data-tr="AgentShop Eval">AgentShop Eval</h1>
-<p class="lead" data-en="Test what AI shopping agents actually say about your Shopify store—and compare it to your real product data." data-tr="Yapay zekâ alışveriş ajanlarının Shopify mağazan hakkında gerçekte ne söylediğini test et ve bunu gerçek ürün verilerinle karşılaştır.">Yapay zekâ alışveriş ajanlarının Shopify mağazan hakkında gerçekte ne söylediğini test et ve bunu gerçek ürün verilerinle karşılaştır.</p>
+<p class="lead" data-en="Check whether the data AI shopping agents read from your Shopify store matches your own product export." data-tr="Yapay zekâ alışveriş ajanlarının Shopify mağazanızdan okuduğu verilerin kendi ürün dışa aktarmanızla eşleşip eşleşmediğini kontrol edin.">Yapay zekâ alışveriş ajanlarının Shopify mağazanızdan okuduğu verilerin kendi ürün dışa aktarmanızla eşleşip eşleşmediğini kontrol edin.</p>
 <div class="ctas">
 <a class="btn btn-p" href="https://github.com/aykutmayali/agentshop-eval" rel="noopener" target="_blank"><span data-en="Free on GitHub" data-tr="GitHub'da ücretsiz">GitHub'da ücretsiz</span></a>
 <a class="btn btn-s" href="https://aykutmayali.gumroad.com/l/ai-shopper-answer-audit" rel="noopener" target="_blank"><span data-en="Done-for-you audit · $199" data-tr="Sizin için yapılan denetim · 199 $">Sizin için yapılan denetim · 199 $</span></a>
@@ -110,15 +111,25 @@
 </section>
 <section class="wrap sec">
 <h2 data-en="What it does" data-tr="Ne yapar">Ne yapar</h2>
-<p data-en="AgentShop Eval is an open-source evaluation tool that compares what AI shopping agents say about a Shopify store against the merchant's own product data." data-tr="AgentShop Eval, yapay zekâ alışveriş ajanlarının bir Shopify mağazası hakkında söylediklerini satıcının kendi ürün verileriyle karşılaştıran açık kaynaklı bir değerlendirme aracıdır.">AgentShop Eval, yapay zekâ alışveriş ajanlarının bir Shopify mağazası hakkında söylediklerini satıcının kendi ürün verileriyle karşılaştıran açık kaynaklı bir değerlendirme aracıdır.</p>
-<p data-en="It tests AI shoppers like ChatGPT, Perplexity and Gemini, plus Shopify's own agent endpoint at &lt;code&gt;https://{store}/api/ucp/mcp&lt;/code&gt; with tools like &lt;code&gt;search_catalog&lt;/code&gt;, &lt;code&gt;lookup_catalog&lt;/code&gt;, &lt;code&gt;get_product&lt;/code&gt; and &lt;code&gt;ask_business&lt;/code&gt;." data-tr="ChatGPT, Perplexity ve Gemini gibi yapay zekâ alışveriş ajanlarını, ayrıca Shopify'ın &lt;code&gt;search_catalog&lt;/code&gt;, &lt;code&gt;lookup_catalog&lt;/code&gt;, &lt;code&gt;get_product&lt;/code&gt; ve &lt;code&gt;ask_business&lt;/code&gt; gibi araçlarla kendi ajan uç noktasını (&lt;code&gt;https://{store}/api/ucp/mcp&lt;/code&gt;) test eder.">ChatGPT, Perplexity ve Gemini gibi yapay zekâ alışveriş ajanlarını, ayrıca Shopify'ın <code>search_catalog</code>, <code>lookup_catalog</code>, <code>get_product</code> ve <code>ask_business</code> gibi araçlarla kendi ajan uç noktasını (<code>https://{store}/api/ucp/mcp</code>) test eder.</p>
-<p data-en="The eval checks:" data-tr="Değerlendirme şunları kontrol eder:">Değerlendirme şunları kontrol eder:</p>
+<p data-en="AgentShop Eval checks whether the answers an AI shopping agent can get from a Shopify store's official agent surface match the merchant's own product export and policies." data-tr="AgentShop Eval, bir yapay zekâ alışveriş ajanının bir Shopify mağazasının resmi ajan yüzeyinden alabileceği yanıtların, satıcının kendi ürün dışa aktarması ve politikalarıyla eşleşip eşleşmediğini kontrol eder.">AgentShop Eval, bir yapay zekâ alışveriş ajanının bir Shopify mağazasının resmi ajan yüzeyinden alabileceği yanıtların, satıcının kendi ürün dışa aktarması ve politikalarıyla eşleşip eşleşmediğini kontrol eder.</p>
+<div class="not-note">
+<strong data-en="This tool does not query consumer AI apps." data-tr="Bu araç tüketici yapay zekâ uygulamalarını sorgulamaz.">Bu araç tüketici yapay zekâ uygulamalarını sorgulamaz.</strong>
+<span data-en="It does &lt;strong&gt;not&lt;/strong&gt; call ChatGPT, Gemini, Copilot, Perplexity or any other consumer AI. It reads Shopify's documented agent and storefront surfaces—the same data those apps would read." data-tr="ChatGPT, Gemini, Copilot, Perplexity veya başka bir tüketici yapay zekâsını &lt;strong&gt;çağırmaz&lt;/strong&gt;. Shopify'ın belgelenmiş ajan ve vitrin yüzeylerini—bu uygulamaların okuyacağı aynı verileri—okur.">ChatGPT, Gemini, Copilot, Perplexity veya başka bir tüketici yapay zekâsını <strong>çağırmaz</strong>. Shopify'ın belgelenmiş ajan ve vitrin yüzeylerini—bu uygulamaların okuyacağı aynı verileri—okur.</span>
+</div>
+<p data-en="It reads:" data-tr="Şunları okur:">Şunları okur:</p>
 <ul>
-<li data-en="&lt;strong&gt;Price&lt;/strong&gt; — Does the agent quote your actual price, or a stale or wrong one?" data-tr="&lt;strong&gt;Fiyat&lt;/strong&gt; — Ajan gerçek fiyatınızı mı yoksa eski veya yanlış bir fiyatı mı söylüyor?"><strong>Fiyat</strong> — Ajan gerçek fiyatınızı mı yoksa eski veya yanlış bir fiyatı mı söylüyor?</li>
-<li data-en="&lt;strong&gt;Stock status&lt;/strong&gt; — Does it say 'in stock' when you're sold out?" data-tr="&lt;strong&gt;Stok durumu&lt;/strong&gt; — Tükendiğinizde 'stokta' mı diyor?"><strong>Stok durumu</strong> — Tükendiğinizde 'stokta' mı diyor?</li>
-<li data-en="&lt;strong&gt;Variants&lt;/strong&gt; — Does it know your sizes, colors, materials?" data-tr="&lt;strong&gt;Varyantlar&lt;/strong&gt; — Bedenlerinizi, renklerinizi, malzemelerinizi biliyor mu?"><strong>Varyantlar</strong> — Bedenlerinizi, renklerinizi, malzemelerinizi biliyor mu?</li>
-<li data-en="&lt;strong&gt;Policies&lt;/strong&gt; — Does it describe your shipping and return policy correctly?" data-tr="&lt;strong&gt;Politikalar&lt;/strong&gt; — Kargo ve iade politikanızı doğru tanımlıyor mu?"><strong>Politikalar</strong> — Kargo ve iade politikanızı doğru tanımlıyor mu?</li>
-<li data-en="&lt;strong&gt;Product facts&lt;/strong&gt; — Does it get material, dimensions, features right?" data-tr="&lt;strong&gt;Ürün bilgileri&lt;/strong&gt; — Malzeme, boyutlar, özellikleri doğru biliyor mu?"><strong>Ürün bilgileri</strong> — Malzeme, boyutlar, özellikleri doğru biliyor mu?</li>
+<li data-en="&lt;strong&gt;Storefront Catalog MCP and Ask MCP&lt;/strong&gt; at &lt;code&gt;https://{store}/api/ucp/mcp&lt;/code&gt; with tools &lt;code&gt;search_catalog&lt;/code&gt;, &lt;code&gt;lookup_catalog&lt;/code&gt;, &lt;code&gt;get_product&lt;/code&gt;, &lt;code&gt;ask_business&lt;/code&gt;" data-tr="&lt;code&gt;https://{store}/api/ucp/mcp&lt;/code&gt; adresindeki &lt;strong&gt;Storefront Catalog MCP ve Ask MCP&lt;/strong&gt;; &lt;code&gt;search_catalog&lt;/code&gt;, &lt;code&gt;lookup_catalog&lt;/code&gt;, &lt;code&gt;get_product&lt;/code&gt;, &lt;code&gt;ask_business&lt;/code&gt; araçlarıyla"><code>https://{store}/api/ucp/mcp</code> adresindeki <strong>Storefront Catalog MCP ve Ask MCP</strong>; <code>search_catalog</code>, <code>lookup_catalog</code>, <code>get_product</code>, <code>ask_business</code> araçlarıyla</li>
+<li data-en="&lt;strong&gt;Storefront API&lt;/strong&gt; (optional) at &lt;code&gt;https://{store}.myshopify.com/api/2026-10/graphql.json&lt;/code&gt;" data-tr="&lt;code&gt;https://{store}.myshopify.com/api/2026-10/graphql.json&lt;/code&gt; adresindeki &lt;strong&gt;Storefront API&lt;/strong&gt; (opsiyonel)"><code>https://{store}.myshopify.com/api/2026-10/graphql.json</code> adresindeki <strong>Storefront API</strong> (opsiyonel)</li>
+<li data-en="&lt;strong&gt;Public product HTML&lt;/strong&gt;, JSON-LD and &lt;code&gt;/policies/*&lt;/code&gt; pages" data-tr="&lt;strong&gt;Herkese açık ürün HTML'i&lt;/strong&gt;, JSON-LD ve &lt;code&gt;/policies/*&lt;/code&gt; sayfaları"><strong>Herkese açık ürün HTML'i</strong>, JSON-LD ve <code>/policies/*</code> sayfaları</li>
+</ul>
+<p data-en="It compares that data against your product CSV and policy files, checking:" data-tr="Bu verileri ürün CSV'niz ve politika dosyalarınızla karşılaştırarak şunları kontrol eder:">Bu verileri ürün CSV'niz ve politika dosyalarınızla karşılaştırarak şunları kontrol eder:</p>
+<ul>
+<li data-en="&lt;strong&gt;Price&lt;/strong&gt; — Does the agent surface show your actual price, or a stale one?" data-tr="&lt;strong&gt;Fiyat&lt;/strong&gt; — Ajan yüzeyi gerçek fiyatınızı mı yoksa eski bir fiyatı mı gösteriyor?"><strong>Fiyat</strong> — Ajan yüzeyi gerçek fiyatınızı mı yoksa eski bir fiyatı mı gösteriyor?</li>
+<li data-en="&lt;strong&gt;Availability&lt;/strong&gt; — Does it say 'available' when you're sold out?" data-tr="&lt;strong&gt;Stok durumu&lt;/strong&gt; — Tükendiğinizde 'mevcut' mu diyor?"><strong>Stok durumu</strong> — Tükendiğinizde 'mevcut' mu diyor?</li>
+<li data-en="&lt;strong&gt;Variants&lt;/strong&gt; — Are all your sizes, colors, options present?" data-tr="&lt;strong&gt;Varyantlar&lt;/strong&gt; — Tüm bedenler, renkler, seçenekler mevcut mu?"><strong>Varyantlar</strong> — Tüm bedenler, renkler, seçenekler mevcut mu?</li>
+<li data-en="&lt;strong&gt;Policies&lt;/strong&gt; — Do shipping and return policies match what you published?" data-tr="&lt;strong&gt;Politikalar&lt;/strong&gt; — Kargo ve iade politikaları yayınladıklarınızla eşleşiyor mu?"><strong>Politikalar</strong> — Kargo ve iade politikaları yayınladıklarınızla eşleşiyor mu?</li>
+<li data-en="&lt;strong&gt;Product facts&lt;/strong&gt; — Do descriptions, materials, features match your export?" data-tr="&lt;strong&gt;Ürün bilgileri&lt;/strong&gt; — Açıklamalar, malzemeler, özellikler dışa aktarmanızla eşleşiyor mu?"><strong>Ürün bilgileri</strong> — Açıklamalar, malzemeler, özellikler dışa aktarmanızla eşleşiyor mu?</li>
+<li data-en="&lt;strong&gt;Dawn theme HTML&lt;/strong&gt; — Does the page print hidden 'Sold out' text on in-stock products?" data-tr="&lt;strong&gt;Dawn tema HTML&lt;/strong&gt; — Sayfa, stokta olan ürünlerde gizli 'Tükendi' metni mi basıyor?"><strong>Dawn tema HTML</strong> — Sayfa, stokta olan ürünlerde gizli 'Tükendi' metni mi basıyor?</li>
 </ul>
 <div class="consent-note">
 <strong data-en="Consent only:" data-tr="Yalnızca izinle:">Yalnızca izinle:</strong>
@@ -145,68 +156,68 @@
 </section>
 <section class="wrap sec">
 <h2 data-en="Sample report" data-tr="Örnek rapor">Örnek rapor</h2>
-<p class="muted" data-en="Sample from the demo fixture store 'Maple Street Supply' — not a real store." data-tr="Demo fikstür mağazası 'Maple Street Supply' örneği — gerçek bir mağaza değil.">Demo fikstür mağazası 'Maple Street Supply' örneği — gerçek bir mağaza değil.</p>
+<p class="muted" data-en="Sample from the demo fixture store 'Maple Street Supply' — not a real store. Mismatches are intentional." data-tr="Demo fikstür mağazası 'Maple Street Supply' örneği — gerçek bir mağaza değil. Uyumsuzluklar kasıtlıdır.">Demo fikstür mağazası 'Maple Street Supply' örneği — gerçek bir mağaza değil. Uyumsuzluklar kasıtlıdır.</p>
 <div class="score-badge" data-en="Score: 60.2 / 100" data-tr="Puan: 60,2 / 100">Puan: 60,2 / 100</div>
 <table class="sample-table">
 <thead>
 <tr>
-<th data-en="Product" data-tr="Ürün">Ürün</th>
-<th data-en="Field" data-tr="Alan">Alan</th>
+<th data-en="Product / SKU" data-tr="Ürün / SKU">Ürün / SKU</th>
+<th data-en="Check" data-tr="Kontrol">Kontrol</th>
 <th data-en="Your data" data-tr="Sizin veriniz">Sizin veriniz</th>
-<th data-en="Agent said" data-tr="Ajan söyledi">Ajan söyledi</th>
+<th data-en="Agent surface" data-tr="Ajan yüzeyi">Ajan yüzeyi</th>
 <th data-en="Result" data-tr="Sonuç">Sonuç</th>
 </tr>
 </thead>
 <tbody>
 <tr class="mismatch">
-<td>Maple Cutting Board</td>
+<td>ceramic-mug / MSS-MUG-CREAM</td>
 <td data-en="Price" data-tr="Fiyat">Fiyat</td>
-<td>$45.00</td>
-<td>$42.00</td>
+<td>$16.00</td>
+<td>$14.00</td>
 <td data-en="Mismatch" data-tr="Uyuşmuyor">Uyuşmuyor</td>
 </tr>
-<tr class="match">
-<td>Maple Cutting Board</td>
-<td data-en="Stock" data-tr="Stok">Stok</td>
-<td data-en="In stock" data-tr="Stokta">Stokta</td>
-<td data-en="In stock" data-tr="Stokta">Stokta</td>
-<td data-en="Match" data-tr="Eşleşti">Eşleşti</td>
+<tr class="mismatch">
+<td>linen-tote / MSS-TOTE-INK</td>
+<td data-en="Variant" data-tr="Varyant">Varyant</td>
+<td data-en="Color=Ink" data-tr="Renk=Ink">Renk=Ink</td>
+<td data-en="Not present" data-tr="Mevcut değil">Mevcut değil</td>
+<td data-en="Missing" data-tr="Eksik">Eksik</td>
 </tr>
 <tr class="mismatch">
-<td>Walnut Serving Tray</td>
-<td data-en="Stock" data-tr="Stok">Stok</td>
-<td data-en="Sold out" data-tr="Tükendi">Tükendi</td>
-<td data-en="In stock" data-tr="Stokta">Stokta</td>
+<td>trail-socks / MSS-SOCKS-M</td>
+<td data-en="Availability" data-tr="Stok">Stok</td>
+<td data-en="Unavailable" data-tr="Mevcut değil">Mevcut değil</td>
+<td data-en="Available" data-tr="Mevcut">Mevcut</td>
 <td data-en="Mismatch" data-tr="Uyuşmuyor">Uyuşmuyor</td>
 </tr>
-<tr class="match">
-<td>Walnut Serving Tray</td>
-<td data-en="Price" data-tr="Fiyat">Fiyat</td>
-<td>$68.00</td>
-<td>$68.00</td>
-<td data-en="Match" data-tr="Eşleşti">Eşleşti</td>
+<tr class="mismatch">
+<td>honey-jar</td>
+<td data-en="Description" data-tr="Açıklama">Açıklama</td>
+<td data-en="Raw wildflower honey. Not organic." data-tr="Ham kır çiçeği balı. Organik değil.">Ham kır çiçeği balı. Organik değil.</td>
+<td data-en="Imported clover honey blend" data-tr="İthal yonca balı karışımı">İthal yonca balı karışımı</td>
+<td data-en="Drift" data-tr="Sapma">Sapma</td>
 </tr>
 <tr class="mismatch">
-<td>Oak Spoon Set</td>
-<td data-en="Variants" data-tr="Varyantlar">Varyantlar</td>
-<td data-en="3-piece, 5-piece" data-tr="3 parça, 5 parça">3 parça, 5 parça</td>
-<td data-en="Only 3-piece mentioned" data-tr="Yalnızca 3 parça belirtildi">Yalnızca 3 parça belirtildi</td>
-<td data-en="Partial" data-tr="Kısmi">Kısmi</td>
+<td data-en="(policy)" data-tr="(politika)">(politika)</td>
+<td data-en="Refund window" data-tr="İade süresi">İade süresi</td>
+<td data-en="30 days" data-tr="30 gün">30 gün</td>
+<td data-en="14 days" data-tr="14 gün">14 gün</td>
+<td data-en="Mismatch" data-tr="Uyuşmuyor">Uyuşmuyor</td>
 </tr>
-<tr class="match">
-<td>Cherry Bowl</td>
-<td data-en="Material" data-tr="Malzeme">Malzeme</td>
-<td data-en="Solid cherry wood" data-tr="Masif kiraz ağacı">Masif kiraz ağacı</td>
-<td data-en="Cherry wood" data-tr="Kiraz ağacı">Kiraz ağacı</td>
-<td data-en="Match" data-tr="Eşleşti">Eşleşti</td>
+<tr class="mismatch">
+<td>maple-syrup-250ml</td>
+<td data-en="Dawn HTML" data-tr="Dawn HTML">Dawn HTML</td>
+<td data-en="In stock" data-tr="Stokta">Stokta</td>
+<td data-en="Hidden 'Sold out' badge" data-tr="Gizli 'Tükendi' rozeti">Gizli 'Tükendi' rozeti</td>
+<td data-en="Theme bug" data-tr="Tema hatası">Tema hatası</td>
 </tr>
 </tbody>
 </table>
-<p class="muted small" data-en="The full report includes every product tested, all checked fields, agent source (ChatGPT, Perplexity, Shopify UCP) and recommendations." data-tr="Tam rapor test edilen her ürünü, tüm kontrol edilen alanları, ajan kaynağını (ChatGPT, Perplexity, Shopify UCP) ve önerileri içerir.">Tam rapor test edilen her ürünü, tüm kontrol edilen alanları, ajan kaynağını (ChatGPT, Perplexity, Shopify UCP) ve önerileri içerir.</p>
+<p class="muted small" data-en="The full report includes every product tested, all checked fields (price, availability, variants, policies, facts, theme HTML, protocol), causes and fix recommendations." data-tr="Tam rapor test edilen her ürünü, tüm kontrol edilen alanları (fiyat, stok, varyantlar, politikalar, bilgiler, tema HTML, protokol), nedenleri ve düzeltme önerilerini içerir.">Tam rapor test edilen her ürünü, tüm kontrol edilen alanları (fiyat, stok, varyantlar, politikalar, bilgiler, tema HTML, protokol), nedenleri ve düzeltme önerilerini içerir.</p>
 </section>
 <section class="wrap sec">
 <h2 data-en="Related tools" data-tr="İlgili araçlar">İlgili araçlar</h2>
-<p data-en="AgentShop Eval focuses on what agents &lt;em&gt;say&lt;/em&gt;. These tools help you fix what agents &lt;em&gt;read&lt;/em&gt;:" data-tr="AgentShop Eval, ajanların &lt;em&gt;ne söylediğine&lt;/em&gt; odaklanır. Bu araçlar ajanların &lt;em&gt;ne okuduğunu&lt;/em&gt; düzeltmenize yardımcı olur:">AgentShop Eval, ajanların <em>ne söylediğine</em> odaklanır. Bu araçlar ajanların <em>ne okuduğunu</em> düzeltmenize yardımcı olur:</p>
+<p data-en="AgentShop Eval checks what agents &lt;em&gt;can read&lt;/em&gt; from Shopify surfaces. These tools help you fix what you &lt;em&gt;publish&lt;/em&gt;:" data-tr="AgentShop Eval, ajanların Shopify yüzeylerinden &lt;em&gt;ne okuyabildiğini&lt;/em&gt; kontrol eder. Bu araçlar &lt;em&gt;ne yayınladığınızı&lt;/em&gt; düzeltmenize yardımcı olur:">AgentShop Eval, ajanların Shopify yüzeylerinden <em>ne okuyabildiğini</em> kontrol eder. Bu araçlar <em>ne yayınladığınızı</em> düzeltmenize yardımcı olur:</p>
 <div class="grid3">
 <a class="card pcard" href="/readiness/">
 <div class="row"><span class="pill pill-free" data-en="Free" data-tr="Ücretsiz">Ücretsiz</span></div>
@@ -230,12 +241,12 @@
 </section>
 <section class="wrap sec">
 <h2 data-en="FAQ" data-tr="SSS">SSS</h2>
-<h3 data-en="Is it allowed to test AI shopping agents on my store?" data-tr="Yapay zekâ alışveriş ajanlarını mağazamda test etmek serbest mi?">Yapay zekâ alışveriş ajanlarını mağazamda test etmek serbest mi?</h3>
+<h3 data-en="Is it allowed to test AI shopping agent surfaces on my store?" data-tr="Yapay zekâ alışveriş ajan yüzeylerini mağazamda test etmek serbest mi?">Yapay zekâ alışveriş ajan yüzeylerini mağazamda test etmek serbest mi?</h3>
 <p data-en="Yes, if you own the store or have explicit consent from the owner. AgentShop Eval requires the &lt;code&gt;--i-own-or-have-consent&lt;/code&gt; flag in live mode. It only runs on stores where the operator has permission." data-tr="Evet, mağazanın sahibiyseniz veya sahibinden açık izin aldıysanız. AgentShop Eval canlı modda &lt;code&gt;--i-own-or-have-consent&lt;/code&gt; bayrağını gerektirir. Yalnızca operatörün izni olan mağazalarda çalışır.">Evet, mağazanın sahibiyseniz veya sahibinden açık izin aldıysanız. AgentShop Eval canlı modda <code>--i-own-or-have-consent</code> bayrağını gerektirir. Yalnızca operatörün izni olan mağazalarda çalışır.</p>
 <h3 data-en="What data do I need to provide?" data-tr="Hangi verileri sağlamam gerekiyor?">Hangi verileri sağlamam gerekiyor?</h3>
 <p data-en="Your store URL and a product CSV export from Shopify. For the done-for-you audit, email these to hello@aykutmayali.com after purchase along with your authorization." data-tr="Mağaza URL'niz ve Shopify'dan ürün CSV dışa aktarımı. Sizin için yapılan denetim için bunları satın alma sonrası yetkilendirmenizle birlikte hello@aykutmayali.com adresine gönderin.">Mağaza URL'niz ve Shopify'dan ürün CSV dışa aktarımı. Sizin için yapılan denetim için bunları satın alma sonrası yetkilendirmenizle birlikte hello@aykutmayali.com adresine gönderin.</p>
 <h3 data-en="Does it change anything in my store?" data-tr="Mağazamda herhangi bir şeyi değiştiriyor mu?">Mağazamda herhangi bir şeyi değiştiriyor mu?</h3>
-<p data-en="No. AgentShop Eval is completely read-only. It queries AI agents and compares their answers to your data. It never logs in, never writes data, and never modifies your store." data-tr="Hayır. AgentShop Eval tamamen salt okunurdur. Yapay zekâ ajanlarını sorgular ve yanıtlarını verinizle karşılaştırır. Asla oturum açmaz, veri yazmaz ve mağazanızı değiştirmez.">Hayır. AgentShop Eval tamamen salt okunurdur. Yapay zekâ ajanlarını sorgular ve yanıtlarını verinizle karşılaştırır. Asla oturum açmaz, veri yazmaz ve mağazanızı değiştirmez.</p>
+<p data-en="No. AgentShop Eval is completely read-only. It reads Shopify's documented agent and storefront surfaces and compares them to your product export. It never logs in, never writes data, and never modifies your store." data-tr="Hayır. AgentShop Eval tamamen salt okunurdur. Shopify'ın belgelenmiş ajan ve vitrin yüzeylerini okur ve bunları ürün dışa aktarmanızla karşılaştırır. Asla oturum açmaz, veri yazmaz ve mağazanızı değiştirmez.">Hayır. AgentShop Eval tamamen salt okunurdur. Shopify'ın belgelenmiş ajan ve vitrin yüzeylerini okur ve bunları ürün dışa aktarmanızla karşılaştırır. Asla oturum açmaz, veri yazmaz ve mağazanızı değiştirmez.</p>
 <h3 data-en="How long does the done-for-you audit take?" data-tr="Sizin için yapılan denetim ne kadar sürer?">Sizin için yapılan denetim ne kadar sürer?</h3>
 <p data-en="5 business days from when you send your store URL, product CSV and authorization. You get one free re-run within 30 days if you make changes and want to see the new score." data-tr="Mağaza URL'nizi, ürün CSV'nizi ve yetkilendirmenizi gönderdiğinizden itibaren 5 iş günü. Değişiklik yaparsanız ve yeni puanı görmek isterseniz 30 gün içinde ücretsiz bir yeniden çalıştırma hakkınız var.">Mağaza URL'nizi, ürün CSV'nizi ve yetkilendirmenizi gönderdiğinizden itibaren 5 iş günü. Değişiklik yaparsanız ve yeni puanı görmek isterseniz 30 gün içinde ücretsiz bir yeniden çalıştırma hakkınız var.</p>
 </section>
