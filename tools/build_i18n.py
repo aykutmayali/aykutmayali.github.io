@@ -100,11 +100,14 @@ def build_tr(path):
     # FAQPage schema must match the visible (Turkish) questions
     for sc in soup.select('script[type="application/ld+json"]'):
         data = json.loads(sc.string)
-        nodes = data.get("@graph", [data])
+        nodes = data if isinstance(data, list) else data.get("@graph", [data])
         faq_nodes = [n for n in nodes if n.get("@type") == "FAQPage"]
         if faq_nodes:
             qa = [(c.find("h3").get_text(" ", strip=True), c.find("p").get_text(" ", strip=True))
                   for c in soup.select("#faq .card") if c.find("h3") and c.find("p")]
+            if not qa:
+                qa = [(d.find("summary").get_text(" ", strip=True), d.find("p").get_text(" ", strip=True))
+                      for d in soup.select("details") if d.find("summary") and d.find("p")]
             faq_nodes[0]["mainEntity"] = [{"@type": "Question", "name": q,
                                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]
             faq_nodes[0]["inLanguage"] = "tr"

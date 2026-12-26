@@ -31,6 +31,7 @@
 
 - [Launch Audit](https://aykutmayali.com/launch-audit/): Launch audits and fixes for apps built with AI tools such as Lovable, Bolt, Cursor and Replit.
 - [Claude Code Team Setup](https://aykutmayali.com/claude-code-setup/): Fixed-price Claude Code setup for software teams: CLAUDE.md, permissions, skills, hooks, subagents and MCP connections on your repos, each part tested, documented and handed over with team training. Starter USD 249, Team USD 749, Audit USD 399. Independent service, not affiliated with Anthropic.
+- [Claude Code Team Setup Kit](https://aykutmayali.gumroad.com/l/claude-code-setup-kit): Do-it-yourself version of the setup, USD 29 on Gumroad: PreToolUse/PostToolUse hooks (block force-push, rm -rf in any spelling, reading or committing .env and key files; run tests after every edit), settings.json permission rules, a 22-check verify script, CLAUDE.md template, installer, 50 tests and an 11-page PDF guide. Node 18+, no dependencies.
 
 ## Other products
 
