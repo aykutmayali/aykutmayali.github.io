@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://readiness.aykutmayali.com; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>AI Shopping Readiness Score: free check for your store</title>
-<meta name="description" content="Free AI shopping readiness check for your store: robots.txt, product markup, shipping and return data. 0-100 score and fix list, nothing stored.">
+<title>AI Shopping Readiness Score: free check for your store (now with Dawn sold-out detection)</title>
+<meta name="description" content="Free AI shopping readiness check for Shopify and WooCommerce: robots.txt, product markup, shipping and return data, plus Dawn theme hidden sold-out detection. 0-100 score and fix list, nothing stored.">
 <link rel="canonical" href="https://aykutmayali.com/readiness/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aykut Mayali">
-<meta property="og:title" content="AI Shopping Readiness Score: free check for your store">
-<meta property="og:description" content="Free AI shopping readiness check for your store: robots.txt, product markup, shipping and return data. 0-100 score and fix list, nothing stored.">
+<meta property="og:title" content="AI Shopping Readiness Score: free check for your store (now with Dawn sold-out detection)">
+<meta property="og:description" content="Free AI shopping readiness check for Shopify and WooCommerce: robots.txt, product markup, shipping and return data, plus Dawn theme hidden sold-out detection. 0-100 score and fix list, nothing stored.">
 <meta property="og:url" content="https://aykutmayali.com/readiness/">
 <meta property="og:image" content="https://aykutmayali.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Shopping Readiness Score: free check for your store">
-<meta name="twitter:description" content="Free AI shopping readiness check for your store: robots.txt, product markup, shipping and return data. 0-100 score and fix list, nothing stored.">
+<meta name="twitter:title" content="AI Shopping Readiness Score: free check for your store (now with Dawn sold-out detection)">
+<meta name="twitter:description" content="Free AI shopping readiness check for Shopify and WooCommerce: robots.txt, product markup, shipping and return data, plus Dawn theme hidden sold-out detection. 0-100 score and fix list, nothing stored.">
 <meta name="twitter:image" content="https://aykutmayali.com/assets/og.png">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="readiness.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Shopping Readiness Score", "url": "https://aykutmayali.com/readiness/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "Free, no-account check of what AI shopping assistants can read on a live store: robots.txt, product markup, return and shipping markup and catalog data. Returns a 0-100 score and a fix list. Nothing stored.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "@id": "https://aykutmayali.com/#person", "name": "Aykut Mayali", "url": "https://aykutmayali.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "AI Shopping Readiness Score", "url": "https://aykutmayali.com/readiness/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "Free, no-account check of what AI shopping assistants can read on a live store: robots.txt, product markup, return and shipping markup, catalog data, and Dawn theme hidden sold-out detection. Returns a 0-100 score and a fix list. Nothing stored.", "dateModified": "2026-12-26", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "@id": "https://aykutmayali.com/#person", "name": "Aykut Mayali", "url": "https://aykutmayali.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does ChatGPT say my in-stock product is sold out?", "acceptedAnswer": {"@type": "Answer", "text": "Dawn-based Shopify themes print 'Sold out' in the raw HTML even when the product is in stock. The text is hidden visually with CSS, but AI crawlers that read raw HTML see it and may conclude the product is unavailable. The fix: edit snippets/price.liquid so the sold-out badge renders only when the variant is actually unavailable."}}, {"@type": "Question", "name": "What does the AI Shopping Readiness Score check?", "acceptedAnswer": {"@type": "Answer", "text": "The score checks 22 items across 6 areas: AI crawler access (robots.txt), product structured data (JSON-LD), return and shipping markup, catalog data depth, discovery files (sitemap, llms.txt), consistency between markup and platform data, and hidden sold-out text detection for Dawn themes."}}]}]}</script>
 </head>
 <body>
 <header class="nav"><div class="wrap navin">
@@ -39,10 +39,10 @@
 <main>
 <section class="wrap hero rt-hero">
   <div>
-    <p class="kicker">Free tool · no account · nothing stored</p>
+    <p class="kicker">Free tool · no account · nothing stored · <strong>now with Dawn sold-out detection</strong></p>
     <h1>Is your store readable by AI shopping assistants?</h1>
     <p class="lead">Paste your store and up to three product pages. In about 20 seconds you get a 0–100 score, what we saw, and a fix list. Run it again after you fix things to see the before and after.</p>
-    <p class="fine">It scores only what is publicly visible on your live pages. It does not predict whether ChatGPT, Gemini, Perplexity or any other assistant will show or recommend your products. <a href="method.html">How scoring works</a>.</p>
+    <p class="fine"><strong>New:</strong> detects hidden "Sold out" text in Dawn-based Shopify themes that makes AI crawlers think in-stock products are unavailable. It scores only what is publicly visible on your live pages. It does not predict whether ChatGPT, Gemini, Perplexity or any other assistant will show or recommend your products. <a href="method.html">How scoring works</a>.</p>
     <p class="rt-scroll-hint"><a href="#rt-tools">Keep your before and after ⬇️</a></p>
     <p class="rt-kit-hint">Free check. Want the fixes done step by step? See the <a href="../ai-shopping-kit/">AI Shopping Readiness Kit</a> →</p>
   </div>
@@ -70,6 +70,12 @@
     <label class="btn btn-s rt-file"><input id="rt-load" type="file" accept="application/json,.json" hidden>Load a saved result</label>
     <button id="rt-clear" class="btn btn-s" type="button">Clear saved baselines</button>
   </div>
+</section>
+
+<section id="faq" class="wrap sec">
+  <h2>Frequently asked questions</h2>
+  <div class="card" style="margin-bottom:1rem"><h3>Why does ChatGPT say my in-stock product is sold out?</h3><p class="muted">Dawn-based Shopify themes print "Sold out" in the raw HTML even when the product is in stock. The text is hidden visually with CSS, but AI crawlers that read raw HTML see it and may conclude the product is unavailable. The check now detects this, and the fix is to edit <code>snippets/price.liquid</code> so the sold-out badge renders only when the variant is actually unavailable. <a href="method.html">See the full method</a>.</p></div>
+  <div class="card" style="margin-bottom:1rem"><h3>What does the AI Shopping Readiness Score check?</h3><p class="muted">The score checks 22 items across 6 areas: AI crawler access (robots.txt), product structured data (JSON-LD), return and shipping markup, catalog data depth, discovery files (sitemap, llms.txt), consistency between markup and platform data, and hidden sold-out text detection for Dawn themes. <a href="method.html">Full method and weights</a>.</p></div>
 </section>
 
 </main>
