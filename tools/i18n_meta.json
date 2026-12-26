@@ -54,5 +54,9 @@
   "claude-code-setup/": {
     "title": "Ekipler için Claude Code kurulumu | Aykut Mayali",
     "description": "Claude Code'u repolarınıza CLAUDE.md, izinler, skill, hook ve MCP ile kurarım; test eder, belgeler ve ekibinizi eğitirim. Sabit fiyat, 2-5 günde teslim."
+  },
+  "gbp-appeal/": {
+    "title": "GBP İtiraz Ön Kontrolü: Tek İtirazdan Önce Kontrol Et | Aykut Mayali",
+    "description": "Ücretsiz Google İşletme Profili itiraz ön kontrolü. İtirazınızı göndermeden önce neyi düzeltmeniz gerektiğini görün. Tarayıcınızda çalışır, belge yüklenmez."
   }
 }
