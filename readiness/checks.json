@@ -1,13 +1,14 @@
 {
   "spec": "ai-shopping-readiness",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "homepage": "https://aykutmayali.com/readiness/method.html",
   "notes": [
     "Single source of truth for the AI Shopping Readiness Score web tool and the Live Storefront AI Access Check skill (v1.1).",
     "Scores only what a plain, read-only GET of the public pages shows. It does not predict whether any AI assistant will show, rank or recommend a store.",
     "Statuses: pass, partial, fail, unverified, na. unverified and na are removed from both earned and available points.",
-    "score = round(100 * earned / available). No score is shown when coverage (available / 100) is below min_coverage."
+    "score = round(100 * earned / available). No score is shown when coverage (available / 100) is below min_coverage.",
+    "v1.1.0 (Dec 2026): Added T-03 check for hidden 'Sold out' text in Dawn-based Shopify themes."
   ],
   "user_agent": {
     "token": "AykutReadinessCheck",
@@ -71,7 +72,7 @@
     {"id": "P", "name": "Return & shipping markup", "max": 15},
     {"id": "D", "name": "Catalog data depth", "max": 20},
     {"id": "F", "name": "Discovery files", "max": 10},
-    {"id": "T", "name": "Consistency", "max": 10}
+    {"id": "T", "name": "Consistency", "max": 13}
   ],
   "checks": [
     {"id": "A-01", "layer": "A", "max": 12, "name": "AI search and user agents allowed on the homepage",
@@ -162,7 +163,11 @@
     {"id": "T-02", "layer": "T", "max": 5, "name": "Name and price are in the HTML without JavaScript",
      "reads": "server-sent HTML of each product page, scripts removed",
      "rule": "Half if the product name appears in visible text, half if the price does.",
-     "skill_codes": ["CONS_PRICE_NOT_VISIBLE", "CONS_NAME", "CONS_LITTLE_TEXT"], "fix": "server-render"}
+     "skill_codes": ["CONS_PRICE_NOT_VISIBLE", "CONS_NAME", "CONS_LITTLE_TEXT"], "fix": "server-render"},
+    {"id": "T-03", "layer": "T", "max": 3, "name": "No hidden 'Sold out' text when product is in stock (Dawn theme check)",
+     "reads": "server-sent HTML of each product page plus JSON-LD availability",
+     "rule": "Fail if the raw HTML contains 'Sold out' badge text while JSON-LD offers show InStock. Common in Dawn-based Shopify themes where the badge is always rendered and hidden with CSS. Pass if the product is actually unavailable, or if no hidden sold-out text is found.",
+     "skill_codes": ["CONS_DAWN_SOLDOUT_HIDDEN"], "fix": "dawn-soldout-fix"}
   ],
   "products": {
     "teaser": {"name": "Free AI Shopping Quick Skill", "url": "https://github.com/aykutmayali/ai-shopping-quick-skill", "price": "Free"},
@@ -191,6 +196,7 @@
     "head-tags": {"title": "Add a canonical link and meta description", "how": "Most themes do this; check the homepage <head>.", "products": ["live-skill"]},
     "platform-endpoint": {"title": "Keep your platform's machine-readable endpoint reachable", "how": "Shopify serves /.well-known/ucp automatically; WooCommerce's Store API must not be blocked.", "products": ["shopify-set"]},
     "parity": {"title": "Make markup price and stock match your store", "how": "Stale theme markup or a cache can show a different price or stock than the store. Fix the theme or app that outputs the JSON-LD.", "products": ["live-skill", "shopify-set"]},
-    "server-render": {"title": "Put name and price in the page HTML", "how": "If the name or price only appears after JavaScript runs, many crawlers miss it. This is a theme or app issue.", "products": ["kit"]}
+    "server-render": {"title": "Put name and price in the page HTML", "how": "If the name or price only appears after JavaScript runs, many crawlers miss it. This is a theme or app issue.", "products": ["kit"]},
+    "dawn-soldout-fix": {"title": "Remove hidden 'Sold out' text from in-stock products (Dawn theme)", "how": "Dawn-based Shopify themes render both 'Sale' and 'Sold out' badges in the HTML and use CSS to show only the relevant one. AI crawlers that read raw HTML see 'Sold out' even when the product is in stock. Edit snippets/price.liquid to render the sold-out badge only when available == false: wrap the badge span in {% unless available %}...{% endunless %} so it appears only when the variant is unavailable.", "products": ["kit", "shopify-set"]}
   }
 }

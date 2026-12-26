@@ -1,0 +1,80 @@
+<!doctype html>
+<!--
+  Test fixture: Dawn theme with the sold-out bug FIXED.
+  
+  This simulates a Dawn-based Shopify theme product page where:
+  - JSON-LD says the product is InStock
+  - The add-to-cart button is enabled
+  - The "Sold out" badge is NOT rendered because available == true
+  
+  The T-03 check should PASS on this page.
+  
+  Fix applied: In snippets/price.liquid, the sold-out badge is wrapped in
+  {% unless available %}...{% endunless %} so it only renders when needed.
+  
+  Original Dawn code (buggy):
+    {%- if show_badges -%}
+      <span class="badge price__badge-sale">{{ 'products.product.on_sale' | t }}</span>
+      <span class="badge price__badge-sold-out">{{ 'products.product.sold_out' | t }}</span>
+    {%- endif -%}
+  
+  Fixed code:
+    {%- if show_badges -%}
+      {%- if compare_at_price > price -%}
+        <span class="badge price__badge-sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- endif -%}
+      {%- unless available -%}
+        <span class="badge price__badge-sold-out">{{ 'products.product.sold_out' | t }}</span>
+      {%- endunless -%}
+    {%- endif -%}
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example In-Stock Product - Dawn Theme Fixed</title>
+  <style>
+    .price__badge-sold-out { display: none; }
+    .price--sold-out .price__badge-sold-out { display: inline-block; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Example Widget",
+    "description": "A test widget showing the Dawn fix applied",
+    "image": "https://example.com/widget.jpg",
+    "brand": {"@type": "Brand", "name": "Test Brand"},
+    "offers": {
+      "@type": "Offer",
+      "price": "29.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://example.com/products/widget"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Example Widget</h1>
+    <p>A test widget showing the Dawn fix applied.</p>
+    
+    <!-- FIXED: Sold-out badge is NOT rendered because available == true -->
+    <div class="price price--show-badge">
+      <div class="price__container">
+        <div class="price__regular">
+          <span class="price-item price-item--regular">$29.99</span>
+        </div>
+      </div>
+      <!-- No badges rendered for this in-stock, non-sale product -->
+    </div>
+    
+    <!-- Add to cart is enabled because product is actually in stock -->
+    <form>
+      <button type="submit" class="product-form__submit button button--primary">
+        Add to cart
+      </button>
+    </form>
+  </main>
+</body>
+</html>

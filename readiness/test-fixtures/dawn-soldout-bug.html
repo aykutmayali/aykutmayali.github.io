@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  Test fixture: Dawn theme hidden "Sold out" bug.
+  
+  This simulates a Dawn-based Shopify theme product page where:
+  - JSON-LD says the product is InStock
+  - The add-to-cart button is enabled
+  - BUT the raw HTML contains "Sold out" text hidden by CSS
+  
+  The T-03 check should FAIL on this page.
+  
+  Reference: https://www.reddit.com/r/shopify/comments/1yppp52/psa_dawnbased_themes_print_sold_out_in_the_html/
+  Source: Shopify Dawn theme snippets/price.liquid
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example In-Stock Product - Dawn Theme Bug Demo</title>
+  <style>
+    .price__badge-sold-out { display: none; }
+    .price--sold-out .price__badge-sold-out { display: inline-block; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Example Widget",
+    "description": "A test widget for demonstrating the Dawn sold-out bug",
+    "image": "https://example.com/widget.jpg",
+    "brand": {"@type": "Brand", "name": "Test Brand"},
+    "offers": {
+      "@type": "Offer",
+      "price": "29.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://example.com/products/widget"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Example Widget</h1>
+    <p>A test widget for demonstrating the Dawn sold-out bug.</p>
+    
+    <!-- Dawn price.liquid structure: both badges always rendered, CSS controls visibility -->
+    <div class="price price--show-badge">
+      <div class="price__container">
+        <div class="price__regular">
+          <span class="price-item price-item--regular">$29.99</span>
+        </div>
+      </div>
+      <!-- BUG: These badges are ALWAYS in the HTML, hidden by CSS when not applicable -->
+      <span class="badge price__badge-sale color-scheme-1">
+        Sale
+      </span>
+      <span class="badge price__badge-sold-out color-scheme-2">
+        Sold out
+      </span>
+    </div>
+    
+    <!-- Add to cart is enabled because product is actually in stock -->
+    <form>
+      <button type="submit" class="product-form__submit button button--primary">
+        Add to cart
+      </button>
+    </form>
+  </main>
+</body>
+</html>

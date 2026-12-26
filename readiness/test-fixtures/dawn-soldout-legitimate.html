@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  Test fixture: Dawn theme with legitimate sold-out status.
+  
+  This simulates a Dawn-based Shopify theme product page where:
+  - JSON-LD says the product is OutOfStock
+  - The add-to-cart button is disabled
+  - The "Sold out" badge IS rendered and visible
+  
+  The T-03 check should PASS on this page (not a false positive).
+  The product is legitimately sold out, so showing "Sold out" is correct.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Sold-Out Product - Dawn Theme Legitimate</title>
+  <style>
+    .price__badge-sold-out { display: none; }
+    .price--sold-out .price__badge-sold-out { display: inline-block; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Example Widget (Sold Out)",
+    "description": "A test widget that is legitimately sold out",
+    "image": "https://example.com/widget.jpg",
+    "brand": {"@type": "Brand", "name": "Test Brand"},
+    "offers": {
+      "@type": "Offer",
+      "price": "29.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/OutOfStock",
+      "url": "https://example.com/products/widget"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Example Widget (Sold Out)</h1>
+    <p>A test widget that is legitimately sold out.</p>
+    
+    <!-- Product is sold out, so price--sold-out class is applied -->
+    <div class="price price--sold-out price--show-badge">
+      <div class="price__container">
+        <div class="price__regular">
+          <span class="price-item price-item--regular">$29.99</span>
+        </div>
+      </div>
+      <!-- Sold-out badge is correctly rendered and visible for this product -->
+      <span class="badge price__badge-sold-out color-scheme-2">
+        Sold out
+      </span>
+    </div>
+    
+    <!-- Add to cart is DISABLED because product is out of stock -->
+    <form>
+      <button type="submit" class="product-form__submit button button--primary" disabled>
+        Sold out
+      </button>
+    </form>
+  </main>
+</body>
+</html>
