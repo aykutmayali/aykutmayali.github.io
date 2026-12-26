@@ -60,7 +60,7 @@
     "description": "Ücretsiz Google İşletme Profili itiraz ön kontrolü. İtirazınızı göndermeden önce neyi düzeltmeniz gerektiğini görün. Tarayıcınızda çalışır, belge yüklenmez."
   },
   "agentshop-eval/": {
-    "title": "AgentShop Eval: Yapay Zekâ Alışveriş Ajanları Shopify Mağazan Hakkında Ne Diyor? | Aykut Mayali",
-    "description": "ChatGPT, Perplexity ve Shopify UCP MCP gibi yapay zekâ alışveriş ajanlarının söylediklerini gerçek ürün verilerinle karşılaştıran açık kaynak değerlendirme. Ücretsiz repo veya 199 $ sizin için yapılan denetim."
+    "title": "AgentShop Eval: Yapay Zekâ Ajanları Shopify Mağazanızdan Ne Okuyor? | Aykut Mayali",
+    "description": "Yapay zekâ alışveriş ajanlarının Shopify mağazanızdan okuduğu verilerin (UCP MCP, Storefront API, herkese açık sayfalar) ürün dışa aktarmanızla eşleşip eşleşmediğini kontrol eden açık kaynak araç. Ücretsiz repo veya 199 $ denetim."
   }
 }
