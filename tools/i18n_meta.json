@@ -58,5 +58,9 @@
   "gbp-appeal/": {
     "title": "GBP İtiraz Ön Kontrolü: Tek İtirazdan Önce Kontrol Et | Aykut Mayali",
     "description": "Ücretsiz Google İşletme Profili itiraz ön kontrolü. İtirazınızı göndermeden önce neyi düzeltmeniz gerektiğini görün. Tarayıcınızda çalışır, belge yüklenmez."
+  },
+  "agentshop-eval/": {
+    "title": "AgentShop Eval: Yapay Zekâ Alışveriş Ajanları Shopify Mağazan Hakkında Ne Diyor? | Aykut Mayali",
+    "description": "ChatGPT, Perplexity ve Shopify UCP MCP gibi yapay zekâ alışveriş ajanlarının söylediklerini gerçek ürün verilerinle karşılaştıran açık kaynak değerlendirme. Ücretsiz repo veya 199 $ sizin için yapılan denetim."
   }
 }

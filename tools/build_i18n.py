@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://aykutmayali.com/"
 # English pages with a Turkish twin (path relative to site root; "" = home)
 PAGES = ["", "ai-shopping-kit/", "ls-exit/", "retrace-exit/", "is-audit-workspace/",
-         "trade-tax-agent-env/", "etsy-beauty-trackers/", "cnc-quote-workbook/", "cnc-hourly-rate-calculator/", "leftoff/", "leftoff/handoff/", "products/", "whatsapp-asistani/", "claude-code-setup/", "gbp-appeal/"]
+         "trade-tax-agent-env/", "etsy-beauty-trackers/", "cnc-quote-workbook/", "cnc-hourly-rate-calculator/", "leftoff/", "leftoff/handoff/", "products/", "whatsapp-asistani/", "claude-code-setup/", "gbp-appeal/", "agentshop-eval/"]
 # English-only pages that still belong in the sitemap
 EXTRA = ["leftoff/privacy/", "leftoff/alternatives/", "guides/", "guides/chatgpt-maximum-length-conversation/", "guides/how-to-quote-cnc-machining/", "guides/machine-shop-hourly-rate/", "guides/google-business-profile-suspended-before-appeal/", "guides/gbp-appeal-documents-checklist/", "guides/gbp-appeal-rejected-additional-review/", "guides/service-area-vs-storefront-gbp-suspension/", "guides/virtual-office-signage-llc-gbp-suspension/", "readiness/", "readiness/method.html", "readiness/about.html", "readiness/terms.html"]
 # External pages served on this domain from other repos (no local source file)
