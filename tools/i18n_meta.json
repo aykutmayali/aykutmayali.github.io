@@ -1,18 +1,18 @@
 {
   "": {
-    "title": "Aykut Mayali | Etsy ve Shopify Satıcıları için AI Alışveriş Hazırlık Araçları ve Dijital Ürünler",
-    "description": "Ücretsiz AI Alışveriş Hazırlık Skoru, mağazanı ChatGPT, Gemini ve Perplexity'nin okuyabileceği hale getiren Gumroad skill setleri ve rehberler. Ayrıca geçiş tarayıcıları ve canlıya çıkış incelemeleri."
+    "title": "Aykut Mayali | Etsy ve Shopify için AI Alışveriş Araçları",
+    "description": "Ücretsiz AI Alışveriş Hazırlık Skoru, skill setleri ve rehberlerle Etsy ve Shopify mağazanı ChatGPT, Gemini ve Perplexity'nin okuyabileceği hale getir."
   },
   "ai-shopping-kit/": {
-    "title": "AI Shopping Readiness Kit: Etsy ve Shopify satıcıları için | Aykut Mayali",
-    "description": "Etsy veya Shopify ürün verini ChatGPT, Gemini ve Perplexity gibi AI alışveriş asistanlarına hazırla: 24 sayfalık rehber, kontrol listesi, denetim tablosu ve hazır şablonlar. 19 $'dan başlayan fiyatlarla."
+    "title": "AI Shopping Readiness Kit: Etsy ve Shopify için | Aykut Mayali",
+    "description": "Etsy veya Shopify ürün verini ChatGPT, Gemini ve Perplexity alışverişine hazırla: 24 sayfalık rehber, kontrol listesi, denetim tablosu, şablonlar. 19 $'dan."
   },
   "ls-exit/": {
     "title": "LS Exit: Lemon Squeezy'den geçiş | Aykut Mayali",
     "description": "Abonelikleri ve lisans anahtarlarını bozmadan 31 Mart 2027'den önce Lemon Squeezy'den çık. Ücretsiz açık kaynak tarayıcı ve geçiş desteği."
   },
   "retrace-exit/": {
-    "title": "Retrace Exit: Stackify Retrace'ten OpenTelemetry'ye | Aykut Mayali",
+    "title": "Retrace Exit: Retrace'ten OpenTelemetry'ye | Aykut Mayali",
     "description": "Retrace 31 Mart 2027'de kapanıyor. .NET ve IIS uygulamalarını ücretsiz tarayıcı ve planlı bir geçişle OpenTelemetry'ye taşı."
   },
   "is-audit-workspace/": {
@@ -32,16 +32,16 @@
     "description": "ChatGPT ya da Claude sohbet sınırına mı takıldın? LeftOff hedefi, izinleri, doğrulanmış adımları ve sıradaki işi kaydeder, tek tıkla yeni sohbette devam ettirir."
   },
   "products/": {
-    "title": "AI Alışveriş Hazırlık Araçları, Agent Skill Setleri ve Dijital Ürünler | Aykut Mayali",
-    "description": "Ücretsiz AI Alışveriş Hazırlık Skoru, Etsy ve Shopify satıcıları için Gumroad skill setleri, geçiş tarayıcıları ve canlıya çıkış incelemeleri. Mağazanı ChatGPT ve AI asistanların okuyabileceği hale getir."
+    "title": "Araçlar, Skill Setleri ve Dijital Ürünler | Aykut Mayali",
+    "description": "Ücretsiz AI Alışveriş Hazırlık Skoru, Etsy ve Shopify skill setleri, CNC çalışma kitapları, Claude Code ve WhatsApp asistanı kurulumları, canlıya çıkış incelemeleri."
   },
   "cnc-quote-workbook/": {
-    "title": "CNC İş Atölyesi Teklif ve Makine Saat Ücreti Çalışma Kitabı (Excel + Google Sheets) | Aykut Mayali",
-    "description": "Gerçek makine saat ücretini hesapla, bir parçayı beş adet kademesinde fiyatla ve temiz bir teklif gönder. CNC iş atölyeleri için Excel ve Google Sheets çalışma kitabı."
+    "title": "CNC Teklif ve Saat Ücreti Çalışma Kitabı | Aykut Mayali",
+    "description": "Gerçek makine saat ücretini hesapla, parçayı beş adet kademesinde fiyatla ve temiz teklif gönder. CNC atölyeleri için Excel ve Google Sheets çalışma kitabı."
   },
   "cnc-hourly-rate-calculator/": {
-    "title": "Makine Atölyesi Saat Ücreti Hesaplayıcı (Ücretsiz, Çevrimiçi + Excel) | Aykut Mayali",
-    "description": "Ücretsiz çevrimiçi CNC makine saat ücreti hesaplayıcı: hedef marjına göre makine başına gerçek maliyet ve satış ücreti. Ücretsiz Excel ve Google Sheets sürümü de var."
+    "title": "Makine Atölyesi Saat Ücreti Hesaplayıcı | Aykut Mayali",
+    "description": "Ücretsiz CNC makine saat ücreti hesaplayıcı: hedef marjına göre makine başına gerçek maliyet ve satış ücreti. Ücretsiz Excel ve Google Sheets sürümü de var."
   },
   "leftoff/handoff/": {
     "title": "Ücretsiz ChatGPT Aktarma Promptu: Yeni Sohbette Devam Et",
@@ -52,7 +52,7 @@
     "description": "Kliniğinizin, salonunuzun ya da dükkânınızın WhatsApp hattı fiyat, saat ve randevu sorularını gece gündüz yanıtlasın. Kurulum bir haftada, sizin hesabınızda."
   },
   "claude-code-setup/": {
-    "title": "Ekipler için Claude Code kurulumu: sabit fiyat, test ve eğitim | Aykut Mayali",
+    "title": "Ekipler için Claude Code kurulumu | Aykut Mayali",
     "description": "Claude Code'u repolarınıza CLAUDE.md, izinler, skill, hook ve MCP ile kurarım; test eder, belgeler ve ekibinizi eğitirim. Sabit fiyat, 2-5 günde teslim."
   }
 }
