@@ -33,6 +33,10 @@
 - [Claude Code Team Setup](https://aykutmayali.com/claude-code-setup/): Fixed-price Claude Code setup for software teams: CLAUDE.md, permissions, skills, hooks, subagents and MCP connections on your repos, each part tested, documented and handed over with team training. Starter USD 249, Team USD 749, Audit USD 399. Independent service, not affiliated with Anthropic.
 - [Claude Code Team Setup Kit](https://aykutmayali.gumroad.com/l/claude-code-setup-kit): Do-it-yourself version of the setup, USD 29 on Gumroad: PreToolUse/PostToolUse hooks (block force-push, rm -rf in any spelling, reading or committing .env and key files; run tests after every edit), settings.json permission rules, a 22-check verify script, CLAUDE.md template, installer, 50 tests and an 11-page PDF guide. Node 18+, no dependencies.
 
+## TikTok LIVE games (Turkish)
+
+- [Plakanı Yaz and Takı Töreni](https://aykutmayali.com/tiktok-canli-yayin-oyunlari/): Two interactive TikTok LIVE games in Turkish that viewers play with comments, likes and gifts. Plakanı Yaz: viewers type their province's plate number and 81 provinces fight over the map of Turkey (USD 9.99, https://aykutmayali.gumroad.com/l/plakani-yaz). Takı Töreni: a wedding game where gifts become gold for the bride's or the groom's side (USD 9.99, https://aykutmayali.gumroad.com/l/taki-toreni). Both for USD 14.99 (https://aykutmayali.gumroad.com/l/tiktok-oyun-paketi). One-time payment, Windows 10/11 and macOS 13+, streams must run from a computer (TikTok LIVE Studio, OBS or Streamlabs). Not affiliated with TikTok.
+
 ## Other products
 
 - [Beauty & Self-Care Trackers](https://aykutmayali.com/etsy-beauty-trackers/): Spreadsheet trackers for beauty inventory and project pan, a curly hair journal and a Sunday Reset kit.

@@ -62,5 +62,9 @@
   "agentshop-eval/": {
     "title": "AgentShop Eval: Yapay Zekâ Ajanları Shopify Mağazanızdan Ne Okuyor? | Aykut Mayali",
     "description": "Yapay zekâ alışveriş ajanlarının Shopify mağazanızdan okuduğu verilerin (UCP MCP, Storefront API, herkese açık sayfalar) ürün dışa aktarmanızla eşleşip eşleşmediğini kontrol eden açık kaynak araç. Ücretsiz repo veya 199 $ denetim."
+  },
+  "tiktok-canli-yayin-oyunlari/": {
+    "title": "TikTok Canlı Yayın Oyunları: Plakanı Yaz, Takı Töreni",
+    "description": "İzleyicilerin yorum, beğeni ve hediyeyle oynadığı iki Türkçe TikTok canlı yayın oyunu: 81 ilin harita kapışması ve takı yarışı. Tek seferlik 9,99 $’dan."
   }
 }
