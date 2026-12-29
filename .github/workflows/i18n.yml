@@ -17,13 +17,26 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install beautifulsoup4
-      - run: python3 tools/build_i18n.py
-      - name: Commit if changed
+      - name: Build, commit and push if changed
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Another push can land while this job runs, which makes git reject ours.
+          # Rebuild on the newest commit and try again instead of failing.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            python3 tools/build_i18n.py
             git add -A tr sitemap.xml '*.html'
+            if git diff --cached --quiet; then
+              echo "Turkish pages and sitemap are already up to date"
+              exit 0
+            fi
             git commit -m "Rebuild Turkish pages and sitemap"
-            git push
-          fi
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            echo "Push $attempt was rejected, rebuilding on the newest commit"
+            sleep 5
+          done
+          exit 1
