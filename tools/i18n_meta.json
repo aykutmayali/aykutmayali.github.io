@@ -70,5 +70,9 @@
   "games/pace/": {
     "title": "PACE-A Alıştırması: Pilot Yetenek Oyunları | Aykut Mayali",
     "description": "PACE-A benzeri pilot yetenek testleri için ücretsiz alıştırma: küp döndürme, çeviklik, işitsel-görsel hafıza, sayı dizisi, çoklu görev, yön bulma, dikkat."
+  },
+  "games/": {
+    "title": "Ücretsiz Tarayıcı Oyunları | Aykut Mayali",
+    "description": "Ücretsiz tarayıcı oyunları: PACE-A benzeri pilot yetenek alıştırması ve Texas Hold’em poker atölyesi. Üyelik yok, Türkçe ve İngilizce."
   }
 }

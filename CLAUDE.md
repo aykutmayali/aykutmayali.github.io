@@ -16,7 +16,7 @@ Bu klasör ortak takip sisteminin bir parçası. Genel kurallar, zamanlanmış g
 - `readiness/`: AI Shopping Readiness aracı (`app.js`, `checks.json`, `config.js`, `readiness.css`, `index.html`) ve `method.html`, `about.html`, `terms.html`.
 - `leftoff/`: LeftOff sayfası (`index.html`, `og.png`, `media/`, `privacy/`). Kod ayrı repoda (`aykutmayali/chatGpt-assistant`).
 - Ürün alt klasörleri (her biri kendi `index.html`'i ve görselleriyle): `ai-shopping-kit/`, `ls-exit/`, `retrace-exit/`, `is-audit-workspace/`, `trade-tax-agent-env/`, `etsy-beauty-trackers/`, `cnc-quote-workbook/` (görseller: cover, customer-quote, machine-rates, quantity-breaks), `cnc-hourly-rate-calculator/`, `whatsapp-asistani/`, `claude-code-setup/` (Claude Code ekip kurulumu hizmeti; Başlangıç 249 $ / 7.500 TL, Ekip 749 $ / 22.500 TL, Denetim 399 $ / 12.000 TL; ilk 3 ekibe %30 lansman indirimi), `tiktok-canli-yayin-oyunlari/` (Plakanı Yaz 9,99 $, Takı Töreni 9,99 $, ikili paket 14,99 $; satış Gumroad’da, metin kaynağı "TikTok oyunları satış kiti").
-- `games/`: `pokergame/` (eski adres `/pokergame/`; kaynak artık burada) ve `pace/` (PACE-A benzeri resmi olmayan alıştırma oyunları; mantık `pace.js`, metinler `TR ? tr : en`).
+- `games/`: `index.html` (oyun menüsü; yeni oyun eklenince kart ekle), `pokergame/` (eski adres `/pokergame/`; kaynak artık burada) ve `pace/` (PACE-A benzeri resmi olmayan alıştırma oyunları; mantık `pace.js`, metinler `TR ? tr : en`).
 - `tr/`: otomatik üretilen Türkçe sayfalar. **Elle düzenlenmez**; değişiklik İngilizce kaynakta yapılıp betik yeniden çalıştırılır.
 
 ## Nasıl çalışır / nasıl çalıştırılır
