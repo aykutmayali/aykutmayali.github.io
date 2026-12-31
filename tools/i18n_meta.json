@@ -66,5 +66,9 @@
   "tiktok-canli-yayin-oyunlari/": {
     "title": "TikTok Canlı Yayın Oyunları: Plakanı Yaz, Takı Töreni",
     "description": "İzleyicilerin yorum, beğeni ve hediyeyle oynadığı iki Türkçe TikTok canlı yayın oyunu: 81 ilin harita kapışması ve takı yarışı. Tek seferlik 9,99 $’dan."
+  },
+  "games/pace/": {
+    "title": "PACE-A Alıştırması: Pilot Yetenek Oyunları | Aykut Mayali",
+    "description": "PACE-A benzeri pilot yetenek testleri için ücretsiz alıştırma: küp döndürme, çeviklik, işitsel-görsel hafıza, sayı dizisi, çoklu görev, yön bulma, dikkat."
   }
 }

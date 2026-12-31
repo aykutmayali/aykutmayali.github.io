@@ -172,6 +172,16 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/tiktok-canli-yayin-oyunlari/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/tiktok-canli-yayin-oyunlari/"/>
   </url>
+  <url><loc>https://aykutmayali.com/games/pace/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/pace/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/pace/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/pace/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/tr/games/pace/</loc><lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/pace/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/pace/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/pace/"/>
+  </url>
   <url><loc>https://aykutmayali.com/leftoff/privacy/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aykutmayali.com/leftoff/alternatives/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://aykutmayali.com/guides/</loc><lastmod>2026-12-26</lastmod></url>
@@ -187,5 +197,5 @@
   <url><loc>https://aykutmayali.com/readiness/method.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://aykutmayali.com/readiness/about.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aykutmayali.com/readiness/terms.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aykutmayali.com/launch-audit/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aykutmayali.com/launch-audit/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

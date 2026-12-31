@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PACE-A Practice: Pilot Aptitude Games | Aykut Mayali</title>
+<meta name="description" content="Free browser practice for pilot aptitude tests like PACE-A: cube rotation, agility, audio-visual memory, digit span, multitasking, orientation, attention.">
+<link rel="canonical" href="https://aykutmayali.com/games/pace/">
+<link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/pace/">
+<link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/pace/">
+<link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/pace/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aykut Mayali">
+<meta property="og:title" content="PACE-A Practice: Pilot Aptitude Games | Aykut Mayali">
+<meta property="og:description" content="Free browser practice for pilot aptitude tests like PACE-A: cube rotation, agility, audio-visual memory, digit span, multitasking, orientation, attention.">
+<meta property="og:url" content="https://aykutmayali.com/games/pace/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+#menu{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+#menu .card{display:flex;flex-direction:column;gap:.5rem}
+#menu button{margin-top:auto;align-self:flex-start}
+.pg button{cursor:pointer;font-family:inherit}
+.pg button.btn-s{background:transparent}
+#play{margin:2rem 0;text-align:center;touch-action:manipulation}
+#play[hidden],#menu[hidden]{display:none}
+#stage{min-height:16rem;margin:1rem 0}
+#stage canvas{max-width:100%;background:#020617;border:1px solid #334155;border-radius:.75rem}
+.big{font-size:4rem;font-weight:700;font-variant-numeric:tabular-nums;margin:2rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.75rem 0}
+.row .btn{min-width:4rem;justify-content:center}
+.cells{display:grid;gap:4px;justify-content:center;margin:1rem auto}
+.cells button,.cells span{width:100%;min-width:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid #334155;border-radius:.4rem;background:#020617;color:#f1f5f9;font-size:1.4rem;padding:0}
+button.sel,.cells button.sel{background:#10b981;color:#020617}
+.cells span.occ{background:#dc2626}
+#stage input{padding:.6rem .7rem;border-radius:.5rem;border:1px solid #334155;background:#020617;color:#f1f5f9;font:inherit;font-size:1.5rem;text-align:center;max-width:100%}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PACE-A Practice Games", "url": "https://aykutmayali.com/games/pace/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "tr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aykut Mayali", "item": "https://aykutmayali.com/"}, {"@type": "ListItem", "position": 2, "name": "PACE-A Practice", "item": "https://aykutmayali.com/games/pace/"}]}]}</script>
+</head>
+<body class="lang-en">
+<header class="nav"><div class="wrap navin">
+  <a href="../../" class="brand">Aykut Mayali<span class="acc">.</span></a>
+  <nav class="links">
+    <a href="../../products/" data-en="Products" data-tr="Ürünler">Products</a>
+    <a href="../pokergame/">Poker</a>
+    <a href="../../#contact" data-en="Contact" data-tr="İletişim">Contact</a>
+  </nav>
+  <div class="langs"><button id="btn-en" class="lb on" type="button">EN</button><button id="btn-tr" class="lb" type="button">TR</button></div>
+</div></header>
+<main class="wrap pg">
+  <h1 data-en="PACE-A practice games" data-tr="PACE-A alıştırma oyunları">PACE-A practice games</h1>
+  <p data-en="Seven short computer exercises for the skills pilot aptitude tests measure: hand-eye coordination, memory, spatial perception, attention and multitasking. Use a keyboard if you can, and turn the sound on." data-tr="Pilot yetenek testlerinin ölçtüğü beceriler için yedi kısa bilgisayar alıştırması: el-göz koordinasyonu, hafıza, uzamsal algı, dikkat ve çoklu görev. Mümkünse klavye kullanın ve sesi açın.">Seven short computer exercises for the skills pilot aptitude tests measure: hand-eye coordination, memory, spatial perception, attention and multitasking. Use a keyboard if you can, and turn the sound on.</p>
+  <p class="hint" data-en="Unofficial practice. Not affiliated with or endorsed by Turkish Airlines or any test provider. These are original exercises based on public descriptions; the real test differs, and a score here does not predict your result." data-tr="Resmi olmayan alıştırmadır. Türk Hava Yolları veya herhangi bir test sağlayıcısıyla bağlantılı ya da onaylı değildir. Herkese açık anlatımlara dayanan özgün alıştırmalardır; gerçek test farklıdır ve buradaki puan sonucunuzu göstermez.">Unofficial practice. Not affiliated with or endorsed by Turkish Airlines or any test provider. These are original exercises based on public descriptions; the real test differs, and a score here does not predict your result.</p>
+  <div id="menu"></div>
+  <section id="play" class="card" hidden>
+    <h2 id="title"></h2>
+    <div id="stage" aria-live="polite"></div>
+    <button type="button" id="back" class="btn btn-s" data-en="Back to all games" data-tr="Tüm oyunlara dön">Back to all games</button>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  © 2026 Aykut Mayali · <a href="mailto:hello@aykutmayali.com">hello@aykutmayali.com</a> · <a href="https://github.com/aykutmayali">GitHub</a> · <a href="https://linkedin.com/in/aykutmayali">LinkedIn</a>
+</div></footer>
+<script src="../../assets/lang.js"></script>
+<script src="pace.js" defer></script>
+<script src="../../assets/track.js" defer></script>
+<script src="../../assets/ga.js" defer></script>
+</body>
+</html>
