@@ -74,5 +74,17 @@
   "games/": {
     "title": "Ücretsiz Tarayıcı Oyunları | Aykut Mayali",
     "description": "Ücretsiz tarayıcı oyunları: PACE-A benzeri pilot yetenek alıştırması ve Texas Hold’em poker atölyesi. Üyelik yok, Türkçe ve İngilizce."
+  },
+  "games/dual-n-back/": {
+    "title": "Dual N-Back: Ücretsiz Çalışma Belleği Oyunu | Aykut Mayali",
+    "description": "Tarayıcıda ücretsiz dual n-back: N tur önceki kare konumunu ve söylenen harfi eşleştirin. 1-4 seviye, Türkçe ve İngilizce."
+  },
+  "games/mental-math/": {
+    "title": "Pilot Zihinden Hesap: Hız, Mesafe, Süre, Yakıt | Aykut Mayali",
+    "description": "Pilot yetenek testleri için ücretsiz zihinden hesap alıştırması: süreye karşı hız, mesafe, süre, yakıt ve alçalma soruları."
+  },
+  "games/tracking/": {
+    "title": "Hedef Takibi: El-Göz Koordinasyonu Oyunu | Aykut Mayali",
+    "description": "Pilot yetenek testleri için ücretsiz hedef takibi: uyarı lambasını izlerken nişangâhı fare, dokunma, ok tuşları veya joystick ile hedefte tutun."
   }
 }

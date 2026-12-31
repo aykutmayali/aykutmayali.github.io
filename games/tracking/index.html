@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target Tracking: Hand-Eye Coordination Game | Aykut Mayali</title>
+<meta name="description" content="Free target tracking practice for pilot aptitude tests: keep the sight on a moving target with mouse, touch, arrow keys or joystick while watching a warning light.">
+<link rel="canonical" href="https://aykutmayali.com/games/tracking/">
+<link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/tracking/">
+<link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/tracking/">
+<link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/tracking/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aykut Mayali">
+<meta property="og:title" content="Target Tracking: Hand-Eye Coordination Game | Aykut Mayali">
+<meta property="og:description" content="Free target tracking practice for pilot aptitude tests: keep the sight on a moving target with mouse, touch, arrow keys or joystick while watching a warning light.">
+<meta property="og:url" content="https://aykutmayali.com/games/tracking/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.pg{text-align:center}
+.pg button,.pg select{cursor:pointer;font-family:inherit}
+.pg button.btn-s{background:transparent}
+.pg select,.pg input{padding:.6rem .7rem;border-radius:.5rem;border:1px solid #334155;background:#020617;color:#f1f5f9;font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;margin:.75rem 0}
+.big{font-size:2.5rem;font-weight:700;font-variant-numeric:tabular-nums;margin:1.5rem 0;min-height:1.6em}
+#game[hidden]{display:none}
+#screen{max-width:100%;touch-action:none;background:#020617;border:1px solid #334155;border-radius:.75rem}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Target tracking", "url": "https://aykutmayali.com/games/tracking/", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "tr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aykut Mayali", "item": "https://aykutmayali.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://aykutmayali.com/games/"}, {"@type": "ListItem", "position": 3, "name": "Target tracking", "item": "https://aykutmayali.com/games/tracking/"}]}]}</script>
+</head>
+<body class="lang-en">
+<header class="nav"><div class="wrap navin">
+  <a href="../../" class="brand">Aykut Mayali<span class="acc">.</span></a>
+  <nav class="links">
+    <a href="../" data-en="Games" data-tr="Oyunlar">Games</a>
+    <a href="../../products/" data-en="Products" data-tr="Ürünler">Products</a>
+    <a href="../../#contact" data-en="Contact" data-tr="İletişim">Contact</a>
+  </nav>
+  <div class="langs"><button id="btn-en" class="lb on" type="button">EN</button><button id="btn-tr" class="lb" type="button">TR</button></div>
+</div></header>
+<main class="wrap pg">
+  <h1 data-en="Target tracking" data-tr="Hedef takibi">Target tracking</h1>
+  <p data-en="60 seconds. Keep the ring on the moving dot with a mouse, finger, arrow keys or a joystick. The sight drifts, so keep correcting. When the light turns red, press Space, the warning button or joystick button 1." data-tr="60 saniye. Halkayı fare, parmak, ok tuşları veya joystick ile hareketli noktanın üzerinde tutun. Nişangâh kayar, sürekli düzeltin. Lamba kırmızı olunca Boşluk tuşuna, uyarı düğmesine veya joystick 1. düğmesine basın.">60 seconds. Keep the ring on the moving dot with a mouse, finger, arrow keys or a joystick. The sight drifts, so keep correcting. When the light turns red, press Space, the warning button or joystick button 1.</p>
+  <div class="row"><button type="button" id="start" class="btn btn-p" data-track="tracking-start" data-en="Start" data-tr="Başla">Start</button></div>
+  <div id="game" hidden>
+    <canvas id="screen" width="480" height="360"></canvas>
+    <div class="row"><button type="button" id="alert" class="btn btn-s" data-en="Warning (Space)" data-tr="Uyarı (Boşluk)">Warning (Space)</button></div>
+  </div>
+  <p id="result" class="big" aria-live="polite"></p>
+</main>
+<footer class="foot"><div class="wrap">
+  © 2026 Aykut Mayali · <a href="mailto:hello@aykutmayali.com">hello@aykutmayali.com</a> · <a href="https://github.com/aykutmayali">GitHub</a> · <a href="https://linkedin.com/in/aykutmayali">LinkedIn</a>
+</div></footer>
+<script src="../../assets/lang.js"></script>
+<script>
+(function () {
+var TR = document.documentElement.lang === 'tr';
+function T(en, tr) { return TR ? tr : en; }
+function $(id) { return document.getElementById(id); }
+function rnd(n) { return Math.floor(Math.random() * n); }
+var cv = $('screen'), c = cv.getContext('2d'), raf, t, last, on, aim, down = {}, warn, nextWarn, hit, miss, wrong, pressed;
+function alarm() { if ($('game').hidden) return; if (warn > 0) { hit++; warn = 0; } else wrong++; }
+$('alert').onpointerdown = alarm;
+document.addEventListener('keydown', function (e) {
+  if ($('game').hidden) return;
+  if (e.key === ' ') { e.preventDefault(); if (!e.repeat) alarm(); }
+  if (e.key.indexOf('Arrow') === 0) { e.preventDefault(); down[e.key] = true; }
+});
+document.addEventListener('keyup', function (e) { down[e.key] = false; });
+function point(e) { var r = cv.getBoundingClientRect(); aim.x = (e.clientX - r.left) * cv.width / r.width; aim.y = (e.clientY - r.top) * cv.height / r.height; }
+cv.onpointermove = point; cv.onpointerdown = point;
+function frame(now) {
+  var dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now; t += dt;
+  var pad = navigator.getGamepads && Array.from(navigator.getGamepads()).find(Boolean);
+  var ax = (down.ArrowRight ? 1 : 0) - (down.ArrowLeft ? 1 : 0), ay = (down.ArrowDown ? 1 : 0) - (down.ArrowUp ? 1 : 0);
+  if (pad) {
+    if (Math.abs(pad.axes[0]) > 0.15) ax = pad.axes[0];
+    if (Math.abs(pad.axes[1]) > 0.15) ay = pad.axes[1];
+    var b = pad.buttons[0] && pad.buttons[0].pressed; if (b && !pressed) alarm(); pressed = b;
+  }
+  aim.x = Math.max(0, Math.min(cv.width, aim.x + ax * 220 * dt));
+  aim.y = Math.max(0, Math.min(cv.height, aim.y + ay * 220 * dt));
+  var x = 240 + 150 * Math.sin(t * 0.7) + 50 * Math.sin(t * 1.9), y = 180 + 110 * Math.sin(t * 0.9 + 1) + 40 * Math.sin(t * 2.3);
+  var sx = aim.x + 45 * Math.sin(t * 1.3), sy = aim.y + 45 * Math.sin(t * 1.1 + 2);
+  var inside = Math.hypot(sx - x, sy - y) < 22;
+  if (inside) on += dt;
+  if (warn > 0) { warn -= dt; if (warn <= 0) miss++; }
+  nextWarn -= dt; if (nextWarn <= 0) { warn = 1.5; nextWarn = 4 + rnd(5); }
+  c.clearRect(0, 0, 480, 360);
+  c.fillStyle = '#f1f5f9'; c.beginPath(); c.arc(x, y, 7, 0, 7); c.fill();
+  c.strokeStyle = inside ? '#10b981' : '#fbbf24'; c.lineWidth = 3; c.beginPath(); c.arc(sx, sy, 22, 0, 7); c.stroke();
+  c.fillStyle = warn > 0 ? '#dc2626' : '#1e293b'; c.fillRect(440, 12, 28, 28);
+  c.fillStyle = '#94a3b8'; c.font = '14px sans-serif'; c.fillText(Math.max(0, Math.ceil(60 - t)) + ' s', 12, 22);
+  if (t < 60) { raf = requestAnimationFrame(frame); return; }
+  $('game').hidden = true;
+  $('result').textContent = T('On target ', 'Hedefte ') + Math.round(100 * on / t) + T('% · warnings ', '% · uyarı ') + hit + ' / ' + (hit + miss) + T(', false ', ', yanlış ') + wrong;
+}
+$('start').onclick = function () {
+  cancelAnimationFrame(raf); this.blur();
+  t = 0; last = 0; on = 0; warn = 0; nextWarn = 4; hit = 0; miss = 0; wrong = 0; down = {}; aim = { x: 240, y: 180 };
+  $('result').textContent = ''; $('game').hidden = false; cv.scrollIntoView({ block: 'center' });
+  raf = requestAnimationFrame(frame);
+};
+})();
+</script>
+<script src="../../assets/track.js" defer></script>
+<script src="../../assets/ga.js" defer></script>
+</body>
+</html>

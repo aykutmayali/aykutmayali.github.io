@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot Mental Math: Speed, Distance, Time and Fuel | Aykut Mayali</title>
+<meta name="description" content="Free mental arithmetic practice for pilot aptitude tests: speed, distance, time, fuel and descent questions against the clock.">
+<link rel="canonical" href="https://aykutmayali.com/games/mental-math/">
+<link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/mental-math/">
+<link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/mental-math/">
+<link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/mental-math/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aykut Mayali">
+<meta property="og:title" content="Pilot Mental Math: Speed, Distance, Time and Fuel | Aykut Mayali">
+<meta property="og:description" content="Free mental arithmetic practice for pilot aptitude tests: speed, distance, time, fuel and descent questions against the clock.">
+<meta property="og:url" content="https://aykutmayali.com/games/mental-math/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.pg{text-align:center}
+.pg button,.pg select{cursor:pointer;font-family:inherit}
+.pg button.btn-s{background:transparent}
+.pg select,.pg input{padding:.6rem .7rem;border-radius:.5rem;border:1px solid #334155;background:#020617;color:#f1f5f9;font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;margin:.75rem 0}
+.big{font-size:2.5rem;font-weight:700;font-variant-numeric:tabular-nums;margin:1.5rem 0;min-height:1.6em}
+#game[hidden]{display:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Mental math", "url": "https://aykutmayali.com/games/mental-math/", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "tr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aykut Mayali", "item": "https://aykutmayali.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://aykutmayali.com/games/"}, {"@type": "ListItem", "position": 3, "name": "Mental math", "item": "https://aykutmayali.com/games/mental-math/"}]}]}</script>
+</head>
+<body class="lang-en">
+<header class="nav"><div class="wrap navin">
+  <a href="../../" class="brand">Aykut Mayali<span class="acc">.</span></a>
+  <nav class="links">
+    <a href="../" data-en="Games" data-tr="Oyunlar">Games</a>
+    <a href="../../products/" data-en="Products" data-tr="Ürünler">Products</a>
+    <a href="../../#contact" data-en="Contact" data-tr="İletişim">Contact</a>
+  </nav>
+  <div class="langs"><button id="btn-en" class="lb on" type="button">EN</button><button id="btn-tr" class="lb" type="button">TR</button></div>
+</div></header>
+<main class="wrap pg">
+  <h1 data-en="Mental math" data-tr="Zihinden hesap">Mental math</h1>
+  <p data-en="2 minutes of speed, distance, time, fuel, descent and arithmetic questions. Type the answer and press Enter. No calculator or paper." data-tr="2 dakika boyunca hız, mesafe, süre, yakıt, alçalma ve işlem soruları. Cevabı yazıp Enter tuşuna basın. Hesap makinesi ve kâğıt yok.">2 minutes of speed, distance, time, fuel, descent and arithmetic questions. Type the answer and press Enter. No calculator or paper.</p>
+  <div class="row"><button type="button" id="start" class="btn btn-p" data-track="math-start" data-en="Start" data-tr="Başla">Start</button></div>
+  <div id="game" hidden>
+    <p id="count" class="hint"></p>
+    <p id="question" class="big" style="font-size:1.5rem"></p>
+    <form id="form" class="row"><input id="answer" inputmode="numeric" autocomplete="off" aria-label="?"><button class="btn btn-p">OK</button></form>
+    <p id="last" class="hint" aria-live="polite"></p>
+  </div>
+  <p id="result" class="big" aria-live="polite"></p>
+</main>
+<footer class="foot"><div class="wrap">
+  © 2026 Aykut Mayali · <a href="mailto:hello@aykutmayali.com">hello@aykutmayali.com</a> · <a href="https://github.com/aykutmayali">GitHub</a> · <a href="https://linkedin.com/in/aykutmayali">LinkedIn</a>
+</div></footer>
+<script src="../../assets/lang.js"></script>
+<script>
+(function () {
+var TR = document.documentElement.lang === 'tr';
+function T(en, tr) { return TR ? tr : en; }
+function $(id) { return document.getElementById(id); }
+function rnd(n) { return Math.floor(Math.random() * n); }
+var timer, left, ok, total, want;
+var KINDS = [
+  function () { var v = (4 + rnd(21)) * 30, m = (1 + rnd(8)) * 10; while (v * m % 60) m += 10; return [T(v + ' kt for ' + m + ' minutes. Distance in NM?', v + ' kt hızla ' + m + ' dakika. Mesafe kaç NM?'), v * m / 60]; },
+  function () { var v = (2 + rnd(7)) * 60, m = (2 + rnd(11)) * 5; return [T(v * m / 60 + ' NM at ' + v + ' kt. Minutes?', v * m / 60 + ' NM mesafe, ' + v + ' kt hız. Kaç dakika?'), m]; },
+  function () { var f = (2 + rnd(18)) * 60, m = (1 + rnd(12)) * 10; return [T('Fuel flow ' + f + ' kg/h. Fuel used in ' + m + ' minutes (kg)?', 'Yakıt akışı ' + f + ' kg/saat. ' + m + ' dakikada kaç kg yakılır?'), f * m / 60]; },
+  function () { var h = 3 + rnd(30); return [T('3:1 rule. NM needed to descend ' + h * 1000 + ' ft?', '3:1 kuralı. ' + h * 1000 + ' ft alçalmak için kaç NM gerekir?'), 3 * h]; },
+  function () { var a = 12 + rnd(88), b = 3 + rnd(10); return [a + ' × ' + b, a * b]; },
+  function () { var a = 100 + rnd(900), b = 100 + rnd(900); return rnd(2) ? [a + ' + ' + b, a + b] : [Math.max(a, b) + ' − ' + Math.min(a, b), Math.abs(a - b)]; }
+];
+for (var t = 0; t < 600; t++) console.assert(Number.isInteger(KINDS[t % 6]()[1]), 'whole-number answers', t % 6);
+function ask() { var q = KINDS[rnd(KINDS.length)](); $('question').textContent = q[0]; want = q[1]; $('answer').value = ''; $('answer').focus(); }
+function show() { $('count').textContent = left + ' s · ' + ok + ' / ' + total; }
+$('form').onsubmit = function (e) {
+  e.preventDefault();
+  var v = $('answer').value.trim();
+  if (!v) return;
+  total++; if (+v === want) ok++;
+  $('last').textContent = +v === want ? '✓' : '✗ ' + $('question').textContent + ' → ' + want;
+  show(); ask();
+};
+$('start').onclick = function () {
+  clearInterval(timer); left = 120; ok = 0; total = 0;
+  $('result').textContent = ''; $('last').textContent = ''; $('game').hidden = false; show(); ask();
+  timer = setInterval(function () {
+    left--; show();
+    if (left > 0) return;
+    clearInterval(timer); $('game').hidden = true;
+    $('result').textContent = ok + ' / ' + total + T(' correct', ' doğru');
+  }, 1000);
+};
+})();
+</script>
+<script src="../../assets/track.js" defer></script>
+<script src="../../assets/ga.js" defer></script>
+</body>
+</html>
