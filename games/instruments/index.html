@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Instrument Reading Practice | Aykut Mayali</title>
+<meta name="description" content="Free instrument reading practice for pilot aptitude tests: glance at five flight instruments and pick the matching aircraft state.">
+<link rel="canonical" href="https://aykutmayali.com/games/instruments/">
+<link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/instruments/">
+<link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/instruments/">
+<link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/instruments/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aykut Mayali">
+<meta property="og:title" content="Flight Instrument Reading Practice | Aykut Mayali">
+<meta property="og:description" content="Free instrument reading practice for pilot aptitude tests: glance at five flight instruments and pick the matching aircraft state.">
+<meta property="og:url" content="https://aykutmayali.com/games/instruments/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.pg{text-align:center}
+.pg button,.pg select{cursor:pointer;font-family:inherit}
+.pg button.btn-s{background:transparent}
+.pg select,.pg input{padding:.6rem .7rem;border-radius:.5rem;border:1px solid #334155;background:#020617;color:#f1f5f9;font:inherit}
+.dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-width:30rem;margin:1rem auto}
+.dials figure{margin:0;font-size:.8rem}
+.dials svg{width:100%;height:auto}
+.opts{display:grid;gap:.5rem;max-width:30rem;margin:1rem auto}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;margin:.75rem 0}
+.big{font-size:2.5rem;font-weight:700;font-variant-numeric:tabular-nums;margin:1.5rem 0;min-height:1.6em}
+#game[hidden]{display:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Instrument reading", "url": "https://aykutmayali.com/games/instruments/", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "inLanguage": ["en", "tr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aykut Mayali", "item": "https://aykutmayali.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://aykutmayali.com/games/"}, {"@type": "ListItem", "position": 3, "name": "Instrument reading", "item": "https://aykutmayali.com/games/instruments/"}]}]}</script>
+</head>
+<body class="lang-en">
+<header class="nav"><div class="wrap navin">
+  <a href="../../" class="brand">Aykut Mayali<span class="acc">.</span></a>
+  <nav class="links">
+    <a href="../" data-en="Games" data-tr="Oyunlar">Games</a>
+    <a href="../../products/" data-en="Products" data-tr="Ürünler">Products</a>
+    <a href="../../#contact" data-en="Contact" data-tr="İletişim">Contact</a>
+  </nav>
+  <div class="langs"><button id="btn-en" class="lb on" type="button">EN</button><button id="btn-tr" class="lb" type="button">TR</button></div>
+</div></header>
+<main class="wrap pg">
+  <h1 data-en="Instrument reading" data-tr="Gösterge okuma">Instrument reading</h1>
+  <p data-en="Look at the five instruments for 5 seconds, then pick the description that matches them. 10 rounds." data-tr="Beş göstergeye 5 saniye bakın, sonra onlara uyan durumu seçin. 10 tur.">Look at the five instruments for 5 seconds, then pick the description that matches them. 10 rounds.</p>
+  <div class="row"><button type="button" id="start" class="btn btn-p" data-track="instruments-start" data-en="Start" data-tr="Başla">Start</button></div>
+  <p id="count" class="hint"></p>
+  <div id="dials" class="dials"></div>
+  <div id="opts" class="opts"></div>
+  <p id="result" class="big" style="font-size:1.25rem" aria-live="polite"></p>
+</main>
+<footer class="foot"><div class="wrap">
+  © 2026 Aykut Mayali · <a href="mailto:hello@aykutmayali.com">hello@aykutmayali.com</a> · <a href="https://github.com/aykutmayali">GitHub</a> · <a href="https://linkedin.com/in/aykutmayali">LinkedIn</a>
+</div></footer>
+<script src="../../assets/lang.js"></script>
+<script>
+(function () {
+var TR = document.documentElement.lang === 'tr';
+function T(en, tr) { return TR ? tr : en; }
+function $(id) { return document.getElementById(id); }
+function rnd(n) { return Math.floor(Math.random() * n); }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+var round, ok, timer, cur;
+var PITCH = [T('Climbing', 'Tırmanıyor'), T('Level', 'Düz uçuş'), T('Descending', 'Alçalıyor')];
+var BANK = [T('left turn', 'sola dönüş'), T('wings level', 'kanatlar düz'), T('right turn', 'sağa dönüş')];
+var RANGE = { pitch: [0, 1, 2], bank: [0, 1, 2], kt: [60, 80, 100, 120, 140, 160, 180], ft: [1500, 2500, 3500, 4500, 5500, 6500, 7500, 8500], hdg: [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360] };
+function pick(a) { return a[rnd(a.length)]; }
+function state() { var s = {}; for (var k in RANGE) s[k] = pick(RANGE[k]); return s; }
+function text(s) { return PITCH[s.pitch] + ', ' + BANK[s.bank] + ', ' + s.kt + ' kt, ' + s.ft + ' ft, ' + T('heading ', 'baş ') + s.hdg + '°'; }
+// Each wrong option differs from the truth in exactly one value.
+function options(s) {
+  var keys = shuffle(Object.keys(RANGE)).slice(0, 3);
+  return shuffle([s].concat(keys.map(function (k) {
+    var o = Object.assign({}, s);
+    o[k] = pick(RANGE[k].filter(function (v) { return v !== s[k]; }));
+    return o;
+  })));
+}
+for (var t = 0; t < 200; t++) console.assert(new Set(options(state()).map(text)).size === 4, 'four different options');
+function xy(deg, r) { var a = deg * Math.PI / 180; return [50 + r * Math.sin(a), 50 - r * Math.cos(a)]; }
+function dial(labels, needle) {
+  var s = '<circle cx="50" cy="50" r="48" fill="#020617" stroke="#64748b"/>';
+  labels.forEach(function (l) { var p = xy(l[0], 36); s += '<text x="' + p[0] + '" y="' + (p[1] + 3) + '" font-size="9" fill="#cbd5e1" text-anchor="middle">' + l[1] + '</text>'; });
+  var n = xy(needle, 30);
+  return s + '<line x1="50" y1="50" x2="' + n[0] + '" y2="' + n[1] + '" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#fbbf24"/>';
+}
+function seq(n, f) { return Array.from({ length: n }, function (_, i) { return f(i); }); }
+function draw(s) {
+  var vs = [1, 0, -1][s.pitch];
+  var att = '<clipPath id="c"><circle cx="50" cy="50" r="48"/></clipPath><g clip-path="url(#c)"><g transform="rotate(' + [20, 0, -20][s.bank] + ' 50 50) translate(0 ' + vs * 16 + ')"><rect x="-50" y="-70" width="200" height="120" fill="#0284c7"/><rect x="-50" y="50" width="200" height="120" fill="#92400e"/><line x1="-50" y1="50" x2="150" y2="50" stroke="#fff"/></g></g><path d="M25 50h17l8 7 8-7h17" fill="none" stroke="#fbbf24" stroke-width="3"/>';
+  var list = [
+    [T('Airspeed (kt)', 'Hız (kt)'), dial(seq(6, function (i) { return [i * 60, i * 40]; }), s.kt * 1.5)],
+    [T('Attitude', 'Suni ufuk'), att],
+    [T('Altitude (×1000 ft)', 'İrtifa (×1000 ft)'), dial(seq(10, function (i) { return [i * 36, i]; }), s.ft * 0.036)],
+    [T('Vertical speed', 'Dikey hız'), dial([[270, '0'], [0, T('UP', '▲')], [180, T('DN', '▼')]], 270 + vs * 45)],
+    [T('Heading', 'Baş'), dial([[0, 'N'], [90, 'E'], [180, 'S'], [270, 'W'], [30, 3], [60, 6], [120, 12], [150, 15], [210, 21], [240, 24], [300, 30], [330, 33]], s.hdg)]
+  ];
+  $('dials').innerHTML = list.map(function (d) { return '<figure><svg viewBox="0 0 100 100" role="img" aria-label="' + d[0] + '">' + d[1] + '</svg><figcaption>' + d[0] + '</figcaption></figure>'; }).join('');
+}
+function next() {
+  if (round === 10) { $('count').textContent = ''; $('result').textContent = ok + ' / 10' + T(' correct', ' doğru'); return; }
+  round++; cur = state();
+  $('count').textContent = round + ' / 10'; $('opts').innerHTML = ''; draw(cur);
+  timer = setTimeout(function () {
+    $('dials').innerHTML = '';
+    options(cur).forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn btn-s'; b.textContent = text(o);
+      b.onclick = function () {
+        var right = o === cur;
+        if (right) ok++;
+        $('result').textContent = right ? '✓' : '✗ ' + text(cur);
+        next();
+      };
+      $('opts').appendChild(b);
+    });
+  }, 5000);
+}
+$('start').onclick = function () { clearTimeout(timer); round = 0; ok = 0; $('result').textContent = ''; next(); };
+})();
+</script>
+<script src="../../assets/track.js" defer></script>
+<script src="../../assets/ga.js" defer></script>
+</body>
+</html>

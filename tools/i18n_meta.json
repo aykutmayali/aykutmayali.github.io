@@ -86,5 +86,17 @@
   "games/tracking/": {
     "title": "Hedef Takibi: El-Göz Koordinasyonu Oyunu | Aykut Mayali",
     "description": "Pilot yetenek testleri için ücretsiz hedef takibi: uyarı lambasını izlerken nişangâhı fare, dokunma, ok tuşları veya joystick ile hedefte tutun."
+  },
+  "games/instruments/": {
+    "title": "Uçuş Göstergesi Okuma Alıştırması | Aykut Mayali",
+    "description": "Pilot yetenek testleri için ücretsiz gösterge okuma: beş uçuş göstergesine kısa süre bakıp uyan uçak durumunu seçin."
+  },
+  "games/schulte/": {
+    "title": "Schulte Tablosu: Dikkat Oyunu | Aykut Mayali",
+    "description": "Ücretsiz Schulte tablosu: 1’den 25’e sayıları sırayla, olabildiğince hızlı bulun. Dikkat ve çevresel görüş alıştırması."
+  },
+  "games/stroop/": {
+    "title": "Stroop Testi: Online Dikkat Oyunu | Aykut Mayali",
+    "description": "Ücretsiz Stroop testi: kelimeyi değil yazı rengini süreye karşı seçin. Dikkat ve dürtü kontrolü alıştırması."
   }
 }

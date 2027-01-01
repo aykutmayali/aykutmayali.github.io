@@ -222,6 +222,36 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/tracking/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/tracking/"/>
   </url>
+  <url><loc>https://aykutmayali.com/games/instruments/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/instruments/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/instruments/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/instruments/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/tr/games/instruments/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/instruments/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/instruments/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/instruments/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/games/schulte/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/schulte/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/schulte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/schulte/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/tr/games/schulte/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/schulte/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/schulte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/schulte/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/games/stroop/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/stroop/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/stroop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/stroop/"/>
+  </url>
+  <url><loc>https://aykutmayali.com/tr/games/stroop/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aykutmayali.com/games/stroop/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aykutmayali.com/tr/games/stroop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aykutmayali.com/games/stroop/"/>
+  </url>
   <url><loc>https://aykutmayali.com/leftoff/privacy/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aykutmayali.com/leftoff/alternatives/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://aykutmayali.com/guides/</loc><lastmod>2026-12-26</lastmod></url>
@@ -237,5 +267,5 @@
   <url><loc>https://aykutmayali.com/readiness/method.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://aykutmayali.com/readiness/about.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://aykutmayali.com/readiness/terms.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://aykutmayali.com/launch-audit/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aykutmayali.com/launch-audit/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>
