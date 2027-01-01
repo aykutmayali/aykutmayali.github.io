@@ -212,6 +212,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 22px 16px 60px; }
 .kvs { display: grid; gap: 4px; margin: 10px 0; font-size: .86rem; }
 .kvs div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--line); padding-bottom: 3px; }
 .kvs span:first-child { color: var(--muted); }
+.kvs div.chen { display: block; }
 .advice { padding: 10px 12px; border-radius: 10px; font-size: .88rem; border-left: 3px solid; background: var(--panel2); }
 .advice.good { border-color: var(--green); }
 .advice.warn { border-color: var(--gold); }
@@ -348,3 +349,4 @@ details summary { cursor: pointer; color: var(--gold); margin-top: 6px; }
   .btn.act { min-width: 100px; }
   .drill-grid, .persona-list, .lesson-list { grid-template-columns: 1fr; }
 }
+[data-chen-calc] label { flex-direction: row; align-items: center; }

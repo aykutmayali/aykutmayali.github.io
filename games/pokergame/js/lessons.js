@@ -64,6 +64,7 @@
 <li>Yarımları yukarı yuvarla.</li>
 </ol>
 <p>Örnek: [[Ts 9s]] → 5 (T) + 2 (suited) + 1 (küçük ardışık) = <b>8</b>.</p>
+<div data-chen-calc></div>
 <h3>Açılış eşikleri (bu oyunda)</h3>
 <p>Herkes sana kadar çekildiyse, Chen puanın bu eşiğe eşit ya da büyükse <b>~3BB artırarak aç</b>, değilse çekil:</p>
 <p><b>UTG 8 · HJ 7 · CO 6 · BTN 5 · SB 6</b></p>
@@ -222,6 +223,7 @@
 <li>Round halves up.</li>
 </ol>
 <p>Example: [[Ts 9s]] → 5 (T) + 2 (suited) + 1 (small connectors) = <b>8</b>.</p>
+<div data-chen-calc></div>
 <h3>Opening thresholds (in this game)</h3>
 <p>If everyone folds to you and your Chen score is at or above the threshold, <b>open with a ~3BB raise</b>; otherwise fold:</p>
 <p><b>UTG 8 · HJ 7 · CO 6 · BTN 5 · SB 6</b></p>

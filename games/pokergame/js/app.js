@@ -361,6 +361,11 @@
       rows.push([T('Pozisyon', 'Position'), i.pos]);
       if (i.street === 0) {
         rows.push([T('El', 'Hand'), `${i.code} · Chen <b>${i.chen}</b> (${T('eşik', 'threshold')} ${i.th})`]);
+        rows.push([null, `${T('Chen hesabı', 'Chen calculation')}
+          <ul class="steps">${i.chenSteps.map(s => `<li>${s}</li>`).join('')}<li><b>${T('Toplam', 'Total')}: ${i.chen}</b></li></ul>
+          <details><summary>${T('Chen puan tablosu', 'Chen scoring table')}</summary><ul class="steps">${T(
+            '<li>En yüksek kart: A=10, K=8, Q=7, J=6, 10–2 = değerinin yarısı</li><li>Per: puan ×2 (en az 5)</li><li>Aynı renk (suited): +2</li><li>Boşluk: 1 → −1, 2 → −2, 3 → −4, 4+ → −5</li><li>İki kart da Q altı, ardışık veya tek boşluklu (per değil): +1</li><li>Yarım puanlar yukarı yuvarlanır</li>',
+            '<li>Highest card: A=10, K=8, Q=7, J=6, 10–2 = half its value</li><li>Pair: points ×2 (minimum 5)</li><li>Suited: +2</li><li>Gap: 1 → −1, 2 → −2, 3 → −4, 4+ → −5</li><li>Both below Q with 0–1 gap (not a pair): +1</li><li>Half points round up</li>')}</ul></details>`]);
       } else {
         rows.push([T('Elin', 'Your hand'), `<b>${i.made}</b>`]);
         if (i.outs) rows.push(['Outs', `${i.outs} out${PG.lang === 'en' && i.outs !== 1 ? 's' : ''} (${T('kent+', 'straight+')})`]);
@@ -370,7 +375,7 @@
       body = `
         <div class="eqmeter"><div class="eqfill" style="width:${Math.round(i.eq * 100)}%"></div>${i.toCall ? `<div class="eqneed" style="left:${Math.round(i.potOdds * 100)}%"></div>` : ''}<span>Equity ${P(i.eq)}</span></div>
         <p class="muted tiny">${T(`${i.opps} rakibin rastgele ellerine karşı tahmini. Gerçek rakipler bahis yaptıkça elleri daha güçlüdür.`, `Estimated against ${i.opps} opponent${i.opps === 1 ? '' : 's'} holding random hands. Real opponents who bet usually hold stronger hands.`)}</p>
-        <div class="kvs">${rows.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join('')}</div>
+        <div class="kvs">${rows.map(([k, v]) => k ? `<div><span>${k}</span><span>${v}</span></div>` : `<div class="chen">${v}</div>`).join('')}</div>
         <div class="advice ${i.advice.cls}">${i.advice.text}</div>`;
     }
     el.innerHTML = head + body;
@@ -525,6 +530,22 @@
         <button class="btn" id="readBtn">${read ? T('Okundu ✓', 'Read ✓') : T('Okudum ✓ (+30 XP)', 'Mark as read ✓ (+30 XP)')}</button>
         ${idx < L.length - 1 ? `<a class="btn ghost" href="#lesson/${L[idx + 1].id}">${T('Sonraki', 'Next')} →</a>` : '<span></span>'}
       </div></article>`;
+    const calc = $('[data-chen-calc]');
+    if (calc) {
+      const C = PG.cards;
+      const opts = sel => C.RANK_LABEL.map((r, n) => `<option value="${n}" ${n === sel ? 'selected' : ''}>${r}</option>`).reverse().join('');
+      calc.innerHTML = `<h3>${T('Elini hesapla', 'Calculate your hand')}</h3>
+        <div class="form row"><select data-c1 aria-label="${T('1. kart', 'Card 1')}">${opts(12)}</select><select data-c2 aria-label="${T('2. kart', 'Card 2')}">${opts(11)}</select>
+        <label><input type="checkbox" data-s> ${T('Aynı renk (suited)', 'Suited')}</label></div><div data-out></div>`;
+      const run = () => {
+        const r1 = +$('[data-c1]', calc).value, r2 = +$('[data-c2]', calc).value, s = $('[data-s]', calc);
+        s.disabled = r1 === r2;
+        const b = C.chenBreakdown(C.make(r1, 0), C.make(r2, s.checked && r1 !== r2 ? 0 : 1));
+        $('[data-out]', calc).innerHTML = `<ul class="steps">${b.steps.map(x => `<li>${x}</li>`).join('')}<li><b>${T('Toplam', 'Total')}: ${b.score}</b></li></ul>`;
+      };
+      calc.onchange = run;
+      run();
+    }
     const demo = $('[data-range-demo]');
     if (demo) {
       const TH = PG.drills.PF_TH;
